@@ -1,9 +1,11 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Register | Book My Seat</title>
 
     <style>
@@ -15,46 +17,74 @@
 
         body {
             font-family: Arial, sans-serif;
-            background: #f1f5f9;
             min-height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
             padding: 20px;
+
+            background:
+                linear-gradient(
+                    rgba(241, 245, 249, 0.25),
+                    rgba(241, 245, 249, 0.25)
+                ),
+                url("{{ url_for('static', filename='images/workspace-bg.png.png') }}");
+
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
         }
 
+        /* Register Container */
         .register-container {
             display: flex;
             width: 850px;
             max-width: 100%;
             min-height: 500px;
             background: white;
-            border-radius: 15px;
+            border-radius: 16px;
             overflow: hidden;
-            box-shadow: 0 8px 30px rgba(0,0,0,0.10);
+            box-shadow: 0 15px 45px rgba(15, 23, 42, 0.25);
         }
 
+        /* Left Branding Section */
         .register-left {
             width: 45%;
-            background: #17365d;
+            background: linear-gradient(145deg, #17365d, #102b4c);
             color: white;
             display: flex;
             flex-direction: column;
             justify-content: center;
+            align-items: center;
             padding: 40px;
+            text-align: center;
+        }
+
+        .brand-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+            line-height: 1;
         }
 
         .register-left h1 {
             font-size: 32px;
-            margin-bottom: 18px;
+            letter-spacing: 0.5px;
         }
 
-        .register-left p {
-            font-size: 15px;
-            line-height: 1.7;
-            color: #dbeafe;
+        .register-left h1 span {
+            color: #60a5fa;
         }
 
+        .brand-line {
+            width: 65px;
+            height: 4px;
+            background: #60a5fa;
+            border-radius: 5px;
+            margin-top: 22px;
+        }
+
+        /* Right Section */
         .register-right {
             width: 55%;
             padding: 45px;
@@ -72,6 +102,7 @@
             font-size: 14px;
         }
 
+        /* Form */
         .form-group {
             margin-bottom: 20px;
         }
@@ -84,20 +115,38 @@
             font-size: 14px;
         }
 
-        input {
+        /* Input Icons */
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #64748b;
+            font-size: 17px;
+            pointer-events: none;
+        }
+
+        .form-group input {
             width: 100%;
-            padding: 13px;
+            padding: 13px 13px 13px 42px;
             border: 1px solid #cbd5e1;
-            border-radius: 7px;
+            border-radius: 8px;
             font-size: 14px;
             outline: none;
+            background: white;
+            transition: 0.2s;
         }
 
-        input:focus {
+        .form-group input:focus {
             border-color: #2563eb;
-            box-shadow: 0 0 0 3px rgba(37,99,235,0.12);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
         }
 
+        /* Show Password */
         .password-option {
             display: flex;
             align-items: center;
@@ -109,29 +158,41 @@
 
         .password-option input {
             width: auto;
+            cursor: pointer;
         }
 
         .password-option label {
             margin: 0;
             font-weight: normal;
+            cursor: pointer;
         }
 
+        /* Register Button */
         .register-button {
             width: 100%;
-            padding: 13px;
+            padding: 14px;
             background: #2563eb;
             color: white;
             border: none;
-            border-radius: 7px;
+            border-radius: 8px;
             font-size: 16px;
             font-weight: bold;
             cursor: pointer;
+            transition: all 0.25s ease;
+            margin-top: 5px;
         }
 
         .register-button:hover {
             background: #1d4ed8;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(37, 99, 235, 0.25);
         }
 
+        .register-button:active {
+            transform: translateY(0);
+        }
+
+        /* Login Link */
         .login-link {
             text-align: center;
             margin-top: 25px;
@@ -149,6 +210,7 @@
             text-decoration: underline;
         }
 
+        /* Flash Messages */
         .flash-message {
             background: #fee2e2;
             color: #b91c1c;
@@ -158,7 +220,13 @@
             font-size: 14px;
         }
 
+        /* Responsive Design */
         @media (max-width: 650px) {
+
+            body {
+                background-attachment: scroll;
+            }
+
             .register-container {
                 flex-direction: column;
             }
@@ -176,6 +244,15 @@
                 font-size: 26px;
             }
 
+            .brand-icon {
+                font-size: 38px;
+                margin-bottom: 12px;
+            }
+
+            .brand-line {
+                margin-top: 15px;
+            }
+
             .register-right {
                 padding: 35px 25px;
             }
@@ -187,20 +264,27 @@
 
     <div class="register-container">
 
+        <!-- Left Side -->
         <div class="register-left">
-            <h1>Book My Seat</h1>
-            <p>
-                Create your account and discover convenient
-                workspaces. Choose your preferred seat and
-                manage your bookings easily.
-            </p>
+
+            <div class="brand-icon">♧</div>
+
+            <h1>Book <span>My</span> Seat</h1>
+
+            <div class="brand-line"></div>
+
         </div>
 
+        <!-- Right Side -->
         <div class="register-right">
 
             <h2>Create Account</h2>
-            <p class="subtitle">Register to get started with Book My Seat.</p>
 
+            <p class="subtitle">
+                Register to get started with Book My Seat.
+            </p>
+
+            <!-- Flash Messages -->
             {% with messages = get_flashed_messages() %}
                 {% if messages %}
                     {% for message in messages %}
@@ -211,48 +295,93 @@
                 {% endif %}
             {% endwith %}
 
+            <!-- Registration Form -->
             <form action="{{ url_for('register') }}" method="POST">
 
-                <input type="hidden" name="csrf_token"
-                       value="{{ csrf_token() }}">
+                <input
+                    type="hidden"
+                    name="csrf_token"
+                    value="{{ csrf_token() }}"
+                >
 
+                <!-- Full Name -->
                 <div class="form-group">
+
                     <label for="name">Full Name</label>
-                    <input
-                        type="text"
-                        id="name"
-                        name="name"
-                        placeholder="Enter your full name"
-                        autocomplete="name"
-                        required>
+
+                    <div class="input-wrapper">
+
+                        <span class="input-icon">♙</span>
+
+                        <input
+                            type="text"
+                            id="name"
+                            name="name"
+                            placeholder="Enter your full name"
+                            autocomplete="name"
+                            required
+                        >
+
+                    </div>
+
                 </div>
 
+                <!-- Email -->
                 <div class="form-group">
+
                     <label for="email">Email Address</label>
-                    <input
-                        type="email"
-                        id="email"
-                        name="email"
-                        placeholder="example@gmail.com"
-                        autocomplete="email"
-                        required>
+
+                    <div class="input-wrapper">
+
+                        <span class="input-icon">✉</span>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="example@gmail.com"
+                            autocomplete="email"
+                            required
+                        >
+
+                    </div>
+
                 </div>
 
+                <!-- Password -->
                 <div class="form-group">
+
                     <label for="password">Password</label>
-                    <input
-                        type="password"
-                        id="password"
-                        name="password"
-                        placeholder="Create your password"
-                        autocomplete="new-password"
-                        required>
+
+                    <div class="input-wrapper">
+
+                        <span class="input-icon">🔒</span>
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Create your password"
+                            autocomplete="new-password"
+                            required
+                        >
+
+                    </div>
 
                     <div class="password-option">
-                        <input type="checkbox" id="showPassword"
-                               onclick="togglePassword()">
-                        <label for="showPassword">Show password</label>
+
+                        <input
+                            type="checkbox"
+                            id="showPassword"
+                            onclick="togglePassword()"
+                        >
+
+                        <label for="showPassword">
+                            Show password
+                        </label>
+
                     </div>
+
                 </div>
 
                 <button type="submit" class="register-button">
@@ -261,25 +390,37 @@
 
             </form>
 
+            <!-- Login Link -->
             <p class="login-link">
+
                 Already have an account?
-                <a href="{{ url_for('login') }}">Login here</a>
+
+                <a href="{{ url_for('login') }}">
+                    Login here
+                </a>
+
             </p>
 
         </div>
 
     </div>
 
+    <!-- Show Password Script -->
     <script>
+
         function togglePassword() {
-            const password = document.getElementById("password");
+
+            const password =
+                document.getElementById("password");
 
             if (password.type === "password") {
                 password.type = "text";
             } else {
                 password.type = "password";
             }
+
         }
+
     </script>
 
 </body>

@@ -1,11 +1,9 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>My Bookings | Book My Seat</title>
 
     <style>
@@ -22,11 +20,17 @@
         }
 
         /* Navbar */
-
         .navbar {
             background: #17365d;
             color: white;
-            padding: 18px 6%;
+            padding: 15px 0;
+        }
+
+        .navbar-inner {
+            max-width: 1450px;
+            width: 94%;
+            margin: auto;
+            padding: 0 32px;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -42,30 +46,55 @@
         }
 
         .navbar a {
+            background: #2563eb;
             color: white;
             text-decoration: none;
-            font-size: 14px;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 8px 15px;
+            border-radius: 6px;
+        }
+
+        .navbar a:hover {
+            background: #1d4ed8;
         }
 
         /* Main Container */
-
         .container {
-            max-width: 1200px;
-            margin: 40px auto;
-            padding: 30px;
+            max-width: 1450px;
+            width: 94%;
+            margin: 35px auto;
+            padding: 32px;
             background: white;
-            border-radius: 15px;
-            box-shadow: 0 5px 25px rgba(0,0,0,0.07);
+            border-radius: 14px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.06);
         }
 
+        /* Heading */
         .page-header {
             margin-bottom: 25px;
         }
 
-        .page-header h1 {
-            color: #17365d;
-            font-size: 28px;
+        .page-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
             margin-bottom: 9px;
+        }
+
+        .page-title h1 {
+            color: #17365d;
+            font-size: 29px;
+        }
+
+        .heading-icon {
+            width: 27px;
+            height: 27px;
+            stroke: #17365d;
+            stroke-width: 1.8;
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
         }
 
         .page-header p {
@@ -73,20 +102,55 @@
             font-size: 14px;
         }
 
-        /* Messages */
-
+        /* Flash Message */
         .message {
             background: #dcfce7;
             color: #166534;
             border: 1px solid #bbf7d0;
-            padding: 13px 16px;
+            padding: 14px 17px;
             border-radius: 8px;
             margin-bottom: 20px;
             font-size: 14px;
         }
 
-        /* Table */
+        /* Search and Filter */
+        .booking-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 18px;
+            flex-wrap: wrap;
+        }
 
+        .booking-search {
+            flex: 1;
+            max-width: 400px;
+        }
+
+        .booking-search input,
+        .status-filter select {
+            width: 100%;
+            padding: 11px 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            font-size: 14px;
+            outline: none;
+            background: white;
+        }
+
+        .booking-search input:focus,
+        .status-filter select:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .status-filter select {
+            min-width: 155px;
+            cursor: pointer;
+        }
+
+        /* Table */
         .table-wrapper {
             width: 100%;
             overflow-x: auto;
@@ -96,7 +160,7 @@
 
         table {
             width: 100%;
-            min-width: 850px;
+            min-width: 1150px;
             border-collapse: collapse;
         }
 
@@ -105,18 +169,24 @@
             color: white;
             padding: 16px 13px;
             font-size: 13px;
+            text-align: left;
+            white-space: nowrap;
         }
 
         td {
-            padding: 16px 13px;
-            text-align: center;
+            padding: 17px 13px;
             border-bottom: 1px solid #e2e8f0;
             font-size: 13px;
             color: #475569;
+            vertical-align: middle;
         }
 
-        tbody tr:hover {
+        tbody tr:nth-child(even) td {
             background: #f8fafc;
+        }
+
+        tbody tr:hover td {
+            background: #eaf1f8;
         }
 
         tbody tr:last-child td {
@@ -127,39 +197,83 @@
         .workspace-name {
             color: #17365d;
             font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .seat-number {
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .date-slot {
+            white-space: nowrap;
+            line-height: 1.8;
+        }
+
+        .date-slot span {
+            display: block;
+            color: #64748b;
+            font-size: 12px;
         }
 
         /* Status */
+        .booked,
+        .cancelled {
+            display: inline-flex;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
 
         .booked {
             background: #dcfce7;
             color: #15803d;
-            padding: 6px 12px;
-            border-radius: 20px;
-            font-weight: bold;
-            font-size: 12px;
         }
 
         .cancelled {
             background: #fee2e2;
-            color: #b91c1c;
-            padding: 6px 12px;
-            border-radius: 20px;
-            font-weight: bold;
-            font-size: 12px;
+            color: #dc2626;
         }
 
-        /* Cancel Button */
+        /* Action Buttons */
+        .view-details-btn,
+        .download-btn,
+        .cancel-btn {
+            display: inline-block;
+            border: none;
+            padding: 9px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            white-space: nowrap;
+            cursor: pointer;
+            text-decoration: none;
+            margin: 3px;
+        }
+
+        .view-details-btn {
+            background: #2563eb;
+            color: white;
+        }
+
+        .view-details-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .download-btn {
+            background: #17365d;
+            color: white;
+        }
+
+        .download-btn:hover {
+            background: #245080;
+        }
 
         .cancel-btn {
             background: #dc3545;
             color: white;
-            border: none;
-            padding: 9px 13px;
-            border-radius: 6px;
-            cursor: pointer;
-            font-size: 12px;
-            font-weight: bold;
         }
 
         .cancel-btn:hover {
@@ -171,24 +285,32 @@
             font-size: 12px;
         }
 
-        /* Empty State */
+        .action-cell {
+            min-width: 150px;
+        }
 
+        /* Empty Bookings */
         .empty {
             text-align: center;
-            padding: 55px 20px;
+            padding: 60px 20px;
             background: #f8fafc;
             border: 1px dashed #cbd5e1;
             border-radius: 10px;
         }
 
-        .empty-icon {
-            font-size: 45px;
+        .empty-icon svg {
+            width: 45px;
+            height: 45px;
+            stroke: #17365d;
+            stroke-width: 1.8;
+            fill: none;
             margin-bottom: 15px;
         }
 
         .empty h2 {
             color: #17365d;
             margin-bottom: 10px;
+            font-size: 22px;
         }
 
         .empty p {
@@ -197,39 +319,44 @@
             margin-bottom: 20px;
         }
 
-        .book-now {
-            display: inline-block;
-            background: #17365d;
-            color: white;
-            padding: 11px 20px;
-            text-decoration: none;
-            border-radius: 6px;
-            font-size: 13px;
-        }
-
-        /* Back Button */
-
+        .book-now,
         .back-link {
             display: inline-block;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .book-now {
+            background: #17365d;
+            color: white;
+            padding: 12px 20px;
+        }
+
+        .book-now:hover {
+            background: #245080;
+        }
+
+        .back-link {
             margin-top: 25px;
             background: #e2e8f0;
             color: #17365d;
-            padding: 11px 19px;
-            text-decoration: none;
-            border-radius: 6px;
-            font-size: 13px;
-            font-weight: bold;
+            padding: 12px 19px;
+        }
+
+        .back-link:hover {
+            background: #cbd5e1;
         }
 
         .footer-note {
             text-align: center;
             color: #94a3b8;
             font-size: 12px;
-            margin-top: 25px;
+            margin-top: 28px;
         }
 
-        /* Custom Confirmation Popup */
-
+        /* Modal */
         .modal {
             display: none;
             position: fixed;
@@ -261,24 +388,10 @@
                 transform: scale(0.9);
                 opacity: 0;
             }
-
             to {
                 transform: scale(1);
                 opacity: 1;
             }
-        }
-
-        .warning-icon {
-            width: 65px;
-            height: 65px;
-            background: #fee2e2;
-            color: #dc2626;
-            border-radius: 50%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 32px;
-            margin: 0 auto 18px;
         }
 
         .modal-content h2 {
@@ -291,7 +404,20 @@
             color: #64748b;
             font-size: 14px;
             line-height: 1.6;
-            margin-bottom: 25px;
+            margin-bottom: 20px;
+        }
+
+        .warning-icon {
+            width: 60px;
+            height: 60px;
+            background: #fee2e2;
+            color: #dc2626;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 30px;
+            margin: 0 auto 18px;
         }
 
         .modal-buttons {
@@ -302,7 +428,7 @@
 
         .yes-btn,
         .no-btn {
-            padding: 11px 28px;
+            padding: 11px 25px;
             border: none;
             border-radius: 6px;
             cursor: pointer;
@@ -315,24 +441,71 @@
             color: white;
         }
 
-        .yes-btn:hover {
-            background: #b02a37;
-        }
-
         .no-btn {
             background: #e2e8f0;
             color: #17365d;
         }
 
-        .no-btn:hover {
-            background: #cbd5e1;
+        /* Details Popup */
+        .details-modal-content {
+            max-width: 520px;
+            text-align: left;
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+
+        .details-subtitle {
+            color: #64748b;
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+
+        .detail-item {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 13px;
+            min-width: 0;
+        }
+
+        .detail-item span {
+            display: block;
+            color: #64748b;
+            font-size: 12px;
+            margin-bottom: 6px;
+        }
+
+        .detail-item strong {
+            display: block;
+            color: #17365d;
+            font-size: 14px;
+            overflow-wrap: anywhere;
+        }
+
+        .details-close {
+            display: block;
+            margin-left: auto;
+            padding: 10px 24px;
+            background: #17365d;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
         }
 
         /* Responsive */
-
         @media (max-width: 600px) {
-            .navbar {
-                padding: 16px 5%;
+            .navbar-inner {
+                width: 96%;
+                padding: 0 14px;
             }
 
             .brand {
@@ -340,141 +513,207 @@
             }
 
             .container {
-                margin: 20px 12px;
+                width: 96%;
+                margin: 18px auto;
                 padding: 20px 14px;
             }
 
-            .page-header h1 {
+            .page-title h1 {
                 font-size: 24px;
+            }
+
+            .page-header p {
+                font-size: 13px;
+            }
+
+            .booking-toolbar {
+                align-items: stretch;
+                flex-direction: column;
+            }
+
+            .booking-search {
+                max-width: 100%;
+            }
+
+            .status-filter select {
+                width: 100%;
+            }
+
+            table {
+                min-width: 1100px;
+            }
+
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .details-modal-content {
+                padding: 22px;
             }
         }
 
+        /* Keyboard Focus */
+        button:focus-visible,
+        a:focus-visible,
+        input:focus-visible,
+        select:focus-visible {
+            outline: 3px solid #60a5fa;
+            outline-offset: 3px;
+        }
     </style>
-
 </head>
 
 <body>
 
     <!-- Navbar -->
-
     <nav class="navbar">
+        <div class="navbar-inner">
+            <div class="brand">
+                Book <span>My</span> Seat
+            </div>
 
-        <div class="brand">
-            Book <span>My</span> Seat
+            <a href="{{ url_for('workspaces') }}">Home</a>
         </div>
-
-        <a href="{{ url_for('workspaces') }}">Home</a>
-
     </nav>
 
-
     <!-- Main Container -->
-
     <div class="container">
 
+        <!-- Page Heading -->
         <div class="page-header">
+            <div class="page-title">
+                <svg class="heading-icon" viewBox="0 0 24 24"
+                     xmlns="http://www.w3.org/2000/svg"
+                     aria-hidden="true">
+                    <rect x="5" y="3" width="14" height="18" rx="2"/>
+                    <path d="M9 3V2h6v1"/>
+                    <path d="M9 9h6"/>
+                    <path d="M9 13h6"/>
+                    <path d="M9 17h4"/>
+                </svg>
 
-            <h1>📋 My Bookings</h1>
+                <h1>My Bookings</h1>
+            </div>
 
-            <p>
-                View and manage all your workspace seat reservations.
-            </p>
-
+            <p>View and manage your workspace seat reservations.</p>
         </div>
 
-
         <!-- Flash Messages -->
-
         {% with messages = get_flashed_messages() %}
-
             {% if messages %}
-
                 {% for message in messages %}
-
-                    <div class="message">
-                        {{ message }}
-                    </div>
-
+                    <div class="message">{{ message }}</div>
                 {% endfor %}
-
             {% endif %}
-
         {% endwith %}
-
-
-        <!-- Booking Table -->
 
         {% if bookings %}
 
+            <!-- Search and Filter -->
+            <div class="booking-toolbar">
+
+                <div class="booking-search">
+                    <input type="text"
+                           id="bookingSearch"
+                           placeholder="Search Booking Reference ID or Workspace..."
+                           aria-label="Search bookings">
+                </div>
+
+                <div class="status-filter">
+                    <select id="statusFilter"
+                            aria-label="Filter by booking status">
+                        <option value="all">All Bookings</option>
+                        <option value="booked">Booked</option>
+                        <option value="cancelled">Cancelled</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <!-- Booking Table -->
             <div class="table-wrapper">
-
                 <table>
-
                     <thead>
                         <tr>
-                            <th>Booking ID</th>
+                            <th>Booking Reference ID</th>
                             <th>Workspace</th>
                             <th>Location</th>
-                            <th>Seat Number</th>
-                            <th>Booking Date</th>
+                            <th>Seat</th>
+                            <th>Reservation Date</th>
+                            <th>Time Slot</th>
                             <th>Status</th>
-                            <th>Action</th>
+                            <th>Actions</th>
                         </tr>
                     </thead>
 
                     <tbody>
-
                         {% for booking in bookings %}
-
                             <tr>
 
                                 <td class="booking-id">
-                                    #{{ booking.booking_id }}
+                                    {{ booking.booking_reference or "N/A" }}
                                 </td>
 
                                 <td class="workspace-name">
                                     {{ booking.workspace_name }}
                                 </td>
 
-                                <td>
-                                    {{ booking.location }}
+                                <td>{{ booking.location }}</td>
+
+                                <td class="seat-number">
+                                    {{ booking.seat_number }}
                                 </td>
 
                                 <td>
-                                    🪑 {{ booking.seat_number }}
+                                    {{ booking.reservation_date or "N/A" }}
                                 </td>
 
-                                <td>
-                                    {{ booking.booking_date }}
-                                </td>
+                                <td class="date-slot">
+                                    {% for slot in slot_options %}
+                                        {% if booking.slot_number == slot.number %}
+                                            {{ slot.label }}
+                                        {% endif %}
+                                    {% endfor %}
 
-                                <td>
-
-                                    {% if booking.status == 'Booked' %}
-
-                                        <span class="booked">
-                                            ✓ Booked
-                                        </span>
-
-                                    {% else %}
-
-                                        <span class="cancelled">
-                                            Cancelled
-                                        </span>
-
+                                    {% if not booking.slot_number %}
+                                        N/A
                                     {% endif %}
-
                                 </td>
 
                                 <td>
-
                                     {% if booking.status == 'Booked' %}
+                                        <span class="booked">✓ Booked</span>
+                                    {% else %}
+                                        <span class="cancelled">Cancelled</span>
+                                    {% endif %}
+                                </td>
 
+                                <td class="action-cell">
+
+                                    <!-- View Details -->
+                                    <button type="button"
+                                            class="view-details-btn"
+                                            data-reference="{{ booking.booking_reference or 'N/A' }}"
+                                            data-workspace="{{ booking.workspace_name }}"
+                                            data-location="{{ booking.location }}"
+                                            data-seat="{{ booking.seat_number }}"
+                                            data-date="{{ booking.reservation_date or 'N/A' }}"
+                                            data-slot="{% for slot in slot_options %}{% if booking.slot_number == slot.number %}{{ slot.label }}{% endif %}{% endfor %}"
+                                            data-status="{{ booking.status }}"
+                                            onclick="openDetailsPopup(this)">
+                                        View Details
+                                    </button>
+
+                                    <!-- Download PDF -->
+                                    <a href="{{ url_for('download_booking', booking_id=booking.booking_id) }}"
+                                       class="download-btn">
+                                        Download PDF
+                                    </a>
+
+                                    <!-- Cancel Booking -->
+                                    {% if booking.status == 'Booked' %}
                                         <form class="cancel-form"
-                                              action="{{ url_for(
-                                                  'cancel_booking',
-                                                  booking_id=booking.booking_id
-                                              ) }}"
+                                              action="{{ url_for('cancel_booking', booking_id=booking.booking_id) }}"
                                               method="POST">
 
                                             <input type="hidden"
@@ -483,37 +722,34 @@
 
                                             <button type="button"
                                                     class="cancel-btn"
+                                                    data-reference="{{ booking.booking_reference or 'N/A' }}"
                                                     onclick="openCancelPopup(this)">
                                                 Cancel Booking
                                             </button>
-
                                         </form>
-
                                     {% else %}
-
-                                        <span class="no-action">
-                                            No Action
-                                        </span>
-
+                                        <span class="no-action">No Action</span>
                                     {% endif %}
 
                                 </td>
-
                             </tr>
-
                         {% endfor %}
-
                     </tbody>
-
                 </table>
-
             </div>
 
         {% else %}
 
+            <!-- No Bookings -->
             <div class="empty">
-
-                <div class="empty-icon">🪑</div>
+                <div class="empty-icon">
+                    <svg viewBox="0 0 24 24"
+                         xmlns="http://www.w3.org/2000/svg">
+                        <path d="M5 11V7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v4"/>
+                        <path d="M4 11h16v5H4z"/>
+                        <path d="M5 16v4 M19 16v4"/>
+                    </svg>
+                </div>
 
                 <h2>No Bookings Yet!</h2>
 
@@ -522,18 +758,14 @@
                     Start exploring available workspaces.
                 </p>
 
-                <a href="{{ url_for('workspaces') }}"
-                   class="book-now">
+                <a href="{{ url_for('workspaces') }}" class="book-now">
                     Explore Workspaces
                 </a>
-
             </div>
 
         {% endif %}
 
-
-        <a href="{{ url_for('workspaces') }}"
-           class="back-link">
+        <a href="{{ url_for('workspaces') }}" class="back-link">
             ← Back to Workspaces
         </a>
 
@@ -543,9 +775,70 @@
 
     </div>
 
+    <!-- Booking Details Popup -->
+    <div class="modal"
+         id="detailsModal"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="detailsTitle">
 
-    <!-- Custom Cancellation Confirmation Popup -->
+        <div class="modal-content details-modal-content">
 
+            <h2 id="detailsTitle">Booking Details</h2>
+
+            <p class="details-subtitle">
+                Your workspace reservation information.
+            </p>
+
+            <div class="details-grid">
+
+                <div class="detail-item">
+                    <span>Booking Reference ID</span>
+                    <strong id="detailReference"></strong>
+                </div>
+
+                <div class="detail-item">
+                    <span>Booking Status</span>
+                    <strong id="detailStatus"></strong>
+                </div>
+
+                <div class="detail-item">
+                    <span>Workspace</span>
+                    <strong id="detailWorkspace"></strong>
+                </div>
+
+                <div class="detail-item">
+                    <span>Location</span>
+                    <strong id="detailLocation"></strong>
+                </div>
+
+                <div class="detail-item">
+                    <span>Seat Number</span>
+                    <strong id="detailSeat"></strong>
+                </div>
+
+                <div class="detail-item">
+                    <span>Reservation Date</span>
+                    <strong id="detailDate"></strong>
+                </div>
+
+                <div class="detail-item">
+                    <span>Time Slot</span>
+                    <strong id="detailSlot"></strong>
+                </div>
+
+            </div>
+
+            <button type="button"
+                    class="details-close"
+                    onclick="closeDetailsPopup()">
+                Close
+            </button>
+
+        </div>
+    </div>
+
+    <!-- Cancellation Confirmation Popup -->
     <div class="modal" id="cancelModal">
 
         <div class="modal-content">
@@ -558,6 +851,11 @@
                 Are you sure you want to cancel this booking?
             </p>
 
+            <div class="detail-item" style="margin-bottom: 20px;">
+                <span>Booking Reference ID</span>
+                <strong id="cancelBookingReference">-</strong>
+            </div>
+
             <div class="modal-buttons">
 
                 <button type="button"
@@ -569,28 +867,112 @@
                 <button type="button"
                         class="yes-btn"
                         onclick="confirmCancellation()">
-                    Yes
+                    Yes, Cancel
                 </button>
 
             </div>
 
         </div>
-
     </div>
 
-
     <!-- JavaScript -->
-
     <script>
 
+        /* Search and Status Filter */
+        function filterBookings() {
+
+            const searchInput = document.getElementById("bookingSearch");
+            const statusFilter = document.getElementById("statusFilter");
+
+            if (!searchInput || !statusFilter) return;
+
+            const searchValue = searchInput.value.toLowerCase().trim();
+            const statusValue = statusFilter.value;
+
+            const rows = document.querySelectorAll("tbody tr");
+
+            rows.forEach(function(row) {
+
+                const bookingId = row.cells[0].textContent.toLowerCase();
+                const workspaceName = row.cells[1].textContent.toLowerCase();
+                const bookingStatus = row.cells[6].textContent.toLowerCase();
+
+                const matchesSearch =
+                    bookingId.includes(searchValue) ||
+                    workspaceName.includes(searchValue);
+
+                const matchesStatus =
+                    statusValue === "all" ||
+                    bookingStatus.includes(statusValue);
+
+                row.style.display =
+                    matchesSearch && matchesStatus ? "" : "none";
+
+            });
+        }
+
+        const bookingSearch = document.getElementById("bookingSearch");
+        const statusFilter = document.getElementById("statusFilter");
+
+        if (bookingSearch) {
+            bookingSearch.addEventListener("input", filterBookings);
+        }
+
+        if (statusFilter) {
+            statusFilter.addEventListener("change", filterBookings);
+        }
+
+        /* Booking Details Popup */
+        function openDetailsPopup(button) {
+
+            document.getElementById("detailReference").textContent =
+                button.dataset.reference;
+
+            document.getElementById("detailStatus").textContent =
+                button.dataset.status;
+
+            document.getElementById("detailWorkspace").textContent =
+                button.dataset.workspace;
+
+            document.getElementById("detailLocation").textContent =
+                button.dataset.location;
+
+            document.getElementById("detailSeat").textContent =
+                button.dataset.seat;
+
+            document.getElementById("detailDate").textContent =
+                button.dataset.date;
+
+            document.getElementById("detailSlot").textContent =
+                button.dataset.slot || "Not available";
+
+            document.getElementById("detailsModal").classList.add("show");
+        }
+
+        function closeDetailsPopup() {
+            document.getElementById("detailsModal").classList.remove("show");
+        }
+
+        document.getElementById("detailsModal").addEventListener(
+            "click",
+            function(event) {
+                if (event.target === this) {
+                    closeDetailsPopup();
+                }
+            }
+        );
+
+        /* Cancellation Popup */
         let selectedCancelForm = null;
 
         function openCancelPopup(button) {
 
             selectedCancelForm = button.closest("form");
 
-            document.getElementById("cancelModal").classList.add("show");
+            document.getElementById("cancelBookingReference").textContent =
+                button.dataset.reference;
 
+            document.getElementById("cancelModal").classList.add("show");
         }
 
         function closeCancelPopup() {
@@ -598,42 +980,30 @@
             document.getElementById("cancelModal").classList.remove("show");
 
             selectedCancelForm = null;
-
         }
 
         function confirmCancellation() {
 
             if (selectedCancelForm) {
-
                 selectedCancelForm.submit();
-
             }
-
         }
-
-        // Close popup when clicking outside
 
         document.getElementById("cancelModal").addEventListener(
             "click",
             function(event) {
-
                 if (event.target === this) {
-
                     closeCancelPopup();
-
                 }
-
             }
         );
 
-        // Close popup using Escape key
-
+        /* Escape Key */
         document.addEventListener("keydown", function(event) {
 
             if (event.key === "Escape") {
-
                 closeCancelPopup();
-
+                closeDetailsPopup();
             }
 
         });
@@ -641,5 +1011,4 @@
     </script>
 
 </body>
-
 </html>

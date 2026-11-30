@@ -1,0 +1,220 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Details | Book My Seat</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        .navbar {
+            background: #142d4e;
+            color: white;
+            padding: 17px 5%;
+            font-size: 21px;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .card {
+            background: white;
+            padding: 28px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+        }
+
+        h2 {
+            margin-bottom: 25px;
+            color: #17365d;
+        }
+
+        .detail {
+            padding: 15px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .detail strong {
+            display: block;
+            color: #64748b;
+            font-size: 13px;
+            margin-bottom: 7px;
+        }
+
+        .active {
+            color: #16a34a;
+            font-weight: bold;
+        }
+
+        .inactive {
+            color: #dc2626;
+            font-weight: bold;
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+
+        .btn {
+            padding: 11px 17px;
+            border: none;
+            border-radius: 6px;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .edit {
+            background: #2563eb;
+        }
+
+        .deactivate {
+            background: #dc2626;
+        }
+
+        .activate {
+            background: #16a34a;
+        }
+/* Button Hover Effects */
+.edit:hover {
+    background: #1d4ed8;
+}
+
+.deactivate:hover {
+    background: #b91c1c;
+}
+
+.activate:hover {
+    background: #15803d;
+}
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #64748b;
+            font-size: 12px;
+        }
+        /* Keyboard Focus */
+.back-link:focus-visible,
+.btn:focus-visible {
+    outline: 3px solid #60a5fa;
+    outline-offset: 3px;
+}
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        Book My Seat | Admin
+    </nav>
+
+    <main class="container">
+
+        <a href="{{ url_for('admin_users') }}" class="back-link">
+            ← Back to Users
+        </a>
+
+        <div class="card">
+
+            <h2>User Details</h2>
+
+            <div class="detail">
+                <strong>User ID</strong>
+                {{ user.id }}
+            </div>
+
+            <div class="detail">
+                <strong>Name</strong>
+                {{ user.name }}
+            </div>
+
+            <div class="detail">
+                <strong>Email</strong>
+                {{ user.email }}
+            </div>
+
+            <div class="detail">
+                <strong>Account Status</strong>
+
+                {% if user.is_active == 1 %}
+                    <span class="active">Active</span>
+                {% else %}
+                    <span class="inactive">Inactive</span>
+                {% endif %}
+            </div>
+
+            <div class="actions">
+
+                <a href="{{ url_for('edit_user', user_id=user.id) }}"
+                   class="btn edit">
+                    Edit User
+                </a>
+
+                <form method="POST"
+                      action="{{ url_for('toggle_user_status', user_id=user.id) }}">
+
+                    <input type="hidden"
+                           name="csrf_token"
+                           value="{{ csrf_token() }}">
+
+                    {% if user.is_active == 1 %}
+
+                        <button type="submit"
+                                class="btn deactivate"
+                                onclick="return confirm('Are you sure you want to deactivate this user?')">
+                            Deactivate User
+                        </button>
+
+                    {% else %}
+
+                        <button type="submit"
+                                class="btn activate"
+                                onclick="return confirm('Are you sure you want to reactivate this user?')">
+                            Reactivate User
+                        </button>
+
+                    {% endif %}
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <footer>
+        © 2026 Book My Seat. All rights reserved.
+    </footer>
+
+</body>
+</html>

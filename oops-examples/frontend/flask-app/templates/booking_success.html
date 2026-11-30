@@ -18,17 +18,22 @@
             font-family: Arial, sans-serif;
             background: #f1f5f9;
             color: #1e293b;
+            min-height: 100vh;
         }
 
-        /* Navbar */
-
         .navbar {
-            background: #17365d;
+            background: #142d4e;
             color: white;
-            padding: 18px 6%;
+            padding: 15px 20px;
+        }
+
+        .navbar-inner {
+            max-width: 950px;
+            margin: 0 auto;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 15px;
         }
 
         .brand {
@@ -43,38 +48,37 @@
         .navbar a {
             color: white;
             text-decoration: none;
-            font-size: 14px;
+            font-size: 13px;
+            font-weight: bold;
+            background: #2563eb;
+            padding: 10px 17px;
+            border-radius: 7px;
         }
-
-        .navbar a:hover {
-            color: #93c5fd;
-        }
-
-        /* Main Container */
 
         .main-container {
             max-width: 850px;
-            margin: 40px auto;
+            width: 100%;
+            margin: 35px auto;
             padding: 0 20px;
         }
 
         .confirmation-card {
             background: white;
-            border-radius: 16px;
+            border-radius: 12px;
             padding: 35px;
-            box-shadow: 0 8px 30px rgba(15, 23, 42, 0.08);
+            box-shadow: 0 5px 20px rgba(15, 23, 42, 0.06);
         }
 
         /* Success Header */
 
         .success-header {
             text-align: center;
-            margin-bottom: 30px;
+            margin-bottom: 25px;
         }
 
         .success-icon {
-            width: 85px;
-            height: 85px;
+            width: 75px;
+            height: 75px;
             background: #dcfce7;
             color: #15803d;
             border: 5px solid #bbf7d0;
@@ -82,43 +86,32 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            font-size: 45px;
+            font-size: 40px;
             font-weight: bold;
-            margin: 0 auto 20px;
+            margin: 0 auto 15px;
         }
 
         .success-header h1 {
             color: #17365d;
-            font-size: 29px;
-            margin-bottom: 12px;
+            font-size: 26px;
+            margin-bottom: 10px;
         }
 
         .success-header p {
             color: #64748b;
             font-size: 14px;
-            line-height: 1.7;
+            line-height: 1.6;
         }
 
-        .success-label {
-            display: inline-block;
-            background: #dcfce7;
-            color: #15803d;
-            padding: 7px 15px;
-            border-radius: 20px;
-            font-size: 12px;
-            font-weight: bold;
-            margin-top: 15px;
-        }
-
-        /* Reference Box */
+        /* Reference */
 
         .reference-box {
             background: linear-gradient(135deg, #eff6ff, #dbeafe);
             border: 1px solid #bfdbfe;
             border-radius: 12px;
-            padding: 25px;
+            padding: 23px;
             text-align: center;
-            margin-bottom: 28px;
+            margin-bottom: 22px;
         }
 
         .reference-label {
@@ -133,19 +126,18 @@
             color: #17365d;
             font-size: 25px;
             font-weight: bold;
-            letter-spacing: 1px;
             overflow-wrap: anywhere;
         }
 
         .copy-button {
             margin-top: 15px;
-            padding: 9px 18px;
+            padding: 10px 18px;
             border: 1px solid #2563eb;
-            border-radius: 6px;
+            border-radius: 7px;
             color: #2563eb;
             background: white;
             cursor: pointer;
-            font-size: 12px;
+            font-size: 13px;
             font-weight: bold;
         }
 
@@ -159,15 +151,15 @@
             background: #f8fafc;
             border: 1px solid #e2e8f0;
             border-radius: 12px;
-            padding: 24px;
-            margin-bottom: 22px;
+            padding: 23px;
+            margin-bottom: 20px;
         }
 
         .section-heading {
             color: #17365d;
             font-size: 18px;
-            margin-bottom: 18px;
-            padding-bottom: 13px;
+            margin-bottom: 12px;
+            padding-bottom: 12px;
             border-bottom: 1px solid #e2e8f0;
         }
 
@@ -179,6 +171,7 @@
             padding: 13px 0;
             border-bottom: 1px solid #e9eef5;
             font-size: 14px;
+            line-height: 1.5;
         }
 
         .detail-row:last-child {
@@ -211,34 +204,18 @@
         .seat-list {
             display: flex;
             flex-wrap: wrap;
-            gap: 14px;
-            margin-top: 15px;
+            gap: 12px;
+            margin-top: 16px;
         }
 
         .seat-item {
             background: white;
             border: 1px solid #bbf7d0;
-            border-radius: 10px;
-            padding: 15px 18px;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .seat-icon {
-            font-size: 25px;
-        }
-
-        .seat-number {
-            font-weight: bold;
+            border-radius: 9px;
+            padding: 13px 18px;
             color: #17365d;
-        }
-
-        .seat-status {
-            color: #15803d;
-            font-size: 12px;
             font-weight: bold;
-            margin-top: 4px;
+            font-size: 14px;
         }
 
         /* Buttons */
@@ -247,28 +224,28 @@
             display: flex;
             justify-content: center;
             flex-wrap: wrap;
-            gap: 12px;
-            margin-top: 30px;
+            gap: 14px;
+            margin-top: 28px;
         }
 
         .btn {
             display: inline-block;
             text-decoration: none;
-            padding: 13px 21px;
+            padding: 13px 22px;
             border-radius: 7px;
             font-size: 13px;
             font-weight: bold;
-            transition: 0.2s;
             text-align: center;
+            transition: 0.2s;
         }
 
         .primary-btn {
-            background: #17365d;
+            background: #2563eb;
             color: white;
         }
 
         .primary-btn:hover {
-            background: #0f2745;
+            background: #1d4ed8;
         }
 
         .secondary-btn {
@@ -284,26 +261,38 @@
             text-align: center;
             color: #94a3b8;
             font-size: 12px;
-            margin-top: 28px;
+            margin-top: 22px;
+        }
+
+        button:focus-visible,
+        a:focus-visible {
+            outline: 3px solid #60a5fa;
+            outline-offset: 3px;
         }
 
         /* Responsive */
 
         @media (max-width: 600px) {
+
             .navbar {
-                padding: 16px 5%;
+                padding: 14px 5%;
             }
 
             .brand {
-                font-size: 19px;
+                font-size: 20px;
+            }
+
+            .main-container {
+                margin: 24px auto;
+                padding: 0 13px;
             }
 
             .confirmation-card {
-                padding: 22px 16px;
+                padding: 23px 16px;
             }
 
             .success-header h1 {
-                font-size: 24px;
+                font-size: 23px;
             }
 
             .reference-value {
@@ -311,11 +300,12 @@
             }
 
             .details-section {
-                padding: 17px;
+                padding: 18px 14px;
             }
 
             .detail-row {
                 font-size: 13px;
+                gap: 10px;
             }
 
             .button-container {
@@ -334,11 +324,15 @@
     <!-- Navbar -->
 
     <nav class="navbar">
-        <div class="brand">
-            Book <span>My</span> Seat
-        </div>
+        <div class="navbar-inner">
 
-        <a href="{{ url_for('workspaces') }}">Home</a>
+            <div class="brand">
+                Book <span>My</span> Seat
+            </div>
+
+            <a href="{{ url_for('workspaces') }}">Home</a>
+
+        </div>
     </nav>
 
     <main class="main-container">
@@ -355,12 +349,7 @@
 
                 <p>
                     Your workspace reservation has been completed successfully.
-                    Thank you for choosing Book My Seat.
                 </p>
-
-                <span class="success-label">
-                    ✓ BOOKING SUCCESSFUL
-                </span>
 
             </div>
 
@@ -369,7 +358,7 @@
             <div class="reference-box">
 
                 <div class="reference-label">
-                    YOUR BOOKING REFERENCE ID
+                    BOOKING REFERENCE ID
                 </div>
 
                 <div class="reference-value" id="bookingReference">
@@ -384,47 +373,16 @@
 
             </div>
 
-            <!-- User Details -->
-
-            <section class="details-section">
-
-                <h2 class="section-heading">
-                    👤 User Details
-                </h2>
-
-                <div class="detail-row">
-                    <span class="detail-label">Full Name</span>
-                    <span class="detail-value">
-                        {{ booking["contact_name"] }}
-                    </span>
-                </div>
-
-                <div class="detail-row">
-                    <span class="detail-label">Phone Number</span>
-                    <span class="detail-value">
-                        {{ booking["contact_phone"] }}
-                    </span>
-                </div>
-
-                <div class="detail-row">
-                    <span class="detail-label">Email Address</span>
-                    <span class="detail-value">
-                        {{ booking["contact_email"] }}
-                    </span>
-                </div>
-
-            </section>
-
             <!-- Booking Details -->
 
             <section class="details-section">
 
                 <h2 class="section-heading">
-                    📋 Booking Details
+                    Booking Details
                 </h2>
 
                 <div class="detail-row">
-                    <span class="detail-label">Workspace Name</span>
+                    <span class="detail-label">Workspace</span>
                     <span class="detail-value">
                         {{ booking["workspace_name"] }}
                     </span>
@@ -438,14 +396,25 @@
                 </div>
 
                 <div class="detail-row">
-                    <span class="detail-label">Booking Date & Time</span>
+                    <span class="detail-label">Reservation Date</span>
                     <span class="detail-value">
-                        {{ booking["booking_date"] }}
+                        {{ booking["reservation_date"] }}
                     </span>
                 </div>
 
                 <div class="detail-row">
-                    <span class="detail-label">Total Seats Booked</span>
+                    <span class="detail-label">Time Slot</span>
+                    <span class="detail-value">
+                        {% for slot in slot_options %}
+                            {% if slot.number == booking["slot_number"] %}
+                                {{ slot.label }}
+                            {% endif %}
+                        {% endfor %}
+                    </span>
+                </div>
+
+                <div class="detail-row">
+                    <span class="detail-label">Total Seats</span>
                     <span class="detail-value">
                         {{ bookings|length }}
                     </span>
@@ -453,8 +422,10 @@
 
                 <div class="detail-row">
                     <span class="detail-label">Booking Status</span>
-                    <span class="status">
-                        {{ booking["booking_status"] }}
+                    <span class="detail-value">
+                        <span class="status">
+                            {{ booking["booking_status"] }}
+                        </span>
                     </span>
                 </div>
 
@@ -465,7 +436,7 @@
             <section class="details-section">
 
                 <h2 class="section-heading">
-                    🪑 Selected Seats
+                    Selected Seats
                 </h2>
 
                 <div class="seat-list">
@@ -473,19 +444,7 @@
                     {% for item in bookings %}
 
                         <div class="seat-item">
-
-                            <span class="seat-icon">🪑</span>
-
-                            <div>
-                                <div class="seat-number">
-                                    {{ item["seat_number"] }}
-                                </div>
-
-                                <div class="seat-status">
-                                    {{ item["booking_status"] }}
-                                </div>
-                            </div>
-
+                            Seat {{ item["seat_number"] }}
                         </div>
 
                     {% endfor %}
@@ -494,13 +453,44 @@
 
             </section>
 
-            <!-- Navigation Buttons -->
+            <!-- Customer Details -->
+
+            <section class="details-section">
+
+                <h2 class="section-heading">
+                    Contact Details
+                </h2>
+
+                <div class="detail-row">
+                    <span class="detail-label">Name</span>
+                    <span class="detail-value">
+                        {{ booking["contact_name"] }}
+                    </span>
+                </div>
+
+                <div class="detail-row">
+                    <span class="detail-label">Phone</span>
+                    <span class="detail-value">
+                        {{ booking["contact_phone"] }}
+                    </span>
+                </div>
+
+                <div class="detail-row">
+                    <span class="detail-label">Email</span>
+                    <span class="detail-value">
+                        {{ booking["contact_email"] }}
+                    </span>
+                </div>
+
+            </section>
+
+            <!-- Navigation -->
 
             <div class="button-container">
 
                 <a href="{{ url_for('my_bookings') }}"
                    class="btn primary-btn">
-                    View My Bookings
+                    View My Bookings →
                 </a>
 
                 <a href="{{ url_for('workspaces') }}"
@@ -508,18 +498,10 @@
                     Back to Workspaces
                 </a>
 
-                <a href="{{ url_for(
-                    'display_seats',
-                    workspace_id=booking['workspace_id']
-                ) }}"
-                   class="btn secondary-btn">
-                    View Seats
-                </a>
-
             </div>
 
             <p class="footer-note">
-                Thank you for booking with Book My Seat!
+                Thank you for choosing Book My Seat!
             </p>
 
         </div>

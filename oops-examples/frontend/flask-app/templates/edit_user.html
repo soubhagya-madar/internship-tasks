@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit User | Book My Seat</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        .navbar {
+            background: #142d4e;
+            color: white;
+            padding: 17px 5%;
+            font-size: 21px;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .card {
+            background: white;
+            padding: 28px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+        }
+
+        h2 {
+            margin-bottom: 25px;
+            color: #17365d;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 20px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .save-btn {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+.save-btn:hover {
+    background: #1d4ed8;
+}
+
+.cancel-link:hover {
+    color: #1e293b;
+    text-decoration: underline;
+}
+        .cancel-link {
+            margin-left: 12px;
+            color: #64748b;
+            text-decoration: none;
+        }
+
+        .flash {
+            color: #dc2626;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #64748b;
+            font-size: 12px;
+        }
+        /* Keyboard Focus */
+.back-link:focus-visible,
+input:focus-visible,
+.save-btn:focus-visible,
+.cancel-link:focus-visible {
+    outline: 3px solid #60a5fa;
+    outline-offset: 3px;
+}
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        Book My Seat | Admin
+    </nav>
+
+    <main class="container">
+
+        <a href="{{ url_for('view_user', user_id=user.id) }}"
+           class="back-link">
+            ← Back to User Details
+        </a>
+
+        <div class="card">
+
+            <h2>Edit User</h2>
+
+            {% with messages = get_flashed_messages() %}
+                {% for message in messages %}
+                    <p class="flash">{{ message }}</p>
+                {% endfor %}
+            {% endwith %}
+
+            <form method="POST">
+
+                <input type="hidden"
+                       name="csrf_token"
+                       value="{{ csrf_token() }}">
+
+                <label for="name">Name</label>
+                <input type="text"
+                       id="name"
+                       name="name"
+                       value="{{ user.name }}"
+                       required>
+
+                <label for="email">Email</label>
+                <input type="email"
+                       id="email"
+                       name="email"
+                       value="{{ user.email }}"
+                       required>
+
+                <button type="submit" class="save-btn">
+                    Save Changes
+                </button>
+
+                <a href="{{ url_for('view_user', user_id=user.id) }}"
+                   class="cancel-link">
+                    Cancel
+                </a>
+
+            </form>
+
+        </div>
+
+    </main>
+
+    <footer>
+        © 2026 Book My Seat. All rights reserved.
+    </footer>
+
+</body>
+</html>

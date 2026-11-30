@@ -1,7 +1,6 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -16,15 +15,22 @@
 
         body {
             font-family: Arial, sans-serif;
-            background: #f1f5f9;
-            color: #1e293b;
+            background: #f5f7fb;
+            color: #172b4d;
+            min-height: 100vh;
         }
 
-        /* Navigation */
         .navbar {
             background: #142d4e;
             color: white;
-            padding: 17px 6%;
+            padding: 13px 20px;
+            width: 100%;
+        }
+
+        .navbar-inner {
+            max-width: 767px;
+            width: 100%;
+            margin: 0 auto;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -34,73 +40,146 @@
         .brand {
             font-size: 23px;
             font-weight: bold;
+            letter-spacing: 0.3px;
+            white-space: nowrap;
         }
 
         .brand span {
             color: #60a5fa;
         }
 
-        .navbar a {
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-shrink: 0;
+        }
+
+        .nav-actions form {
+            margin: 0;
+        }
+
+        .nav-actions a {
             color: white;
             text-decoration: none;
+            padding: 10px 16px;
+            border-radius: 7px;
             font-size: 14px;
             font-weight: bold;
             background: #2563eb;
-            padding: 10px 15px;
-            border-radius: 7px;
+            transition: background 0.2s;
+            white-space: nowrap;
         }
 
-        .navbar a:hover {
+        .nav-actions a:hover {
             background: #1d4ed8;
         }
 
-        /* Main container */
+        .logout {
+            background: #dc3545;
+            color: white;
+            padding: 10px 16px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            transition: background 0.2s;
+            white-space: nowrap;
+        }
+
+        .logout:hover {
+            background: #b91c1c;
+        }
+
         .main-container {
-            max-width: 1100px;
-            margin: 35px auto;
+            max-width: 807px;
+            width: 100%;
+            margin: 28px auto 35px;
             padding: 0 20px;
         }
 
-        /* Workspace banner */
         .workspace-header {
             background: linear-gradient(120deg, #17365d, #2563a6);
             color: white;
-            padding: 30px;
-            border-radius: 14px;
-            margin-bottom: 28px;
+            padding: 28px 25px;
+            min-height: 145px;
+            border-radius: 13px;
+            margin-bottom: 22px;
             position: relative;
             overflow: hidden;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
         }
 
         .workspace-header::after {
-            content: "🪑";
+            content: "";
             position: absolute;
-            right: 40px;
-            top: 15px;
-            font-size: 75px;
-            opacity: 0.2;
+            width: 180px;
+            height: 180px;
+            border: 2px solid rgba(255,255,255,0.12);
+            border-radius: 50%;
+            right: -45px;
+            top: -75px;
+        }
+
+        .workspace-header::before {
+            content: "";
+            position: absolute;
+            width: 110px;
+            height: 110px;
+            border: 2px solid rgba(255,255,255,0.10);
+            border-radius: 50%;
+            right: 100px;
+            bottom: -75px;
+        }
+
+        .workspace-building-icon {
+            position: absolute;
+            right: 30px;
+            top: 30px;
+            width: 55px;
+            height: 55px;
+            stroke: #bfdbfe;
+            stroke-width: 1.6;
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            opacity: 0.85;
+            z-index: 1;
+        }
+
+        .welcome-label {
+            color: #bfdbfe;
+            font-size: 10px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            position: relative;
+            z-index: 1;
         }
 
         .workspace-header h1 {
-            font-size: 27px;
-            margin-bottom: 12px;
+            font-size: 22px;
+            margin-bottom: 8px;
             position: relative;
             z-index: 1;
+            padding-right: 85px;
         }
 
         .workspace-header p {
-            color: #dbeafe;
-            font-size: 14px;
-            margin-top: 8px;
+            color: #e2e8f0;
+            font-size: 12px;
+            line-height: 1.5;
+            margin-top: 5px;
             position: relative;
             z-index: 1;
         }
 
-        /* Summary */
         .summary {
             background: white;
-            padding: 23px;
+            padding: 25px;
             border-radius: 13px;
+            border: 1px solid #e5eaf2;
             box-shadow: 0 3px 12px rgba(0,0,0,0.04);
             margin-bottom: 28px;
         }
@@ -130,8 +209,8 @@
         }
 
         .summary-card h3 {
-            font-size: 29px;
-            margin-bottom: 8px;
+            font-size: 31px;
+            margin-bottom: 9px;
         }
 
         .summary-card p {
@@ -154,33 +233,50 @@
             color: #b91c1c;
         }
 
-        /* Seat section */
         .seat-section {
             background: white;
-            padding: 26px;
+            padding: 28px;
             border-radius: 13px;
+            border: 1px solid #e5eaf2;
             box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+        }
+
+        .seat-section h2 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-chair-icon {
+            width: 23px;
+            height: 23px;
+            stroke: #17365d;
+            stroke-width: 1.8;
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            flex-shrink: 0;
         }
 
         .instruction {
             color: #64748b;
             font-size: 14px;
             margin-bottom: 20px;
-            line-height: 1.6;
+            line-height: 1.7;
         }
 
         .selection-count {
-            color: #2563eb;
+            color: #1d4ed8;
             background: #eff6ff;
+            border: 1px solid #bfdbfe;
             display: inline-block;
-            padding: 10px 15px;
-            border-radius: 7px;
+            padding: 11px 16px;
+            border-radius: 8px;
             font-weight: bold;
             font-size: 14px;
             margin-bottom: 22px;
         }
 
-        /* Legend */
         .legend {
             display: flex;
             flex-wrap: wrap;
@@ -217,7 +313,6 @@
             border: 2px solid #2563eb;
         }
 
-        /* Seat grid */
         .seat-container {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
@@ -225,14 +320,14 @@
         }
 
         .seat-card {
-            min-height: 130px;
+            min-height: 145px;
             border-radius: 11px;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
             gap: 10px;
-            padding: 13px;
+            padding: 14px;
             transition: 0.2s;
         }
 
@@ -244,6 +339,7 @@
         .available-seat:hover {
             background: #dcfce7;
             transform: translateY(-3px);
+            box-shadow: 0 5px 12px rgba(22,163,74,0.10);
         }
 
         .booked-seat {
@@ -255,17 +351,32 @@
         .selected-seat {
             background: #dbeafe;
             border: 2px solid #2563eb;
-            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+            box-shadow: 0 0 0 3px rgba(37,99,235,0.12);
             transform: translateY(-3px);
         }
 
         .seat-icon {
-            font-size: 27px;
+            width: 27px;
+            height: 27px;
+            stroke: #17365d;
+            stroke-width: 1.8;
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .booked-seat .seat-icon {
+            stroke: #b91c1c;
+        }
+
+        .selected-seat .seat-icon {
+            stroke: #1d4ed8;
         }
 
         .seat-number {
-            font-size: 18px;
+            font-size: 19px;
             font-weight: bold;
+            color: #17365d;
         }
 
         .seat-status {
@@ -286,7 +397,7 @@
         }
 
         .select-button {
-            padding: 8px 13px;
+            padding: 9px 14px;
             border: none;
             border-radius: 5px;
             background: #16a34a;
@@ -294,10 +405,19 @@
             cursor: pointer;
             font-size: 12px;
             font-weight: bold;
+            transition: background 0.2s;
+        }
+
+        .select-button:hover {
+            background: #15803d;
         }
 
         .selected-seat .select-button {
             background: #2563eb;
+        }
+
+        .selected-seat .select-button:hover {
+            background: #1d4ed8;
         }
 
         .disabled-button {
@@ -310,7 +430,6 @@
             font-size: 12px;
         }
 
-        /* Booking button */
         .book-button {
             margin-top: 28px;
             padding: 14px 25px;
@@ -321,11 +440,12 @@
             font-weight: bold;
             cursor: pointer;
             font-size: 15px;
-            transition: background 0.2s;
+            transition: 0.2s;
         }
 
-        .book-button:hover {
+        .book-button:hover:not(:disabled) {
             background: #1d4ed8;
+            transform: translateY(-2px);
         }
 
         .book-button:disabled {
@@ -333,7 +453,6 @@
             cursor: not-allowed;
         }
 
-        /* Links */
         .links {
             margin-top: 25px;
             display: flex;
@@ -352,12 +471,11 @@
             text-decoration: underline;
         }
 
-        /* Booking popup */
         .modal {
             display: none;
             position: fixed;
             inset: 0;
-            background: rgba(15, 23, 42, 0.68);
+            background: rgba(15,23,42,0.68);
             justify-content: center;
             align-items: center;
             padding: 20px;
@@ -374,6 +492,7 @@
             box-shadow: 0 10px 30px rgba(0,0,0,0.2);
             max-height: 90vh;
             overflow-y: auto;
+            position: relative;
         }
 
         .modal-icon {
@@ -466,7 +585,6 @@
             background: #cbd5e1;
         }
 
-        /* Footer */
         .footer {
             text-align: center;
             padding: 25px;
@@ -476,29 +594,48 @@
             border-top: 1px solid #e5eaf2;
         }
 
-        /* Responsive */
         @media (max-width: 600px) {
             .navbar {
-                flex-wrap: wrap;
-                gap: 12px;
-                padding: 16px 5%;
+                padding: 12px 16px;
+            }
+
+            .navbar-inner {
+                gap: 8px;
+            }
+
+            .brand {
+                font-size: 19px;
+            }
+
+            .nav-actions {
+                gap: 8px;
+            }
+
+            .nav-actions a,
+            .logout {
+                font-size: 12px;
+                padding: 9px 11px;
             }
 
             .main-container {
                 margin-top: 22px;
+                padding: 0 16px;
             }
 
             .workspace-header {
-                padding: 24px;
+                padding: 22px 20px;
             }
 
             .workspace-header h1 {
-                font-size: 23px;
+                font-size: 20px;
+                padding-right: 55px;
             }
 
-            .workspace-header::after {
-                right: 10px;
-                font-size: 45px;
+            .workspace-building-icon {
+                right: 15px;
+                top: 20px;
+                width: 45px;
+                height: 45px;
             }
 
             .summary-container {
@@ -506,7 +643,7 @@
             }
 
             .seat-section {
-                padding: 17px;
+                padding: 20px 17px;
             }
 
             .seat-container {
@@ -514,9 +651,32 @@
                 gap: 12px;
             }
 
+            .seat-card {
+                min-height: 140px;
+                padding: 12px 8px;
+            }
+
             .modal-content {
                 padding: 22px;
             }
+        }
+
+        @media (max-width: 350px) {
+            .navbar-inner {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        .nav-actions a:focus-visible,
+        .logout:focus-visible,
+        .select-button:focus-visible,
+        .book-button:focus-visible,
+        .confirm-button:focus-visible,
+        .cancel-button:focus-visible,
+        .links a:focus-visible {
+            outline: 3px solid #60a5fa;
+            outline-offset: 3px;
         }
     </style>
 </head>
@@ -525,15 +685,30 @@
 
     <!-- Navigation -->
     <nav class="navbar">
+        <div class="navbar-inner">
 
-        <div class="brand">
-            🪑 Book <span>My</span> Seat
+            <div class="brand">
+                Book <span>My</span> Seat
+            </div>
+
+            <div class="nav-actions">
+
+                <a href="{{ url_for('my_bookings') }}">
+                    My Bookings
+                </a>
+
+                <form action="{{ url_for('logout') }}" method="POST">
+                    <input type="hidden"
+                           name="csrf_token"
+                           value="{{ csrf_token() }}">
+
+                    <button type="submit" class="logout">
+                        Logout
+                    </button>
+                </form>
+
+            </div>
         </div>
-
-        <a href="{{ url_for('workspaces') }}">
-            ← Back to Workspaces
-        </a>
-
     </nav>
 
     <main class="main-container">
@@ -541,13 +716,89 @@
         <!-- Workspace information -->
         <div class="workspace-header">
 
+            <div class="welcome-label">
+                WORKSPACE BOOKING PLATFORM
+            </div>
+
+            <svg class="workspace-building-icon"
+                 viewBox="0 0 24 24"
+                 xmlns="http://www.w3.org/2000/svg"
+                 aria-hidden="true">
+                <rect x="4" y="2" width="16" height="20" rx="1"/>
+                <path d="M8 6h2 M14 6h2 M8 10h2 M14 10h2"/>
+                <path d="M8 14h2 M14 14h2 M10 22v-4h4v4"/>
+            </svg>
+
             <h1>{{ workspace['workspace_name'] }}</h1>
 
             <p>📍 {{ workspace['location'] }}</p>
 
-            <p>Select your preferred seats and reserve your workspace.</p>
+            <p>Select your preferred seats and reserve your workspace easily.</p>
 
         </div>
+
+        <!-- Reservation Date and Time Slot -->
+        <section class="summary">
+
+            <h2>Choose Date and Time Slot</h2>
+
+            <form method="GET"
+                  action="{{ url_for('display_seats', workspace_id=workspace['id']) }}">
+
+                <div class="form-group">
+
+                    <label for="reservation_date">
+                        Reservation Date
+                    </label>
+
+                    <input type="date"
+                           id="reservation_date"
+                           name="reservation_date"
+                           value="{{ reservation_date }}"
+                           min="{{ today_date }}"
+                           required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="slot_number">
+                        Select Time Slot
+                    </label>
+
+                    <select id="slot_number"
+                            name="slot_number"
+                            style="width:100%; padding:12px; border:1px solid #cbd5e1; border-radius:7px;">
+
+                        <option value="">Choose a time slot</option>
+
+                        {% for slot in slot_options %}
+
+                            <option value="{{ slot.number }}"
+                                {% if slot.number == slot_number %}selected{% endif %}
+                                {% if not slot.enabled %}disabled{% endif %}>
+
+                                {{ slot.label }}
+
+                                {% if not slot.enabled %}
+                                    (Unavailable)
+                                {% endif %}
+
+                            </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+                <button type="submit" class="book-button">
+                    Check Availability
+                </button>
+
+            </form>
+
+        </section>
 
         <!-- Seat Summary -->
         <section class="summary">
@@ -572,13 +823,23 @@
                 </div>
 
             </div>
-
         </section>
 
         <!-- Seat Selection -->
         <section class="seat-section">
 
-            <h2>🪑 Select Your Seats</h2>
+            <h2>
+                <svg class="section-chair-icon"
+                     viewBox="0 0 24 24"
+                     xmlns="http://www.w3.org/2000/svg"
+                     aria-hidden="true">
+                    <path d="M5 11V7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v4"/>
+                    <path d="M4 11h16v5H4z"/>
+                    <path d="M5 16v4 M19 16v4"/>
+                </svg>
+
+                Select Your Seats
+            </h2>
 
             <p class="instruction">
                 Choose your preferred seats below.
@@ -618,16 +879,31 @@
                        name="csrf_token"
                        value="{{ csrf_token() }}">
 
+                <input type="hidden"
+                       name="reservation_date"
+                       value="{{ reservation_date }}">
+
+                <input type="hidden"
+                       name="slot_number"
+                       value="{{ slot_number }}">
+
                 <div class="seat-container">
 
                     {% for seat in seats %}
 
-                        {% if seat['status'] == 'Available' %}
+                        {% if slot_number and seat['slot_status'] == 'Available' %}
 
                             <div class="seat-card available-seat"
                                  id="card-{{ seat['id'] }}">
 
-                                <div class="seat-icon">🪑</div>
+                                <svg class="seat-icon"
+                                     viewBox="0 0 24 24"
+                                     xmlns="http://www.w3.org/2000/svg"
+                                     aria-hidden="true">
+                                    <path d="M5 11V7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v4"/>
+                                    <path d="M4 11h16v5H4z"/>
+                                    <path d="M5 16v4 M19 16v4"/>
+                                </svg>
 
                                 <div class="seat-number">
                                     {{ seat['seat_number'] }}
@@ -657,13 +933,26 @@
 
                             <div class="seat-card booked-seat">
 
-                                <div class="seat-icon">🪑</div>
+                                <svg class="seat-icon"
+                                     viewBox="0 0 24 24"
+                                     xmlns="http://www.w3.org/2000/svg"
+                                     aria-hidden="true">
+                                    <path d="M5 11V7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v4"/>
+                                    <path d="M4 11h16v5H4z"/>
+                                    <path d="M5 16v4 M19 16v4"/>
+                                </svg>
 
                                 <div class="seat-number">
                                     {{ seat['seat_number'] }}
                                 </div>
 
-                                <p class="seat-status">Booked</p>
+                                <p class="seat-status">
+                                    {% if slot_number %}
+                                        Booked
+                                    {% else %}
+                                        Select a time slot first
+                                    {% endif %}
+                                </p>
 
                                 <button type="button"
                                         class="disabled-button"
@@ -701,10 +990,6 @@
                 ← Back to Workspaces
             </a>
 
-            <a href="{{ url_for('my_bookings') }}">
-                My Bookings
-            </a>
-
         </div>
 
     </main>
@@ -732,6 +1017,24 @@
                     {{ workspace['location'] }}
                 </p>
 
+                <!-- Reservation Date -->
+                <p>
+                    <strong>Reservation Date:</strong>
+                    {{ reservation_date }}
+                </p>
+
+                <!-- Time Slot -->
+                <p>
+                    <strong>Time Slot:</strong>
+
+                    {% for slot in slot_options %}
+                        {% if slot.number == slot_number %}
+                            {{ slot.label }}
+                        {% endif %}
+                    {% endfor %}
+
+                </p>
+
                 <p>
                     <strong>Selected Seats:</strong>
                     <span id="selectedSeatNumbers"></span>
@@ -745,42 +1048,33 @@
             </div>
 
             <div class="form-group">
-
                 <label for="fullName">Full Name</label>
-
                 <input type="text"
                        id="fullName"
                        placeholder="Enter your full name"
                        maxlength="100"
                        autocomplete="name"
                        required>
-
             </div>
 
             <div class="form-group">
-
                 <label for="phone">Phone Number</label>
-
                 <input type="tel"
                        id="phone"
                        placeholder="Enter your 10-digit phone number"
                        maxlength="15"
                        autocomplete="tel"
                        required>
-
             </div>
 
             <div class="form-group">
-
                 <label for="email">Email Address</label>
-
                 <input type="email"
                        id="email"
                        placeholder="Enter your email address"
                        maxlength="254"
                        autocomplete="email"
                        required>
-
             </div>
 
             <button type="button"
@@ -796,13 +1090,10 @@
             </button>
 
         </div>
-
     </div>
 
     <!-- JavaScript -->
     <script>
-
-        // Store selected seats.
         let selectedSeats = [];
 
         // Select or deselect a seat.
@@ -816,25 +1107,21 @@
 
             if (existingIndex !== -1) {
 
-                // Remove selected seat.
                 selectedSeats.splice(existingIndex, 1);
 
                 card.classList.remove("selected-seat");
                 card.classList.add("available-seat");
 
                 card.querySelector(".seat-status").textContent = "Available";
-
                 card.querySelector(".select-button").textContent = "Select Seat";
 
             } else {
 
-                // Maximum 5 seats.
                 if (selectedSeats.length >= 5) {
                     alert("You can select a maximum of 5 seats.");
                     return;
                 }
 
-                // Add selected seat.
                 selectedSeats.push({
                     id: seatId,
                     number: seatNumber
@@ -844,7 +1131,6 @@
                 card.classList.add("selected-seat");
 
                 card.querySelector(".seat-status").textContent = "Selected";
-
                 card.querySelector(".select-button").textContent = "Selected";
             }
 
@@ -857,8 +1143,11 @@
             document.getElementById("selectionCount").textContent =
                 "Selected Seats: " + selectedSeats.length + " / 5";
 
-            document.getElementById("bookButton").disabled =
-                selectedSeats.length === 0;
+            const bookButton = document.getElementById("bookButton");
+
+            if (bookButton) {
+                bookButton.disabled = selectedSeats.length === 0;
+            }
         }
 
         // Open booking popup.
@@ -899,7 +1188,6 @@
                 return;
             }
 
-            // Validate name.
             if (!fullName) {
                 alert("Please enter your full name.");
                 document.getElementById("fullName").focus();
@@ -911,7 +1199,6 @@
                 return;
             }
 
-            // Validate phone number.
             const cleanPhone = phone.replace(/[\s-]/g, "");
 
             if (!/^(?:\+91)?[6-9]\d{9}$/.test(cleanPhone)) {
@@ -920,7 +1207,6 @@
                 return;
             }
 
-            // Validate email.
             const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
             if (!emailPattern.test(email)) {
@@ -936,7 +1222,6 @@
 
             const form = document.getElementById("bookingForm");
 
-            // Add user details to the form.
             const details = {
                 full_name: fullName,
                 phone: cleanPhone,
@@ -954,7 +1239,6 @@
                 form.appendChild(input);
             });
 
-            // Add selected seat IDs.
             selectedSeats.forEach(seat => {
 
                 const input = document.createElement("input");
@@ -966,17 +1250,15 @@
                 form.appendChild(input);
             });
 
-            // Prevent multiple submissions.
             const confirmButton = document.getElementById("confirmButton");
 
             confirmButton.disabled = true;
             confirmButton.textContent = "Processing...";
 
-            // Submit form to Flask.
             form.submit();
         }
 
-        // Attach click event to each available seat button.
+        // Attach click event to available seats.
         document.querySelectorAll(".select-button").forEach(button => {
 
             button.addEventListener("click", function() {
@@ -985,41 +1267,31 @@
                 const seatNumber = this.dataset.seatNumber;
 
                 selectSeat(seatId, seatNumber);
-
             });
-
         });
 
-        // Continue to booking button.
+        // Booking buttons.
         document.getElementById("bookButton")?.addEventListener(
-            "click",
-            openModal
+            "click", openModal
         );
 
-        // Confirm booking button.
         document.getElementById("confirmButton")?.addEventListener(
-            "click",
-            confirmBooking
+            "click", confirmBooking
         );
 
-        // Cancel button.
         document.getElementById("cancelButton")?.addEventListener(
-            "click",
-            closeModal
+            "click", closeModal
         );
 
         // Close popup when clicking outside.
         document.getElementById("bookingModal").addEventListener(
             "click",
             function(event) {
-
                 if (event.target === this) {
                     closeModal();
                 }
-
             }
         );
-
     </script>
 
     <footer class="footer">

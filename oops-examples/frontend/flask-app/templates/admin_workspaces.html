@@ -25,7 +25,12 @@
         .navbar {
             background: #142d4e;
             color: white;
-            padding: 17px 6%;
+            padding: 15px 20px;
+        }
+
+        .navbar-inner {
+            max-width: 1005px;
+            margin: 0 auto;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -35,13 +40,20 @@
         .brand {
             font-size: 23px;
             font-weight: bold;
+            white-space: nowrap;
         }
 
         .brand span {
             color: #60a5fa;
         }
 
-        .navbar a {
+        .navbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .navbar-actions a {
             color: white;
             text-decoration: none;
             background: #2563eb;
@@ -49,19 +61,43 @@
             border-radius: 7px;
             font-size: 13px;
             font-weight: bold;
+            white-space: nowrap;
+            transition: 0.2s;
         }
 
-        .navbar a:hover {
+        .navbar-actions a:hover {
             background: #1d4ed8;
+        }
+
+        .navbar-actions form {
+            margin: 0;
+        }
+
+        .logout-button {
+            background: #dc2626;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: 0.2s;
+        }
+
+        .logout-button:hover {
+            background: #b91c1c;
         }
 
         /* Main container */
         .main-container {
-            max-width: 1100px;
+            max-width: 1050px;
             margin: 35px auto;
             padding: 0 20px;
         }
 
+        /* Page heading */
         .page-heading {
             margin-bottom: 25px;
         }
@@ -69,12 +105,36 @@
         .page-heading h1 {
             color: #17365d;
             font-size: 27px;
-            margin-bottom: 8px;
+            margin-bottom: 9px;
         }
 
         .page-heading p {
             color: #64748b;
             font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* Section heading */
+        .section-heading {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #17365d;
+            font-size: 19px;
+            margin-bottom: 20px;
+        }
+
+        .heading-icon {
+            width: 34px;
+            height: 34px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #eff6ff;
+            color: #2563eb;
+            border-radius: 8px;
+            font-size: 17px;
+            flex-shrink: 0;
         }
 
         /* Add workspace section */
@@ -82,66 +142,71 @@
             background: white;
             padding: 27px;
             border-radius: 12px;
-            box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+            border: 1px solid #e2e8f0;
             margin-bottom: 30px;
-        }
-
-        .section-heading {
-            color: #17365d;
-            font-size: 20px;
-            margin-bottom: 20px;
         }
 
         .form-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 18px;
+            gap: 20px;
         }
 
         .form-group label {
             display: block;
-            font-size: 14px;
+            font-size: 13px;
             font-weight: bold;
             color: #334155;
-            margin-bottom: 8px;
+            margin-bottom: 9px;
         }
 
         .form-group input {
             width: 100%;
-            padding: 12px;
+            padding: 13px;
             border: 1px solid #cbd5e1;
             border-radius: 7px;
             font-size: 14px;
+            color: #1e293b;
+            background: #fff;
+            transition: 0.2s;
         }
 
         .form-group input:focus {
             outline: none;
             border-color: #2563eb;
-            box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
         }
 
         .add-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
             background: #2563eb;
             color: white;
             border: none;
-            padding: 13px 22px;
+            padding: 13px 21px;
             border-radius: 7px;
             font-weight: bold;
             cursor: pointer;
-            margin-top: 20px;
-            font-size: 14px;
+            margin-top: 22px;
+            font-size: 13px;
+            transition: 0.2s;
         }
 
         .add-button:hover {
             background: #1d4ed8;
+            transform: translateY(-2px);
         }
 
-        /* Workspace list */
+        /* Workspace section */
         .workspace-section {
             background: white;
             padding: 27px;
             border-radius: 12px;
-            box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+            border: 1px solid #e2e8f0;
         }
 
         .workspace-list {
@@ -150,38 +215,61 @@
             gap: 20px;
         }
 
+        /* Workspace card */
         .workspace-card {
+            background: white;
             border: 1px solid #e2e8f0;
             border-radius: 11px;
             overflow: hidden;
-            background: #fff;
             transition: 0.2s;
         }
 
         .workspace-card:hover {
-            box-shadow: 0 5px 15px rgba(0,0,0,0.07);
+            border-color: #bfdbfe;
+            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.07);
             transform: translateY(-3px);
         }
 
         .workspace-card-header {
-            background: #eff6ff;
-            padding: 18px;
+            background: #f1f6fd;
+            padding: 19px;
             border-bottom: 1px solid #dbeafe;
+        }
+
+        .workspace-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .workspace-icon {
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #dbeafe;
+            color: #2563eb;
+            border-radius: 8px;
+            font-size: 17px;
+            flex-shrink: 0;
         }
 
         .workspace-card-header h3 {
             color: #17365d;
-            font-size: 18px;
-            margin-bottom: 8px;
+            font-size: 17px;
             overflow-wrap: anywhere;
         }
 
-        .workspace-card-header p {
+        .workspace-location {
             color: #64748b;
             font-size: 13px;
+            padding-left: 46px;
             overflow-wrap: anywhere;
         }
 
+        /* Workspace details */
         .workspace-content {
             padding: 20px;
         }
@@ -189,41 +277,49 @@
         .workspace-content label {
             display: block;
             color: #475569;
-            font-size: 13px;
+            font-size: 12px;
             font-weight: bold;
-            margin-bottom: 7px;
+            margin-bottom: 8px;
         }
 
         .workspace-content input {
             width: 100%;
-            padding: 10px;
+            padding: 11px;
             border: 1px solid #cbd5e1;
-            border-radius: 6px;
-            margin-bottom: 14px;
-            font-size: 14px;
+            border-radius: 7px;
+            margin-bottom: 15px;
+            font-size: 13px;
+            color: #334155;
+            transition: 0.2s;
         }
 
         .workspace-content input:focus {
             outline: none;
             border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.08);
         }
 
+        /* Card actions */
         .card-actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-top: 5px;
-        }
-
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 12px;
+}
         .action-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
             padding: 10px 14px;
             border: none;
-            border-radius: 6px;
+            border-radius: 7px;
             font-size: 12px;
             font-weight: bold;
             cursor: pointer;
             text-decoration: none;
             text-align: center;
+            transition: 0.2s;
         }
 
         .update-button {
@@ -233,6 +329,7 @@
 
         .update-button:hover {
             background: #1d4ed8;
+            transform: translateY(-2px);
         }
 
         .seats-button {
@@ -242,6 +339,7 @@
 
         .seats-button:hover {
             background: #bbf7d0;
+            transform: translateY(-2px);
         }
 
         .deactivate-button {
@@ -251,52 +349,60 @@
 
         .deactivate-button:hover {
             background: #fecaca;
+            transform: translateY(-2px);
+        }
+
+        /* Action separators */
+        .workspace-actions {
+            border-top: 1px solid #e2e8f0;
+            margin-top: 17px;
+            padding-top: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .workspace-actions form {
+            width: 100%;
+        }
+
+        .workspace-actions .action-button {
+            width: 100%;
         }
 
         /* Empty state */
         .empty-state {
             text-align: center;
-            padding: 35px 15px;
+            padding: 45px 15px;
             color: #64748b;
             background: #f8fafc;
             border-radius: 9px;
             border: 1px dashed #cbd5e1;
         }
 
+        .empty-icon {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
         .empty-state h3 {
             color: #17365d;
             margin-bottom: 9px;
+            font-size: 17px;
         }
 
-        /* Logout */
-        .logout-section {
-            display: flex;
-            justify-content: flex-end;
-            margin-top: 25px;
-        }
-
-        .logout-button {
-            background: #dc2626;
-            color: white;
-            border: none;
-            padding: 11px 20px;
-            border-radius: 7px;
-            font-weight: bold;
-            cursor: pointer;
-        }
-
-        .logout-button:hover {
-            background: #b91c1c;
+        .empty-state p {
+            font-size: 13px;
         }
 
         /* Footer */
         .footer {
             text-align: center;
             padding: 25px;
-            color: #94a3b8;
-            font-size: 13px;
+            color: #64748b;
+            font-size: 12px;
             margin-top: 35px;
-            border-top: 1px solid #e5eaf2;
+            border-top: 1px solid #e2e8f0;
         }
 
         /* Responsive */
@@ -311,13 +417,32 @@
         }
 
         @media (max-width: 500px) {
-            .navbar {
+            .navbar-inner {
                 flex-wrap: wrap;
-                padding: 16px 5%;
+            }
+
+            .brand {
+                font-size: 20px;
+            }
+
+            .navbar-actions {
+                width: 100%;
+                justify-content: space-between;
+                gap: 8px;
+            }
+
+            .navbar-actions a,
+            .logout-button {
+                font-size: 11px;
+                padding: 9px 10px;
             }
 
             .main-container {
-                margin-top: 23px;
+                margin-top: 24px;
+            }
+
+            .page-heading h1 {
+                font-size: 23px;
             }
 
             .add-section,
@@ -325,22 +450,30 @@
                 padding: 18px;
             }
 
-            .page-heading h1 {
-                font-size: 23px;
+            .section-heading {
+                font-size: 17px;
             }
 
-            .card-actions {
-                flex-direction: column;
-            }
-
-            .action-button {
+            .add-button {
                 width: 100%;
             }
+        }
 
-            .logout-section {
-                justify-content: flex-start;
+        @media (max-width: 350px) {
+            .navbar-actions {
+                flex-wrap: wrap;
             }
         }
+        /* Keyboard Focus */
+.navbar-actions a:focus-visible,
+.logout-button:focus-visible,
+.form-group input:focus-visible,
+.add-button:focus-visible,
+.workspace-content input:focus-visible,
+.action-button:focus-visible {
+    outline: 3px solid #60a5fa;
+    outline-offset: 3px;
+}
     </style>
 </head>
 
@@ -349,13 +482,33 @@
     <!-- Navigation -->
     <nav class="navbar">
 
-        <div class="brand">
-            🪑 Book <span>My</span> Seat
-        </div>
+        <div class="navbar-inner">
 
-        <a href="{{ url_for('admin_dashboard') }}">
-            ← Admin Dashboard
-        </a>
+            <div class="brand">
+                Book <span>My</span> Seat
+            </div>
+
+            <div class="navbar-actions">
+
+                <a href="{{ url_for('admin_dashboard') }}">
+                    ← Admin Dashboard
+                </a>
+
+                <form action="{{ url_for('logout') }}" method="POST">
+
+                    <input type="hidden"
+                           name="csrf_token"
+                           value="{{ csrf_token() }}">
+
+                    <button type="submit" class="logout-button">
+                        ↪ Logout
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
 
     </nav>
 
@@ -373,7 +526,10 @@
         <!-- Add New Workspace -->
         <section class="add-section">
 
-            <h2 class="section-heading">＋ Add New Workspace</h2>
+            <h2 class="section-heading">
+                <span class="heading-icon">＋</span>
+                Add New Workspace
+            </h2>
 
             <form action="{{ url_for('admin_workspaces') }}" method="POST">
 
@@ -412,7 +568,7 @@
                 </div>
 
                 <button type="submit" class="add-button">
-                    + Add Workspace
+                    ＋ Add Workspace
                 </button>
 
             </form>
@@ -422,7 +578,10 @@
         <!-- Existing Workspaces -->
         <section class="workspace-section">
 
-            <h2 class="section-heading">Existing Workspaces</h2>
+            <h2 class="section-heading">
+                <span class="heading-icon">▦</span>
+                Existing Workspaces
+            </h2>
 
             {% if workspaces %}
 
@@ -432,14 +591,24 @@
 
                         <div class="workspace-card">
 
+                            <!-- Workspace Header -->
                             <div class="workspace-card-header">
 
-                                <h3>🏢 {{ workspace.workspace_name }}</h3>
+                                <div class="workspace-title">
 
-                                <p>📍 {{ workspace.location }}</p>
+                                    <div class="workspace-icon">▦</div>
+
+                                    <h3>{{ workspace.workspace_name }}</h3>
+
+                                </div>
+
+                                <p class="workspace-location">
+                                    📍 {{ workspace.location }}
+                                </p>
 
                             </div>
 
+                            <!-- Workspace Content -->
                             <div class="workspace-content">
 
                                 <!-- Update Workspace Form -->
@@ -477,35 +646,31 @@
 
                                 </form>
 
-                                <!-- Manage Seats -->
-                                <div class="card-actions">
+                                <!-- Workspace Actions -->
+                                <div class="workspace-actions">
 
                                     <a class="action-button seats-button"
                                        href="{{ url_for('admin_seats', workspace_id=workspace.id) }}">
-                                        🪑 Manage Seats
+                                        Manage Seats →
                                     </a>
 
-                                </div>
+                                    <!-- Deactivate Workspace -->
+                                    <form action="{{ url_for('admin_deactivate_workspace', workspace_id=workspace.id) }}"
+                                          method="POST"
+                                          onsubmit="return confirm('Are you sure you want to deactivate this workspace?');">
 
-                                <!-- Deactivate Workspace -->
-                                <form action="{{ url_for('admin_deactivate_workspace', workspace_id=workspace.id) }}"
-                                      method="POST"
-                                      onsubmit="return confirm('Are you sure you want to deactivate this workspace?');">
-
-                                    <input type="hidden"
-                                           name="csrf_token"
-                                           value="{{ csrf_token() }}">
-
-                                    <div class="card-actions">
+                                        <input type="hidden"
+                                               name="csrf_token"
+                                               value="{{ csrf_token() }}">
 
                                         <button type="submit"
                                                 class="action-button deactivate-button">
                                             Deactivate Workspace
                                         </button>
 
-                                    </div>
+                                    </form>
 
-                                </form>
+                                </div>
 
                             </div>
 
@@ -519,6 +684,8 @@
 
                 <div class="empty-state">
 
+                    <div class="empty-icon">▦</div>
+
                     <h3>No Workspaces Found</h3>
 
                     <p>Add a new workspace using the form above.</p>
@@ -529,25 +696,9 @@
 
         </section>
 
-        <!-- Logout -->
-        <div class="logout-section">
-
-            <form action="{{ url_for('logout') }}" method="POST">
-
-                <input type="hidden"
-                       name="csrf_token"
-                       value="{{ csrf_token() }}">
-
-                <button type="submit" class="logout-button">
-                    Logout
-                </button>
-
-            </form>
-
-        </div>
-
     </main>
 
+    <!-- Footer -->
     <footer class="footer">
         © 2026 Book My Seat. All rights reserved.
     </footer>

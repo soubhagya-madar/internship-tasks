@@ -1,0 +1,375 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Reports | Book My Seat</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            color: #333;
+        }
+
+        nav {
+            background: #142d4e;
+            color: white;
+            padding: 18px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav h2 {
+            font-size: 21px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1250px;
+            margin: 35px auto;
+        }
+
+        .heading {
+            margin-bottom: 25px;
+        }
+
+        .heading h1 {
+            color: #142d4e;
+            margin-bottom: 8px;
+        }
+
+        .heading p {
+            color: #666;
+        }
+
+        .report-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            min-width: 950px;
+        }
+
+        th, td {
+            padding: 13px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        th {
+            background: #142d4e;
+            color: white;
+        }
+
+        tr:hover {
+            background: #f5f7fa;
+        }
+
+        .status {
+            font-weight: bold;
+        }
+
+        .booked {
+            color: green;
+        }
+
+        .cancelled {
+            color: red;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 25px;
+            color: #777;
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+
+        .pagination a {
+            padding: 10px 18px;
+            background: #142d4e;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .pagination a:hover {
+            background: #23466f;
+        }
+
+        .pagination span {
+            font-size: 14px;
+            color: #333;
+        }
+
+        @media(max-width: 600px) {
+            .container {
+                width: 95%;
+            }
+
+            nav h2 {
+                font-size: 17px;
+            }
+
+            nav a {
+                margin-left: 8px;
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <h2>Book My Seat - Admin</h2>
+
+        <div>
+            <a href="{{ url_for('admin_dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('admin_users') }}">Users</a>
+            <a href="{{ url_for('admin_workspaces') }}">Workspaces</a>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <div class="heading">
+            <h1>Booking Reports</h1>
+            <p>View all customer booking records.</p>
+        </div>
+
+        <div class="report-card">
+
+            <h3>All Bookings</h3>
+
+            <!-- Booking Filters -->
+            <form method="GET"
+                  action="{{ url_for('admin_booking_reports') }}"
+                  style="display:flex; flex-wrap:wrap; gap:15px; margin-top:20px; margin-bottom:20px; align-items:end;">
+
+                <div>
+                    <label>Reservation Date</label><br>
+                    <input type="date"
+                           name="date"
+                           value="{{ selected_date }}"
+                           style="padding:10px; margin-top:6px;">
+                </div>
+
+                <div>
+                    <label>Workspace</label><br>
+                    <select name="workspace"
+                            style="padding:10px; margin-top:6px;">
+
+                        <option value="">All Workspaces</option>
+
+                        {% for workspace in workspaces %}
+                        <option value="{{ workspace.id }}"
+                            {% if selected_workspace == workspace.id|string %}selected{% endif %}>
+                            {{ workspace.workspace_name }}
+                        </option>
+                        {% endfor %}
+
+                    </select>
+                </div>
+
+                <div>
+                    <label>Time Slot</label><br>
+                    <select name="slot"
+                            style="padding:10px; margin-top:6px;">
+
+                        <option value="">All Slots</option>
+
+                        <option value="1"
+                            {% if selected_slot == '1' %}selected{% endif %}>
+                            9 AM - 12 PM
+                        </option>
+
+                        <option value="2"
+                            {% if selected_slot == '2' %}selected{% endif %}>
+                            12 PM - 3 PM
+                        </option>
+
+                        <option value="3"
+                            {% if selected_slot == '3' %}selected{% endif %}>
+                            3 PM - 6 PM
+                        </option>
+
+                    </select>
+                </div>
+
+                <div>
+                    <label>Status</label><br>
+                    <select name="status"
+                            style="padding:10px; margin-top:6px;">
+
+                        <option value="">All Statuses</option>
+
+                        <option value="Booked"
+                            {% if selected_status == 'Booked' %}selected{% endif %}>
+                            Booked
+                        </option>
+
+                        <option value="Cancelled"
+                            {% if selected_status == 'Cancelled' %}selected{% endif %}>
+                            Cancelled
+                        </option>
+
+                    </select>
+                </div>
+
+                <button type="submit"
+                        style="padding:11px 22px; background:#142d4e; color:white; border:none; border-radius:5px; cursor:pointer;">
+                    Apply Filters
+                </button>
+
+                <a href="{{ url_for('admin_booking_reports') }}"
+                   style="padding:11px 18px; background:#eee; color:#333; text-decoration:none; border-radius:5px;">
+                    Reset
+                </a>
+                <a href="{{ url_for('export_booking_reports',
+    date=selected_date,
+    workspace=selected_workspace,
+    slot=selected_slot,
+    status=selected_status) }}"
+   style="padding:11px 18px; background:#198754; color:white; text-decoration:none; border-radius:5px;">
+    Export CSV
+</a>
+<a href="{{ url_for('export_booking_reports_excel',
+    date=selected_date,
+    workspace=selected_workspace,
+    slot=selected_slot,
+    status=selected_status) }}"
+   style="padding:11px 18px; background:#217346; color:white; text-decoration:none; border-radius:5px;">
+    Export Excel
+</a>
+
+            </form>
+
+            <!-- Total Records -->
+            <p style="margin-bottom:12px; color:#555;">
+                Total records: <strong>{{ total_records }}</strong>
+            </p>
+
+            <!-- Booking Table -->
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Reference ID</th>
+                        <th>User Name</th>
+                        <th>Email</th>
+                        <th>Workspace</th>
+                        <th>Location</th>
+                        <th>Seat</th>
+                        <th>Reservation Date</th>
+                        <th>Time Slot</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for booking in bookings %}
+
+                    <tr>
+                        <td>{{ booking.booking_reference or 'N/A' }}</td>
+                        <td>{{ booking.user_name }}</td>
+                        <td>{{ booking.user_email }}</td>
+                        <td>{{ booking.workspace_name }}</td>
+                        <td>{{ booking.location }}</td>
+                        <td>{{ booking.seat_number }}</td>
+                        <td>{{ booking.reservation_date or 'N/A' }}</td>
+                        <td>{{ slot_options.get(booking.slot_number, 'N/A') }}</td>
+
+                        <td>
+                            <span class="status {{ 'booked' if booking.status == 'Booked' else 'cancelled' }}">
+                                {{ booking.status }}
+                            </span>
+                        </td>
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="9" class="empty">
+                            No booking records found.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+            <!-- Pagination -->
+            <div class="pagination">
+
+                {% if page > 1 %}
+
+                <a href="{{ url_for('admin_booking_reports',
+                    date=selected_date,
+                    workspace=selected_workspace,
+                    slot=selected_slot,
+                    status=selected_status,
+                    page=page-1) }}">
+                    Previous
+                </a>
+
+                {% endif %}
+
+                <span>
+                    Page {{ page }} of {{ total_pages }}
+                </span>
+
+                {% if page < total_pages %}
+
+                <a href="{{ url_for('admin_booking_reports',
+                    date=selected_date,
+                    workspace=selected_workspace,
+                    slot=selected_slot,
+                    status=selected_status,
+                    page=page+1) }}">
+                    Next
+                </a>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
