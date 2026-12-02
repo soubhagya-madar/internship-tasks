@@ -216,7 +216,7 @@
             font-size: 12px;
         }
 
-        /* Status */
+        /* Booking Status */
         .booked,
         .cancelled {
             display: inline-flex;
@@ -235,6 +235,32 @@
         .cancelled {
             background: #fee2e2;
             color: #dc2626;
+        }
+
+        /* Attendance Status */
+        .attendance-status {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            white-space: nowrap;
+            margin: 6px 0;
+        }
+
+        .not-checked-in {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .checked-in {
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+
+        .checked-out {
+            background: #e2e8f0;
+            color: #475569;
         }
 
         /* Action Buttons */
@@ -278,6 +304,40 @@
 
         .cancel-btn:hover {
             background: #b02a37;
+        }
+
+        /* Check-in Button */
+        .check-in-btn {
+            background: #16a34a;
+            color: white;
+            border: none;
+            padding: 9px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            margin: 3px;
+        }
+
+        .check-in-btn:hover {
+            background: #15803d;
+        }
+
+        /* Check-out Button */
+        .check-out-btn {
+            background: #ea580c;
+            color: white;
+            border: none;
+            padding: 9px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            margin: 3px;
+        }
+
+        .check-out-btn:hover {
+            background: #c2410c;
         }
 
         .no-action {
@@ -593,6 +653,7 @@
                 </svg>
 
                 <h1>My Bookings</h1>
+                <!-- CHECK-MY-BOOKINGS-TEMPLATE -->
             </div>
 
             <p>View and manage your workspace seat reservations.</p>
@@ -642,6 +703,8 @@
                             <th>Reservation Date</th>
                             <th>Time Slot</th>
                             <th>Status</th>
+                            <th>Check-in Time</th>
+                            <th>Check-out Time</th>
                             <th>Actions</th>
                         </tr>
                     </thead>
@@ -680,14 +743,62 @@
                                     {% endif %}
                                 </td>
 
+                                <!-- Updated Status and Attendance -->
                                 <td>
-                                    {% if booking.status == 'Booked' %}
-                                        <span class="booked">✓ Booked</span>
-                                    {% else %}
-                                        <span class="cancelled">Cancelled</span>
-                                    {% endif %}
+    {% if booking.status|trim|lower == 'booked' %}
+
+        <span class="booked">✓ Booked</span>
+
+        {% if not booking.check_in_time %}
+
+            <form action="{{ url_for('check_in', booking_id=booking.booking_id) }}"
+                  method="POST">
+                <input type="hidden"
+                       name="csrf_token"
+                       value="{{ csrf_token() }}">
+
+                <button type="submit" class="check-in-btn">
+                    Check In
+                </button>
+            </form>
+
+        {% elif not booking.check_out_time %}
+
+            <form action="{{ url_for('check_out', booking_id=booking.booking_id) }}"
+                  method="POST">
+                <input type="hidden"
+                       name="csrf_token"
+                       value="{{ csrf_token() }}">
+
+                <button type="submit" class="check-out-btn">
+                    Check Out
+                </button>
+            </form>
+
+        {% else %}
+
+            <span class="no-action">Checked Out</span>
+
+        {% endif %}
+
+    {% else %}
+
+        <span class="cancelled">Cancelled</span>
+
+    {% endif %}
+</td>
+
+                                <!-- Check-in Time -->
+                                <td>
+                                    {{ booking.check_in_time or 'Not Checked In' }}
                                 </td>
 
+                                <!-- Check-out Time -->
+                                <td>
+                                    {{ booking.check_out_time or 'Not Checked Out' }}
+                                </td>
+
+                                <!-- Actions -->
                                 <td class="action-cell">
 
                                     <!-- View Details -->
@@ -710,8 +821,9 @@
                                         Download PDF
                                     </a>
 
-                                    <!-- Cancel Booking -->
-                                    {% if booking.status == 'Booked' %}
+                                    {% if booking.status|trim|lower == 'booked' %}
+
+                                        <!-- Cancel Booking -->
                                         <form class="cancel-form"
                                               action="{{ url_for('cancel_booking', booking_id=booking.booking_id) }}"
                                               method="POST">
@@ -727,8 +839,11 @@
                                                 Cancel Booking
                                             </button>
                                         </form>
+
                                     {% else %}
+
                                         <span class="no-action">No Action</span>
+
                                     {% endif %}
 
                                 </td>

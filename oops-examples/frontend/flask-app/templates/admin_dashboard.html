@@ -612,6 +612,39 @@
 
             </div>
 
+<!-- QR Booking Verification -->
+<div class="management-card" style="margin-top: 15px;">
+
+    <div>
+        <h3>📱 QR Booking Verification</h3>
+
+        <p>
+            Verify customer bookings using their booking reference
+            and perform customer check-in.
+        </p>
+    </div>
+
+    <a class="manage-button"
+       href="{{ url_for('admin_qr_verification') }}">
+        Verify Booking →
+    </a>
+
+</div>
+<!-- Check-in History -->
+<div class="management-card" style="margin-top: 15px;">
+    <div>
+        <h3>📋 Check-in & Check-out History</h3>
+        <p>
+            View all user check-ins and see whether
+            Admin or User performed the check-in.
+        </p>
+    </div>
+
+    <a class="manage-button"
+       href="{{ url_for('admin_check_in_history') }}">
+        View Check-in & Check-out History →
+    </a>
+</div>
         </section>
 
     </main>

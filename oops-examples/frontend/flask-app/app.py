@@ -9,11 +9,12 @@ import os
 import re
 import logging
 import csv
+import qrcode
 from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill, Alignment
 from io import StringIO
 from functools import wraps
-from datetime import datetime
+from datetime import datetime, date
 from io import BytesIO
 from xml.sax.saxutils import escape
 
@@ -47,6 +48,17 @@ logging.info("Application logging started")
 # ---------------- FLASK CONFIGURATION ----------------
 
 app = Flask(__name__)
+template_source = app.jinja_loader.get_source(
+    app.jinja_env, "my_bookings.html"
+)[0]
+
+print("MODIFY ENDPOINT IN TEMPLATE:", "modify_booking" in template_source)
+print("MODIFY BUTTON TEXT IN TEMPLATE:", "Modify Booking" in template_source)
+print("TEMPLATE FILE:", app.jinja_loader.get_source(
+    app.jinja_env, "my_bookings.html"
+)[1])
+print("FLASK ROOT PATH:", app.root_path)
+print("TEMPLATE SEARCH PATH:", app.jinja_loader.searchpath)
 app.secret_key = os.environ.get(
     "FLASK_SECRET_KEY",
     "book-my-seat-local-secret-key"
@@ -164,13 +176,17 @@ def create_table():
             ],
 
             "bookings": [
-                ("booking_reference", "TEXT"),
-                ("contact_name", "TEXT"),
-                ("contact_phone", "TEXT"),
-                ("contact_email", "TEXT"),
-                ("reservation_date", "TEXT"),
-                ("slot_number", "INTEGER")
-            ]
+    ("booking_reference", "TEXT"),
+    ("contact_name", "TEXT"),
+    ("contact_phone", "TEXT"),
+    ("contact_email", "TEXT"),
+    ("reservation_date", "TEXT"),
+    ("slot_number", "INTEGER"),
+    ("check_in_time", "TEXT"),
+    ("check_out_time", "TEXT"),
+    ("checked_in_by", "TEXT"),
+    ("checked_out_by", "TEXT")
+]
         }
 
         for table_name, columns_to_add in migrations.items():
@@ -1144,6 +1160,51 @@ def booking_success():
 
     # Remove saved IDs after displaying the booking
     session.pop("last_booking_ids", None)
+        # Remove saved IDs after displaying the booking
+    session.pop("last_booking_ids", None)
+
+       # Remove saved IDs after displaying the booking
+    session.pop("last_booking_ids", None)
+
+        # Generate QR code for booking verification
+    booking_reference = bookings[0]["booking_reference"]
+
+    verification_url = (
+    f"http://10.127.120.139:5000/verify-booking/{booking_reference}"
+)
+
+    qr = qrcode.make(verification_url)
+
+    # Create a unique QR code filename
+    qr_filename = f"booking_qr_{booking_reference}.png"
+
+    # Save QR code inside static folder
+    qr_path = os.path.join(
+        app.root_path,
+        "static",
+        qr_filename
+    )
+
+    qr.save(qr_path)
+
+    # Create a unique QR code filename
+    qr_filename = f"booking_qr_{booking_reference}.png"
+
+    # Save QR code inside static folder
+    qr_path = os.path.join(
+        app.root_path,
+        "static",
+        qr_filename
+    )
+
+    qr.save(qr_path)
+
+    # Available time slots
+    slot_options = [
+        {"number": 1, "label": "9 AM - 12 PM"},
+        {"number": 2, "label": "12 PM - 3 PM"},
+        {"number": 3, "label": "3 PM - 6 PM"}
+    ]
 
     # Available time slots
     slot_options = [
@@ -1153,14 +1214,280 @@ def booking_success():
     ]
 
     return render_template(
-        "booking_success.html",
+    "booking_success.html",
+    bookings=bookings,
+    booking=bookings[0],
+    slot_options=slot_options,
+    qr_filename=qr_filename
+)
+# ---------------- VERIFY BOOKING ----------------
+
+@app.route("/verify-booking/<booking_reference>")
+def verify_booking(booking_reference):
+
+    conn = connect_db()
+
+    try:
+        bookings = conn.execute("""
+                        SELECT
+                b.booking_reference,
+                b.reservation_date,
+                b.slot_number,
+                b.status,
+                b.check_in_time,
+                b.check_out_time,
+                s.seat_number,
+                w.workspace_name,
+                w.location
+            FROM bookings b
+            JOIN seats s ON b.seat_id = s.id
+            JOIN workspaces w ON s.workspace_id = w.id
+            WHERE b.booking_reference = ?
+        """, (booking_reference,)).fetchall()
+
+    finally:
+        conn.close()
+
+    if not bookings:
+        return render_template("verify_booking.html", bookings=[])
+
+    slot_options = {
+        1: "9 AM - 12 PM",
+        2: "12 PM - 3 PM",
+        3: "3 PM - 6 PM"
+    }
+
+    return render_template(
+        "verify_booking.html",
         bookings=bookings,
-        booking=bookings[0],
         slot_options=slot_options
     )
 
+# ---------------- ADMIN QR CHECK IN ----------------
 
+@app.route("/admin/qr-check-in/<booking_reference>", methods=["POST"])
+@admin_required
+def admin_qr_check_in(booking_reference):
 
+    conn = connect_db()
+
+    try:
+        conn.execute("BEGIN IMMEDIATE")
+
+        now = datetime.now()
+        today = now.strftime("%Y-%m-%d")
+
+        bookings = conn.execute("""
+            SELECT *
+            FROM bookings
+            WHERE booking_reference = ?
+            AND status = 'Booked'
+        """, (booking_reference,)).fetchall()
+
+        if not bookings:
+            flash("Invalid or cancelled booking.")
+            return redirect(url_for(
+                "verify_booking",
+                booking_reference=booking_reference
+            ))
+
+        for booking in bookings:
+
+            if booking["reservation_date"] != today:
+                flash("Check-in is allowed only on the reservation date.")
+                return redirect(url_for(
+                    "verify_booking",
+                    booking_reference=booking_reference
+                ))
+
+            if booking["check_in_time"]:
+                flash("Customer has already checked in.")
+                return redirect(url_for(
+                    "verify_booking",
+                    booking_reference=booking_reference
+                ))
+
+            if booking["check_out_time"]:
+                flash("Customer has already checked out.")
+                return redirect(url_for(
+                    "verify_booking",
+                    booking_reference=booking_reference
+                ))
+
+            slot_starts = {
+                1: "09:00",
+                2: "12:00",
+                3: "15:00"
+            }
+
+            slot_ends = {
+                1: "12:00",
+                2: "15:00",
+                3: "18:00"
+            }
+
+            slot = booking["slot_number"]
+
+            if slot not in slot_starts:
+                flash("Invalid booking time slot.")
+                return redirect(url_for(
+                    "verify_booking",
+                    booking_reference=booking_reference
+                ))
+
+            start_time = datetime.strptime(
+                slot_starts[slot], "%H:%M"
+            ).time()
+
+            end_time = datetime.strptime(
+                slot_ends[slot], "%H:%M"
+            ).time()
+
+            if now.time() < start_time or now.time() >= end_time:
+                flash("Check-in is allowed only during the booked time slot.")
+                return redirect(url_for(
+                    "verify_booking",
+                    booking_reference=booking_reference
+                ))
+
+        check_in_time = now.strftime("%Y-%m-%d %H:%M:%S")
+
+        conn.execute("""
+    UPDATE bookings
+    SET check_in_time = ?,
+        checked_in_by = 'Admin'
+    WHERE booking_reference = ?
+    AND status = 'Booked'
+    AND check_in_time IS NULL
+""", (check_in_time, booking_reference))
+
+        conn.commit()
+        flash("Customer checked in successfully!")
+
+    except sqlite3.Error:
+        conn.rollback()
+        logging.exception("Admin QR check-in error")
+        flash("Unable to complete check-in.")
+
+    finally:
+        conn.close()
+
+    return redirect(url_for(
+        "verify_booking",
+        booking_reference=booking_reference
+    ))
+# ---------------- ADMIN QR CHECK OUT ----------------
+
+@app.route("/admin/qr-check-out/<booking_reference>", methods=["POST"])
+@admin_required
+def admin_qr_check_out(booking_reference):
+
+    conn = connect_db()
+
+    try:
+        conn.execute("BEGIN IMMEDIATE")
+
+        bookings = conn.execute("""
+            SELECT *
+            FROM bookings
+            WHERE booking_reference = ?
+            AND status = 'Booked'
+        """, (booking_reference,)).fetchall()
+
+        if not bookings:
+            flash("Invalid or cancelled booking.")
+            return redirect(url_for(
+                "verify_booking",
+                booking_reference=booking_reference
+            ))
+
+        now = datetime.now()
+
+        for booking in bookings:
+
+            if not booking["check_in_time"]:
+                flash("User must check in before checking out.")
+                return redirect(url_for(
+                    "verify_booking",
+                    booking_reference=booking_reference
+                ))
+
+            if booking["check_out_time"]:
+                flash("User has already checked out.")
+                return redirect(url_for(
+                    "verify_booking",
+                    booking_reference=booking_reference
+                ))
+
+            check_in_datetime = datetime.strptime(
+                booking["check_in_time"],
+                "%Y-%m-%d %H:%M:%S"
+            )
+
+            if now <= check_in_datetime:
+                flash("Check-out must be after check-in.")
+                return redirect(url_for(
+                    "verify_booking",
+                    booking_reference=booking_reference
+                ))
+
+        check_out_time = now.strftime("%Y-%m-%d %H:%M:%S")
+
+        conn.execute("""
+            UPDATE bookings
+            SET check_out_time = ?,
+                checked_out_by = 'Admin'
+            WHERE booking_reference = ?
+            AND status = 'Booked'
+            AND check_in_time IS NOT NULL
+            AND check_out_time IS NULL
+        """, (check_out_time, booking_reference))
+
+        conn.commit()
+        flash("User checked out successfully!")
+
+    except (sqlite3.Error, ValueError):
+        conn.rollback()
+        logging.exception("Admin QR check-out error")
+        flash("Unable to complete check-out.")
+
+    finally:
+        conn.close()
+
+    return redirect(url_for(
+        "verify_booking",
+        booking_reference=booking_reference
+    ))
+# ---------------- ADMIN CHECK-IN HISTORY ----------------
+
+@app.route("/admin/check-in-history")
+@admin_required
+def admin_check_in_history():
+
+    conn = connect_db()
+
+    try:
+        check_in_history = conn.execute("""
+            SELECT
+    b.booking_reference,
+    u.name AS user_name,
+    b.check_in_time,
+    b.checked_in_by,
+    b.check_out_time,
+    b.checked_out_by
+            FROM bookings b
+            JOIN users u ON b.user_id = u.id
+            WHERE b.check_in_time IS NOT NULL
+            ORDER BY b.check_in_time DESC
+        """).fetchall()
+
+    finally:
+        conn.close()
+
+    return render_template(
+        "admin_check_in_history.html",
+        check_in_history=check_in_history
+    )
 
 # ---------------- MY BOOKINGS ----------------
 
@@ -1178,9 +1505,11 @@ def my_bookings():
                 b.id AS booking_id,
                 b.booking_reference,
                 b.reservation_date,
-                b.slot_number,
-                b.status,
-                s.seat_number,
+b.slot_number,
+b.status,
+b.check_in_time,
+b.check_out_time,
+s.seat_number,
                 w.workspace_name,
                 w.location
             FROM bookings b
@@ -1189,6 +1518,17 @@ def my_bookings():
             WHERE b.user_id = ?
             ORDER BY b.id DESC
         """, (session["user_id"],)).fetchall()
+        print(
+    "MY BOOKINGS CHECK-IN STATUS:",
+    [
+        (
+            row["booking_reference"],
+            row["check_in_time"],
+            row["check_out_time"]
+        )
+        for row in bookings
+    ]
+)
 
     finally:
         conn.close()
@@ -1204,6 +1544,175 @@ def my_bookings():
         bookings=bookings,
         slot_options=slot_options
     )
+
+# ---------------- CHECK IN ----------------
+
+@app.route("/check-in/<int:booking_id>", methods=["POST"])
+def check_in(booking_id):
+
+    if "user_id" not in session:
+        return redirect(url_for("login"))
+
+    conn = connect_db()
+
+    try:
+        booking = conn.execute("""
+            SELECT *
+            FROM bookings
+            WHERE id = ?
+            AND user_id = ?
+            AND status = 'Booked'
+        """, (booking_id, session["user_id"])).fetchone()
+
+        if booking is None:
+            flash("Booking not found or cancelled.")
+            return redirect(url_for("my_bookings"))
+
+        # Check reservation date
+        now = datetime.now()
+        today = now.strftime("%Y-%m-%d")
+
+        if booking["reservation_date"] != today:
+            flash("Check-in is allowed only on the reservation date.")
+            return redirect(url_for("my_bookings"))
+
+        # Prevent duplicate check-in
+        if booking["check_in_time"]:
+            flash("You have already checked in.")
+            return redirect(url_for("my_bookings"))
+
+        if booking["check_out_time"]:
+            flash("You have already checked out.")
+            return redirect(url_for("my_bookings"))
+
+        # Check booked time slot
+        slot_starts = {
+            1: "09:00",
+            2: "12:00",
+            3: "15:00"
+        }
+
+        slot_ends = {
+            1: "12:00",
+            2: "15:00",
+            3: "18:00"
+        }
+
+        slot_number = booking["slot_number"]
+
+        if slot_number not in slot_starts:
+            flash("Invalid booking time slot.")
+            return redirect(url_for("my_bookings"))
+
+        start_time = datetime.strptime(
+            slot_starts[slot_number], "%H:%M"
+        ).time()
+
+        end_time = datetime.strptime(
+            slot_ends[slot_number], "%H:%M"
+        ).time()
+
+        if now.time() < start_time or now.time() >= end_time:
+            flash("Check-in is allowed only during your booked time slot.")
+            return redirect(url_for("my_bookings"))
+
+        # Save check-in time
+        check_in_time = now.strftime("%Y-%m-%d %H:%M:%S")
+
+        conn.execute("""
+    UPDATE bookings
+    SET check_in_time = ?,
+        checked_in_by = 'User'
+    WHERE id = ?
+    AND user_id = ?
+""", (check_in_time, booking_id, session["user_id"]))
+
+        conn.commit()
+        flash("Check-in successful!")
+
+    except sqlite3.Error:
+        conn.rollback()
+        logging.exception("Check-in error for booking %s", booking_id)
+        flash("Unable to check in.")
+
+    finally:
+        conn.close()
+
+    return redirect(url_for("my_bookings"))
+
+
+# ---------------- CHECK OUT ----------------
+
+@app.route("/check-out/<int:booking_id>", methods=["POST"])
+def check_out(booking_id):
+
+    if "user_id" not in session:
+        return redirect(url_for("login"))
+
+    conn = connect_db()
+
+    try:
+        booking = conn.execute("""
+            SELECT *
+            FROM bookings
+            WHERE id = ?
+            AND user_id = ?
+            AND status = 'Booked'
+        """, (booking_id, session["user_id"])).fetchone()
+
+        if booking is None:
+            flash("Booking not found or cancelled.")
+            return redirect(url_for("my_bookings"))
+
+        if not booking["check_in_time"]:
+            flash("Please check in before checking out.")
+            return redirect(url_for("my_bookings"))
+
+        if booking["check_out_time"]:
+            flash("You have already checked out.")
+            return redirect(url_for("my_bookings"))
+
+        # Get current date and time
+        now = datetime.now()
+
+        # Convert saved check-in time into datetime
+        check_in_datetime = datetime.strptime(
+            booking["check_in_time"],
+            "%Y-%m-%d %H:%M:%S"
+        )
+
+        # Ensure check-out is after check-in
+        if now <= check_in_datetime:
+            flash("Check-out time must be later than check-in time.")
+            return redirect(url_for("my_bookings"))
+
+        # Save check-out time
+        check_out_time = now.strftime("%Y-%m-%d %H:%M:%S")
+
+        conn.execute("""
+    UPDATE bookings
+    SET check_out_time = ?,
+        checked_out_by = 'User'
+    WHERE id = ?
+    AND user_id = ?
+    AND check_in_time IS NOT NULL
+    AND check_out_time IS NULL
+""", (check_out_time, booking_id, session["user_id"]))
+
+        conn.commit()
+        flash("Check-out successful!")
+
+    except (sqlite3.Error, ValueError):
+        conn.rollback()
+        logging.exception("Check-out error for booking %s", booking_id)
+        flash("Unable to check out.")
+
+    finally:
+        conn.close()
+
+    return redirect(url_for("my_bookings"))
+
+
 
 # ---------------- DOWNLOAD BOOKING PDF ----------------
 
@@ -1330,8 +1839,7 @@ def download_booking(booking_id):
 
     finally:
         conn.close()
-
-
+       
 
 # ---------------- CANCEL BOOKING ----------------
 
@@ -1404,11 +1912,6 @@ def cancel_booking(booking_id):
 #                    ADMIN MODULE
 # ==================================================
 
-
-
-
-
-
 # ---------------- ADMIN DASHBOARD ----------------
 
 @app.route("/admin")
@@ -1465,6 +1968,7 @@ def admin_dashboard():
 
     finally:
         conn.close()
+        print("ACTUAL TEMPLATE FILE:", app.jinja_env.get_template("my_bookings.html").filename)
 
     return render_template(
         "admin_dashboard.html",
@@ -1507,6 +2011,8 @@ def admin_booking_reports():
                 b.reservation_date,
                 b.slot_number,
                 b.status,
+                b.check_in_time,
+                b.check_out_time,
                 s.seat_number,
                 w.workspace_name,
                 w.location,
@@ -1822,7 +2328,28 @@ def export_booking_reports_excel():
         as_attachment=True,
         download_name="Booking_Reports.xlsx"
     )
+# ---------------- ADMIN QR VERIFICATION PAGE ----------------
 
+@app.route("/admin/qr-verification", methods=["GET", "POST"])
+@admin_required
+def admin_qr_verification():
+
+    if request.method == "POST":
+
+        booking_reference = request.form.get(
+            "booking_reference", ""
+        ).strip()
+
+        if not booking_reference:
+            flash("Please enter a booking reference.")
+            return redirect(url_for("admin_qr_verification"))
+
+        return redirect(url_for(
+            "verify_booking",
+            booking_reference=booking_reference
+        ))
+
+    return render_template("admin_qr_verification.html")
 
 
 
@@ -2447,6 +2974,7 @@ def internal_server_error(error):
 
 # ---------------- RUN APPLICATION ----------------
 print(app.url_map)
+
 if __name__ == "__main__":
 
     create_table()
@@ -2455,7 +2983,7 @@ if __name__ == "__main__":
     print("Starting Flask server...")
 
     app.run(
-        host="127.0.0.1",
+        host="0.0.0.0",
         port=5000,
         debug=False,
         use_reloader=False

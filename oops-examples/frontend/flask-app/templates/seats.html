@@ -314,10 +314,18 @@
         }
 
         .seat-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
-            gap: 17px;
-        }
+    display: grid;
+    grid-template-columns: repeat(2, 115px) 35px repeat(3, 115px);
+    gap: 17px;
+    width: max-content;
+    max-width: 100%;
+    margin: 25px auto;
+    justify-content: center;
+}
+
+.seat-aisle {
+    min-height: 20px;
+}
 
         .seat-card {
             min-height: 145px;
@@ -647,9 +655,16 @@
             }
 
             .seat-container {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-                gap: 12px;
-            }
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr))
+        15px
+        repeat(3, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.seat-aisle {
+    min-height: 15px;
+}
 
             .seat-card {
                 min-height: 140px;
@@ -886,24 +901,27 @@
                 <input type="hidden"
                        name="slot_number"
                        value="{{ slot_number }}">
+                       <div class="workspace-entrance">
+    <span> <i class="fas fa-door-open"></i> ENTRANCE </span>
+</div>
 
                 <div class="seat-container">
 
-                    {% for seat in seats %}
+    {% for seat in seats %}
 
                         {% if slot_number and seat['slot_status'] == 'Available' %}
 
                             <div class="seat-card available-seat"
                                  id="card-{{ seat['id'] }}">
 
-                                <svg class="seat-icon"
-                                     viewBox="0 0 24 24"
-                                     xmlns="http://www.w3.org/2000/svg"
-                                     aria-hidden="true">
-                                    <path d="M5 11V7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v4"/>
-                                    <path d="M4 11h16v5H4z"/>
-                                    <path d="M5 16v4 M19 16v4"/>
-                                </svg>
+                            <svg class="seat-icon"
+     viewBox="0 0 24 24"
+     xmlns="http://www.w3.org/2000/svg"
+     aria-hidden="true">
+    <path d="M3 9h18v3H3z"/>
+    <path d="M5 12v8 M19 12v8"/>
+    <path d="M8 9V5h8v4"/>
+</svg>
 
                                 <div class="seat-number">
                                     {{ seat['seat_number'] }}
@@ -933,14 +951,14 @@
 
                             <div class="seat-card booked-seat">
 
-                                <svg class="seat-icon"
-                                     viewBox="0 0 24 24"
-                                     xmlns="http://www.w3.org/2000/svg"
-                                     aria-hidden="true">
-                                    <path d="M5 11V7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v4"/>
-                                    <path d="M4 11h16v5H4z"/>
-                                    <path d="M5 16v4 M19 16v4"/>
-                                </svg>
+                            <svg class="seat-icon"
+     viewBox="0 0 24 24"
+     xmlns="http://www.w3.org/2000/svg"
+     aria-hidden="true">
+    <path d="M3 9h18v3H3z"/>
+    <path d="M5 12v8 M19 12v8"/>
+    <path d="M8 9V5h8v4"/>
+</svg>
 
                                 <div class="seat-number">
                                     {{ seat['seat_number'] }}
@@ -963,7 +981,9 @@
                             </div>
 
                         {% endif %}
-
+                        {% if loop.index0 % 5 == 1 %}
+    <div class="seat-aisle"></div>
+{% endif %}
                     {% endfor %}
 
                 </div>

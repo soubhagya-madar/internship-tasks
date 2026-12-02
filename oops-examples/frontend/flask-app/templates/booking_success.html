@@ -370,6 +370,16 @@
                         onclick="copyReference()">
                     Copy Reference ID
                 </button>
+                <div style="margin-top: 20px; text-align: center;">
+    <h3>Booking QR Code</h3>
+
+    <img src="{{ url_for('static', filename=qr_filename) }}"
+     alt="Booking QR Code"
+     width="180"
+     height="180">
+
+    <p>Scan this QR code to view your booking reference.</p>
+</div>
 
             </div>
 

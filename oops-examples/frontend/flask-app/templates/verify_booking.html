@@ -1,0 +1,209 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Booking Verification</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f5f9;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 30px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #17365d;
+        }
+
+        .success {
+            text-align: center;
+            color: green;
+            font-weight: bold;
+        }
+
+        .detail {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .label {
+            font-weight: bold;
+            color: #17365d;
+        }
+
+        .not-found {
+            text-align: center;
+            color: #c0392b;
+        }
+    </style>
+</head>
+
+<body>
+
+
+<div class="container">
+    {% with messages = get_flashed_messages() %}
+    {% for message in messages %}
+        <p style="color:red; text-align:center; font-weight:bold;">
+            {{ message }}
+        </p>
+    {% endfor %}
+{% endwith %}
+
+    {% if bookings %}
+
+        <h2>Booking Verification</h2>
+
+        <p class="success">Booking Details Found</p>
+
+        <div class="detail">
+            <span class="label">Booking Reference:</span>
+            {{ bookings[0].booking_reference }}
+        </div>
+
+        <div class="detail">
+            <span class="label">Workspace:</span>
+            {{ bookings[0].workspace_name }}
+        </div>
+
+        <div class="detail">
+            <span class="label">Location:</span>
+            {{ bookings[0].location }}
+        </div>
+
+        <div class="detail">
+            <span class="label">Reservation Date:</span>
+            {{ bookings[0].reservation_date }}
+        </div>
+
+        <div class="detail">
+            <span class="label">Time Slot:</span>
+            {{ slot_options.get(bookings[0].slot_number, "Unknown") }}
+        </div>
+
+        <div class="detail">
+            <span class="label">Seats:</span>
+            {% for booking in bookings %}
+                {{ booking.seat_number }}{% if not loop.last %}, {% endif %}
+            {% endfor %}
+        </div>
+
+        <div class="detail">
+            <span class="label">Booking Status:</span>
+            {% for booking in bookings %}
+                {{ booking.status }}{% if not loop.last %}, {% endif %}
+            {% endfor %}
+        </div>
+
+        <!-- ADMIN QR CHECK-IN -->
+
+        {% if session.get("role") == "admin" %}
+
+            {% set can_check_in = namespace(value=true) %}
+
+            {% for booking in bookings %}
+                {% if booking.status != 'Booked'
+                    or booking.check_in_time
+                    or booking.check_out_time %}
+                    {% set can_check_in.value = false %}
+                {% endif %}
+            {% endfor %}
+
+            {% if can_check_in.value %}
+
+                <form method="POST"
+                      action="{{ url_for('admin_qr_check_in',
+                      booking_reference=bookings[0].booking_reference) }}">
+
+                    <input type="hidden"
+                           name="csrf_token"
+                           value="{{ csrf_token() }}">
+
+                    <button type="submit"
+                            style="width:100%; padding:14px;
+                            margin-top:20px; background:#198754;
+                            color:white; border:none;
+                            border-radius:6px; cursor:pointer;
+                            font-size:16px;">
+                        Check In Customer
+                    </button>
+
+                </form>
+
+            {% elif bookings[0].check_in_time %}
+
+                <p class="success">
+                    Customer has already checked in.
+                </p>
+
+                       {% endif %}
+
+            <!-- ADMIN QR CHECK-OUT -->
+
+            {% set can_check_out = namespace(value=true) %}
+
+            {% for booking in bookings %}
+                {% if booking.status != 'Booked'
+                    or not booking.check_in_time
+                    or booking.check_out_time %}
+                    {% set can_check_out.value = false %}
+                {% endif %}
+            {% endfor %}
+
+            {% if can_check_out.value %}
+
+                <form method="POST"
+                      action="{{ url_for('admin_qr_check_out',
+                      booking_reference=bookings[0].booking_reference) }}">
+
+                    <input type="hidden"
+                           name="csrf_token"
+                           value="{{ csrf_token() }}">
+
+                    <button type="submit"
+                            style="width:100%; padding:14px;
+                            margin-top:15px; background:#dc3545;
+                            color:white; border:none;
+                            border-radius:6px; cursor:pointer;
+                            font-size:16px;">
+                        Check Out User
+                    </button>
+
+                </form>
+
+            {% elif bookings[0].check_out_time %}
+
+                <p class="success">
+                    User has already checked out.
+                </p>
+
+            {% endif %}
+
+        {% endif %}
+
+    {% else %}
+
+        <h2>Booking Verification</h2>
+
+        <p class="not-found">
+            Booking not found. Please check the reference ID.
+        </p>
+
+    {% endif %}
+
+</div>
+
+
+</body>
+</html>

@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Booking Verification</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 550px;
+            margin: 50px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            color: #142d4e;
+            text-align: center;
+        }
+
+        p {
+            color: #555;
+            text-align: center;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-top: 15px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 18px;
+            background: #142d4e;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #1d426d;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>QR Booking Verification</h2>
+
+        <p>Scan the customer's booking QR code to verify the booking and check in.</p>
+
+        <hr style="margin:25px 0;">
+
+<h3 style="text-align:center; color:#142d4e;">
+    Scan Customer QR Code
+</h3>
+
+<div id="qr-reader" style="width:100%;"></div>
+
+<button type="button" onclick="startQRScanner()">
+    Start Camera Scanner
+</button>
+
+<button type="button"
+        onclick="stopQRScanner()"
+        style="background:#dc3545;">
+    Stop Camera
+</button>
+
+<p id="qr-message"></p>
+
+    </div>
+
+<script src="https://unpkg.com/html5-qrcode"></script>
+
+<script>
+    let qrScanner = null;
+
+    function startQRScanner() {
+
+        qrScanner = new Html5Qrcode("qr-reader");
+
+        qrScanner.start(
+            { facingMode: "user" },
+            { fps: 10, qrbox: 250 },
+
+            function(decodedText) {
+
+                let bookingReference = decodedText;
+
+                try {
+                    const scannedURL = new URL(decodedText);
+
+                    bookingReference =
+                        scannedURL.pathname.split("/").pop();
+
+                } catch (error) {
+                    // Use scanned text directly.
+                }
+
+                document.getElementById(
+    "qr-message"
+).innerText = "QR code scanned successfully! Opening booking details...";
+
+stopQRScanner();
+
+window.location.href =
+    "/verify-booking/" + encodeURIComponent(bookingReference);
+            }
+
+        ).catch(function(error) {
+
+            document.getElementById(
+                "qr-message"
+            ).innerText =
+                "Unable to start camera. Please allow camera access.";
+
+        });
+    }
+
+    function stopQRScanner() {
+
+        if (qrScanner && qrScanner.isScanning) {
+            qrScanner.stop().catch(function(error) {
+                console.log(error);
+            });
+        }
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Check-in History</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            color: #142d4e;
+            text-align: center;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+        }
+
+        th, td {
+            padding: 13px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+
+        th {
+            background: #142d4e;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background: #f2f5f9;
+        }
+
+        .back-button {
+            display: inline-block;
+            background: #142d4e;
+            color: white;
+            padding: 10px 18px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .empty {
+            text-align: center;
+            color: #777;
+            padding: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Check-in & Check-out History</h2>
+    <input type="text"
+       id="historySearch"
+       placeholder="Search by booking reference or user name..."
+       onkeyup="searchHistory()"
+       style="width:100%; padding:12px; margin:15px 0;
+       border:1px solid #ccc; border-radius:6px;
+       box-sizing:border-box;">
+
+    <a href="{{ url_for('admin_dashboard') }}"
+       class="back-button">
+        ← Back to Dashboard
+    </a>
+<table id="historyTable">
+        <thead>
+            <tr>
+                <th>Booking Reference</th>
+<th>User</th>
+<th>Check-in Time</th>
+<th>Checked In By</th>
+<th>Check-out Time</th>
+<th>Checked Out By</th>
+
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for booking in check_in_history %}
+            <tr>
+                <td>{{ booking.booking_reference }}</td>
+<td>{{ booking.user_name }}</td>
+<td>{{ booking.check_in_time }}</td>
+<td>{{ booking.checked_in_by or 'Unknown' }}</td>
+<td>{{ booking.check_out_time or 'Not Checked Out' }}</td>
+<td>
+    {% if booking.check_out_time %}
+        {{ booking.checked_out_by or 'Unknown' }}
+    {% else %}
+        Not Checked Out
+    {% endif %}
+</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="6" class="empty">
+                    No check-in records found.
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</div>
+<script>
+function searchHistory() {
+
+    let input = document.getElementById("historySearch");
+    let filter = input.value.toLowerCase();
+
+    let table = document.getElementById("historyTable");
+    let rows = table.getElementsByTagName("tr");
+
+    for (let i = 1; i < rows.length; i++) {
+
+        let rowText = rows[i].innerText.toLowerCase();
+
+        if (rowText.includes(filter)) {
+            rows[i].style.display = "";
+        } else {
+            rows[i].style.display = "none";
+        }
+    }
+}
+</script>
+</body>
+</html>
