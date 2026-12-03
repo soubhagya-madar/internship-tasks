@@ -1,9 +1,6 @@
-
 import sqlite3
 
-
 conn = sqlite3.connect("day4.db")
-
 
 conn.execute("""
 CREATE TABLE IF NOT EXISTS users (
@@ -13,8 +10,6 @@ CREATE TABLE IF NOT EXISTS users (
     password TEXT
 )
 """)
-
-
 conn.execute("""
 CREATE TABLE IF NOT EXISTS workspaces (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -60,7 +55,7 @@ conn.execute(
     "INSERT INTO workspaces (workspace_name, location) VALUES (?, ?)",
     ("Tech Workspace", "Bangalore")
 )
-print("Workspace added successfully!")
+# print("Workspace added successfully")
 
 conn.execute(
     "INSERT INTO seats (workspace_id, seat_number, status) VALUES (?, ?, ?)",
@@ -191,4 +186,3 @@ print("SEATS:", conn.execute("SELECT * FROM seats").fetchall())
 print("BOOKINGS:", conn.execute("SELECT * FROM bookings").fetchall())
 
 conn.close()
-

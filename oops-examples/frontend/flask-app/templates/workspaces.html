@@ -4,36 +4,42 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Workspaces | Book My Seat</title>
+
+    <title>Explore Workspaces | Book My Seat</title>
 
     <style>
         * {
-            box-sizing: border-box;
             margin: 0;
             padding: 0;
+            box-sizing: border-box;
         }
 
         body {
             font-family: Arial, sans-serif;
             background: #f5f7fb;
             color: #172b4d;
+            line-height: 1.6;
         }
 
-        /* Navigation */
+        /* NAVIGATION */
+
         .navbar {
             background: #142d4e;
             color: white;
-            padding: 13px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 3px 15px rgba(15, 23, 42, 0.12);
         }
 
         .navbar-inner {
-            max-width: 767px;
-            width: 100%;
-            margin: 0 auto;
+            max-width: 1200px;
+            margin: auto;
+            padding: 16px 25px;
             display: flex;
-            justify-content: space-between;
             align-items: center;
-            gap: 15px;
+            justify-content: space-between;
+            gap: 20px;
         }
 
         .brand {
@@ -50,23 +56,29 @@
         .nav-actions {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 12px;
         }
 
         .nav-actions form {
             margin: 0;
         }
 
-        .nav-actions a {
-            color: white;
+        .nav-actions a,
+        .logout {
+            display: inline-block;
             text-decoration: none;
-            padding: 9px 13px;
+            border: none;
             border-radius: 7px;
+            padding: 10px 16px;
             font-size: 13px;
             font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .nav-actions a {
+            color: white;
             background: #2563eb;
-            transition: background 0.2s;
-            white-space: nowrap;
         }
 
         .nav-actions a:hover {
@@ -74,94 +86,79 @@
         }
 
         .logout {
-            background: #dc3545;
             color: white;
-            padding: 9px 13px;
-            border: none;
-            border-radius: 7px;
-            cursor: pointer;
-            font-size: 13px;
-            font-weight: bold;
-            transition: background 0.2s;
+            background: #dc3545;
         }
 
         .logout:hover {
             background: #b91c1c;
         }
 
-        /* Main container */
+        /* MAIN CONTAINER */
+
         .main-container {
-            max-width: 807px;
-            width: 100%;
-            margin: 23px auto 35px;
-            padding: 0 20px;
+            max-width: 1200px;
+            margin: 35px auto;
+            padding: 0 25px;
         }
 
-        /* Welcome banner */
-        .welcome-section {
-            background: linear-gradient(120deg, #17365d, #2563a6);
+        /* HERO SECTION */
+
+        .hero {
+            min-height: 270px;
+            padding: 45px;
+            border-radius: 16px;
             color: white;
-            padding: 27px 25px;
-            border-radius: 12px;
-            margin-bottom: 22px;
-            box-shadow: 0 7px 20px rgba(23, 54, 93, 0.12);
+            background:
+                linear-gradient(
+                    100deg,
+                    rgba(15, 39, 70, 0.96),
+                    rgba(25, 75, 125, 0.82)
+                ),
+                url("https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1600&q=85")
+                center/cover;
+            display: flex;
+            align-items: center;
             position: relative;
             overflow: hidden;
+            margin-bottom: 35px;
         }
 
-        .welcome-section::after {
-            content: "";
-            position: absolute;
-            width: 190px;
-            height: 190px;
-            border: 2px solid rgba(255,255,255,0.13);
-            border-radius: 50%;
-            right: -45px;
-            top: -65px;
-        }
-
-        .welcome-section::before {
-            content: "";
-            position: absolute;
-            width: 110px;
-            height: 110px;
-            border: 2px solid rgba(255,255,255,0.10);
-            border-radius: 50%;
-            right: 85px;
-            bottom: -75px;
-        }
-
-        .welcome-label {
-            color: #bfdbfe;
-            font-size: 11px;
-            font-weight: bold;
-            letter-spacing: 1.2px;
-            text-transform: uppercase;
-            margin-bottom: 9px;
-            position: relative;
-            z-index: 1;
-        }
-
-        .welcome-section h1 {
-            font-size: 22px;
-            margin-bottom: 9px;
-            position: relative;
-            z-index: 1;
-        }
-
-        .welcome-section p {
-            color: #e2e8f0;
-            font-size: 12px;
-            line-height: 1.7;
+        .hero-content {
             max-width: 650px;
             position: relative;
             z-index: 1;
         }
 
-        /* Flash messages */
+        .hero-label {
+            display: inline-block;
+            color: #bfdbfe;
+            background: rgba(255,255,255,0.12);
+            padding: 7px 13px;
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin-bottom: 17px;
+        }
+
+        .hero h1 {
+            font-size: 36px;
+            line-height: 1.25;
+            margin-bottom: 14px;
+        }
+
+        .hero p {
+            color: #e2e8f0;
+            font-size: 15px;
+            max-width: 570px;
+        }
+
+        /* FLASH MESSAGE */
+
         .flash-message {
             padding: 14px 18px;
-            margin-bottom: 22px;
+            margin-bottom: 25px;
             border-radius: 8px;
             font-size: 14px;
             font-weight: bold;
@@ -170,55 +167,66 @@
             border: 1px solid #fecaca;
         }
 
-        /* Workspace heading */
+        /* SECTION HEADER */
+
         .section-header {
-            margin-bottom: 17px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 15px;
+            margin-bottom: 22px;
         }
 
         .section-header h2 {
             color: #17365d;
-            font-size: 22px;
-            margin-bottom: 6px;
+            font-size: 27px;
+            margin-bottom: 5px;
         }
 
         .section-header p {
             color: #64748b;
-            font-size: 12px;
+            font-size: 14px;
         }
 
-        /* Search */
+        /* SEARCH */
+
+        .search-panel {
+            background: white;
+            padding: 17px;
+            border: 1px solid #e5eaf2;
+            border-radius: 12px;
+            margin-bottom: 27px;
+            box-shadow: 0 3px 12px rgba(15, 23, 42, 0.03);
+        }
+
         .search-box {
             display: flex;
-            gap: 8px;
-            max-width: 455px;
-            margin-bottom: 20px;
+            gap: 12px;
         }
 
         .search-input-wrapper {
             flex: 1;
-            min-width: 0;
             position: relative;
+            min-width: 0;
         }
 
         .search-icon {
             position: absolute;
-            left: 12px;
+            left: 15px;
             top: 50%;
             transform: translateY(-50%);
             color: #64748b;
-            font-size: 17px;
-            pointer-events: none;
+            font-size: 20px;
         }
 
         .search-box input {
             width: 100%;
-            padding: 10px 35px;
+            padding: 13px 42px;
             border: 1px solid #d5deea;
-            border-radius: 7px;
-            background: white;
-            font-size: 11px;
+            border-radius: 8px;
+            font-size: 13px;
             outline: none;
-            transition: border 0.2s, box-shadow 0.2s;
+            background: #fff;
         }
 
         .search-box input:focus {
@@ -228,14 +236,13 @@
 
         .clear-search {
             position: absolute;
-            right: 10px;
+            right: 13px;
             top: 50%;
             transform: translateY(-50%);
             color: #64748b;
             text-decoration: none;
-            font-size: 19px;
+            font-size: 21px;
             font-weight: bold;
-            padding: 3px 6px;
         }
 
         .clear-search:hover {
@@ -243,272 +250,287 @@
         }
 
         .search-box button {
-            padding: 10px 19px;
+            padding: 12px 25px;
             background: #2563eb;
             color: white;
             border: none;
-            border-radius: 7px;
+            border-radius: 8px;
             cursor: pointer;
-            font-size: 11px;
+            font-size: 13px;
             font-weight: bold;
-            transition: background 0.2s;
+            transition: 0.2s;
         }
 
         .search-box button:hover {
             background: #1d4ed8;
         }
 
-        /* Workspace grid */
+        /* WORKSPACE GRID */
+
         .workspace-container {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 16px;
-            align-items: stretch;
+            gap: 24px;
         }
 
-        /* Workspace card */
+        /* WORKSPACE CARD */
+
         .workspace-card {
             background: white;
             border: 1px solid #e5eaf2;
-            border-radius: 10px;
+            border-radius: 13px;
             overflow: hidden;
-            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
-            transition: transform 0.25s, box-shadow 0.25s;
             display: flex;
             flex-direction: column;
             min-width: 0;
+            box-shadow: 0 4px 15px rgba(15, 23, 42, 0.045);
+            transition: transform 0.25s, box-shadow 0.25s;
         }
 
         .workspace-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 10px 22px rgba(15, 23, 42, 0.10);
+            transform: translateY(-5px);
+            box-shadow: 0 13px 28px rgba(15, 23, 42, 0.11);
         }
 
-        /* Card header */
-        .card-visual {
-            height: 76px;
-            background: linear-gradient(120deg, #dbeafe, #eff6ff);
-            display: flex;
-            align-items: center;
-            justify-content: center;
+        /* WORKSPACE PHOTO */
+
+        .card-image {
+            width: 100%;
+            height: 205px;
             position: relative;
             overflow: hidden;
+            background: #dbeafe;
         }
 
-        .card-visual::before,
-        .card-visual::after {
-            content: "";
-            position: absolute;
-            border-radius: 50%;
-            background: rgba(37, 99, 235, 0.08);
+        .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.4s;
         }
 
-        .card-visual::before {
-            width: 100px;
-            height: 100px;
-            right: -25px;
-            top: -50px;
+        .workspace-card:hover .card-image img {
+            transform: scale(1.05);
         }
 
-        .card-visual::after {
-            width: 75px;
-            height: 75px;
-            left: -30px;
-            bottom: -50px;
-        }
+        /* CARD CONTENT */
 
-        .visual-symbol {
-            width: 40px;
-            height: 40px;
-            border-radius: 11px;
-            background: white;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.10);
-            z-index: 1;
-        }
-
-        .visual-symbol svg {
-            width: 25px;
-            height: 25px;
-            stroke: #17365d;
-            stroke-width: 1.8;
-            fill: none;
-            stroke-linecap: round;
-            stroke-linejoin: round;
-        }
-
-        /* Card content */
         .card-content {
-            padding: 14px;
+            padding: 21px;
             display: flex;
             flex-direction: column;
             flex: 1;
         }
 
-        .card-heading {
-            margin-bottom: 9px;
-        }
-
         .workspace-card h3 {
             color: #17365d;
-            font-size: 13px;
+            font-size: 19px;
             line-height: 1.4;
+            margin-bottom: 9px;
             overflow-wrap: anywhere;
         }
 
         .location {
             color: #64748b;
-            font-size: 10px;
-            margin-bottom: 15px;
-            line-height: 1.5;
+            font-size: 13px;
+            margin-bottom: 19px;
+            overflow-wrap: anywhere;
         }
 
-        /* Seat information */
+        /* SEAT INFORMATION */
+
         .seat-info {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
             background: #f8fafc;
             border: 1px solid #edf1f7;
-            border-radius: 7px;
-            padding: 11px 5px;
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 4px;
-            text-align: center;
-            margin-bottom: 12px;
-        }
-
-        .seat-stat {
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
+            border-radius: 9px;
+            padding: 13px 15px;
+            margin-bottom: 17px;
         }
 
         .seat-stat span {
+            display: block;
             color: #64748b;
-            font-size: 9px;
+            font-size: 11px;
+            margin-bottom: 3px;
         }
 
         .seat-stat strong {
-            font-size: 16px;
+            color: #17365d;
+            font-size: 21px;
         }
 
-        .total strong {
-            color: #334155;
+        .seat-icon {
+            width: 39px;
+            height: 39px;
+            border-radius: 9px;
+            background: #e8f1ff;
+            color: #2563eb;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 19px;
         }
 
-        /* Availability information */
         .availability-note {
             color: #64748b;
-            font-size: 10px;
+            font-size: 12px;
             line-height: 1.6;
-            margin-bottom: 13px;
+            margin-bottom: 19px;
         }
 
-        /* Button */
+        /* DETAILS BUTTON */
+
         .details-button {
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 7px;
+            gap: 8px;
             text-align: center;
             background: #2563eb;
             color: white;
-            padding: 9px;
+            padding: 12px;
             text-decoration: none;
-            border-radius: 6px;
-            font-size: 10px;
+            border-radius: 8px;
+            font-size: 13px;
             font-weight: bold;
             margin-top: auto;
-            transition: background 0.2s, transform 0.2s;
+            transition: 0.2s;
         }
 
         .details-button:hover {
             background: #1d4ed8;
-            transform: translateY(-2px);
         }
 
-        /* No results */
+        /* EMPTY STATE */
+
         .no-results {
             background: white;
-            padding: 45px 25px;
+            padding: 55px 25px;
             text-align: center;
-            border-radius: 12px;
+            border-radius: 13px;
             color: #64748b;
             grid-column: 1 / -1;
             border: 1px solid #e5eaf2;
         }
 
+        .no-results .empty-icon {
+            font-size: 38px;
+            margin-bottom: 12px;
+        }
+
         .no-results h3 {
             color: #17365d;
-            margin-bottom: 10px;
-            font-size: 20px;
+            margin-bottom: 9px;
+            font-size: 21px;
         }
 
-        /* Footer */
+        .no-results p {
+            font-size: 13px;
+        }
+
+        /* BOOKING GUIDANCE */
+
+        .booking-info {
+            margin-top: 38px;
+            background: #eaf2ff;
+            border: 1px solid #d7e6ff;
+            border-radius: 12px;
+            padding: 23px 25px;
+        }
+
+        .booking-info h3 {
+            color: #17365d;
+            font-size: 17px;
+            margin-bottom: 8px;
+        }
+
+        .booking-info p {
+            color: #52657e;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        /* FOOTER */
+
         .footer {
+            background: #142d4e;
+            color: #cbd5e1;
             text-align: center;
-            padding: 22px;
-            color: #94a3b8;
+            padding: 24px 15px;
+            margin-top: 50px;
             font-size: 12px;
-            margin-top: 30px;
-            border-top: 1px solid #e5eaf2;
         }
 
-        /* Responsive */
-        @media (max-width: 700px) {
-            .navbar-inner {
-                flex-wrap: wrap;
-            }
+        .footer strong {
+            color: white;
+        }
 
+        /* RESPONSIVE DESIGN */
+
+        @media (max-width: 900px) {
             .workspace-container {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
             }
+
+            .hero h1 {
+                font-size: 31px;
+            }
         }
 
-        @media (max-width: 500px) {
-            .navbar {
-                padding: 13px 16px;
-            }
-
+        @media (max-width: 600px) {
             .navbar-inner {
-                align-items: center;
+                padding: 14px 16px;
+                flex-wrap: wrap;
             }
 
             .brand {
-                font-size: 19px;
+                font-size: 20px;
             }
 
             .nav-actions {
-                gap: 6px;
+                gap: 7px;
             }
 
             .nav-actions a,
             .logout {
-                padding: 8px 9px;
+                padding: 9px 11px;
                 font-size: 11px;
             }
 
             .main-container {
+                margin-top: 22px;
                 padding: 0 15px;
-                margin-top: 20px;
             }
 
-            .welcome-section {
-                padding: 23px 19px;
+            .hero {
+                min-height: 235px;
+                padding: 27px 21px;
+                margin-bottom: 27px;
             }
 
-            .welcome-section h1 {
-                font-size: 21px;
+            .hero h1 {
+                font-size: 27px;
             }
 
-            .welcome-section p {
-                font-size: 12px;
+            .hero p {
+                font-size: 13px;
+            }
+
+            .section-header {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .section-header h2 {
+                font-size: 23px;
             }
 
             .search-box {
                 flex-direction: column;
-                max-width: 100%;
             }
 
             .search-box button {
@@ -517,19 +539,15 @@
 
             .workspace-container {
                 grid-template-columns: 1fr;
+                gap: 18px;
             }
 
-            .workspace-card h3 {
-                font-size: 16px;
+            .card-image {
+                height: 210px;
             }
 
-            .seat-stat span {
-                font-size: 10px;
-            }
-
-            .details-button {
-                font-size: 13px;
-                padding: 12px;
+            .booking-info {
+                padding: 19px;
             }
         }
     </style>
@@ -537,8 +555,10 @@
 
 <body>
 
-    <!-- Navigation -->
+    <!-- NAVIGATION -->
+
     <nav class="navbar">
+
         <div class="navbar-inner">
 
             <div class="brand">
@@ -553,9 +573,11 @@
 
                 <form method="POST" action="{{ url_for('logout') }}">
 
-                    <input type="hidden"
-                           name="csrf_token"
-                           value="{{ csrf_token() }}">
+                    <input
+                        type="hidden"
+                        name="csrf_token"
+                        value="{{ csrf_token() }}"
+                    >
 
                     <button type="submit" class="logout">
                         Logout
@@ -564,173 +586,318 @@
                 </form>
 
             </div>
+
         </div>
+
     </nav>
 
-    <!-- Main content -->
+    <!-- MAIN CONTENT -->
+
     <main class="main-container">
 
-        <!-- Welcome banner -->
-        <section class="welcome-section">
+        <!-- HERO SECTION -->
 
-            <div class="welcome-label">
-                WORKSPACE BOOKING PLATFORM
-            </div>
+        <!-- HERO SECTION -->
 
-            <h1>Welcome to Book My Seat!</h1>
+<section class="hero">
 
-            <p>
-                Find your perfect workspace, check seat availability
-                and reserve your preferred seat easily.
-            </p>
+    <div class="hero-content">
+
+        <div class="hero-label">
+            WORKSPACE BOOKING PLATFORM
+        </div>
+
+        <h1>
+            Discover Spaces.
+            <span style="color: #60a5fa;">Work Better.</span>
+        </h1>
+
+        <p>
+            Find a workspace that fits your day.
+            Explore workspaces, discover suitable locations
+            and reserve your preferred seating with ease.
+        </p>
+
+    </div>
+
+</section>
 
         </section>
 
-        <!-- Flash messages -->
+        <!-- FLASH MESSAGES -->
+
         {% with messages = get_flashed_messages(category_filter=["booking_error"]) %}
+
             {% if messages %}
+
                 {% for message in messages %}
+
                     <div class="flash-message">
                         {{ message }}
                     </div>
+
                 {% endfor %}
+
             {% endif %}
+
         {% endwith %}
 
-        <!-- Workspace heading -->
+        <!-- SECTION HEADING -->
+
         <div class="section-header">
 
-            <h2>Explore Workspaces</h2>
+            <div>
 
-            <p>
-                Find a workspace that suits your needs.
-            </p>
+                <h2>Find Your Workspace</h2>
 
-        </div>
-
-        <!-- Search -->
-        <form method="GET"
-              action="{{ url_for('workspaces') }}"
-              class="search-box">
-
-            <div class="search-input-wrapper">
-
-                <span class="search-icon">⌕</span>
-
-                <input
-                    type="text"
-                    name="search"
-                    placeholder="Search by workspace name or location..."
-                    value="{{ search }}"
-                >
-
-                {% if search %}
-                    <a href="{{ url_for('workspaces') }}"
-                       class="clear-search"
-                       title="Clear search"
-                       aria-label="Clear search">
-                        ×
-                    </a>
-                {% endif %}
+                <p>
+                    Choose a location that works best for you.
+                </p>
 
             </div>
 
-            <button type="submit">
-                Search
-            </button>
+        </div>
 
-        </form>
+        <!-- SEARCH -->
 
-        <!-- Workspace cards -->
+        <div class="search-panel">
+
+            <form
+                method="GET"
+                action="{{ url_for('workspaces') }}"
+                class="search-box"
+            >
+
+                <div class="search-input-wrapper">
+
+                    <span class="search-icon">⌕</span>
+
+                    <input
+                        type="text"
+                        name="search"
+                        placeholder="Search workspace name or location..."
+                        value="{{ search }}"
+                        aria-label="Search workspaces"
+                    >
+
+                    {% if search %}
+
+                        <a
+                            href="{{ url_for('workspaces') }}"
+                            class="clear-search"
+                            title="Clear search"
+                            aria-label="Clear search"
+                        >
+                            ×
+                        </a>
+
+                    {% endif %}
+
+                </div>
+
+                <button type="submit">
+                    Search Workspaces
+                </button>
+
+            </form>
+
+        </div>
+
+        <!-- WORKSPACE CARDS -->
+
         <div class="workspace-container">
 
             {% for workspace in workspaces %}
 
-            <div class="workspace-card">
+                {% set workspace_name = workspace['workspace_name']|lower %}
 
-                <div class="card-visual">
-                    <div class="visual-symbol">
+                <article class="workspace-card">
 
-                        <svg viewBox="0 0 24 24"
-                             xmlns="http://www.w3.org/2000/svg">
-                            <path d="M5 11V7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v4"/>
-                            <path d="M4 11h16v5H4z"/>
-                            <path d="M5 16v4"/>
-                            <path d="M19 16v4"/>
-                            <path d="M4 11V9"/>
-                            <path d="M20 11V9"/>
-                        </svg>
+                    <div class="card-image">
 
-                    </div>
-                </div>
+    {% if 'tech workspace' in workspace_name %}
 
-                <div class="card-content">
+        <img
+            src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=900&q=85"
+            alt="Technology workspace"
+            loading="lazy"
+            onerror="this.style.display='none'"
+        >
 
-                    <div class="card-heading">
+    {% elif 'smart work society' in workspace_name %}
+
+        <img
+            src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=900&q=85"
+            alt="Collaborative coworking space"
+            loading="lazy"
+            onerror="this.style.display='none'"
+        >
+
+    {% elif 'meeting room' in workspace_name %}
+
+        <img
+            src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=85"
+            alt="Professional meeting room"
+            loading="lazy"
+            onerror="this.style.display='none'"
+        >
+
+    {% elif 'test workspace' in workspace_name %}
+
+        <img
+            src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=900&q=85"
+            alt="Shared office workspace"
+            loading="lazy"
+            onerror="this.style.display='none'"
+        >
+
+    {% elif 'smart office' in workspace_name %}
+
+        <img
+            src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=85"
+            alt="Modern team office"
+            loading="lazy"
+            onerror="this.style.display='none'"
+        >
+
+    {% elif 'dream' in workspace_name or 'develop' in workspace_name %}
+
+        <img
+            src="https://images.unsplash.com/photo-1746021535489-00edc5efb203?auto=format&fit=crop&w=900&q=85"
+            alt="Creative development workspace"
+            loading="lazy"
+            onerror="this.style.display='none'"
+        >
+
+    {% elif 'focus' in workspace_name %}
+
+        <img
+            src="https://images.unsplash.com/photo-1746021535489-00edc5efb203?auto=format&fit=crop&w=900&q=85"
+            alt="Focused individual workspace"
+            loading="lazy"
+            onerror="this.style.display='none'"
+        >
+
+    {% elif 'sproox office' in workspace_name %}
+
+        <img
+            src="https://images.unsplash.com/photo-1761818645915-260598d569a7?auto=format&fit=crop&w=900&q=85"
+            alt="Modern professional office"
+            loading="lazy"
+            onerror="this.style.display='none'"
+        >
+
+    {% elif 'collaboration hub' in workspace_name %}
+
+        <img
+            src="https://images.unsplash.com/photo-1758873268705-bb756c95f26a?auto=format&fit=crop&w=900&q=85"
+            alt="Team collaboration workspace"
+            loading="lazy"
+            onerror="this.style.display='none'"
+        >
+
+    {% else %}
+
+        <img
+            src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=900&q=85"
+            alt="Professional shared workspace"
+            loading="lazy"
+            onerror="this.style.display='none'"
+        >
+
+    {% endif %}
+
+</div>
+
+                    <div class="card-content">
 
                         <h3>
                             {{ workspace['workspace_name'] }}
                         </h3>
 
-                    </div>
+                        <p class="location">
+                            📍 {{ workspace['location'] }}
+                        </p>
 
-                    <p class="location">
-                        📍 Location: {{ workspace['location'] }}
-                    </p>
+                        <div class="seat-info">
 
-                    <!-- Total seats only -->
-                    <div class="seat-info">
+                            <div class="seat-stat">
 
-                        <div class="seat-stat total">
+                                <span>Total Seats</span>
 
-                            <span>Total Seats</span>
+                                <strong>
+                                    {{ workspace['total_seats'] }}
+                                </strong>
 
-                            <strong>
-                                {{ workspace['total_seats'] }}
-                            </strong>
+                            </div>
+
+                            <div class="seat-icon">
+                                ▦
+                            </div>
 
                         </div>
 
+                        <p class="availability-note">
+                            Select this workspace to explore seating
+                            options and check availability for your
+                            preferred date and time.
+                        </p>
+
+                        <a
+                            href="{{ url_for('workspace_details', workspace_id=workspace['id']) }}"
+                            class="details-button"
+                        >
+                            Explore Workspace <span>→</span>
+                        </a>
+
                     </div>
 
-                    <!-- Availability message -->
-                    <p class="availability-note">
-                        Select a workspace, date and time slot
-                        to check seat availability.
-                    </p>
-
-                    <a
-                        href="{{ url_for('workspace_details', workspace_id=workspace['id']) }}"
-                        class="details-button"
-                    >
-                        View Workspace <span>→</span>
-                    </a>
-
-                </div>
-
-            </div>
+                </article>
 
             {% else %}
 
-            <div class="no-results">
+                <div class="no-results">
 
-                <h3>No Workspaces Found</h3>
+                    <div class="empty-icon">⌕</div>
 
-                <p>
-                    Try searching with another workspace name or location.
-                </p>
+                    <h3>No Workspaces Found</h3>
 
-            </div>
+                    <p>
+                        We couldn't find a workspace matching your search.
+                        Try another workspace name or location.
+                    </p>
+
+                </div>
 
             {% endfor %}
 
         </div>
 
+        <!-- BOOKING GUIDANCE -->
+
+        <section class="booking-info">
+
+            <h3>How to Book Your Workspace</h3>
+
+            <p>
+                Browse the available locations and select your preferred
+                workspace. View its seating options, choose your date and
+                time slot, select available seats and complete your
+                reservation. Your booking confirmation includes a unique
+                booking reference and QR code.
+            </p>
+
+        </section>
+
     </main>
 
-    <!-- Footer -->
+    <!-- FOOTER -->
+
     <footer class="footer">
-        © 2026 Book My Seat. All rights reserved.
+
+        © 2026 <strong>Book My Seat</strong>.
+        All rights reserved.
+
     </footer>
 
 </body>

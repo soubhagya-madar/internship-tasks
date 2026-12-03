@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Choose Your Seats | Book My Seat</title>
 
     <style>
@@ -15,22 +16,23 @@
 
         body {
             font-family: Arial, sans-serif;
-            background: #f5f7fb;
+            background: #f4f7fb;
             color: #172b4d;
             min-height: 100vh;
         }
 
+        /* ---------------- NAVIGATION ---------------- */
+
         .navbar {
             background: #142d4e;
             color: white;
-            padding: 13px 20px;
-            width: 100%;
+            padding: 14px 20px;
         }
 
         .navbar-inner {
-            max-width: 767px;
+            max-width: 1000px;
             width: 100%;
-            margin: 0 auto;
+            margin: auto;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -52,23 +54,29 @@
             display: flex;
             align-items: center;
             gap: 12px;
-            flex-shrink: 0;
         }
 
         .nav-actions form {
             margin: 0;
         }
 
-        .nav-actions a {
+        .nav-actions a,
+        .logout {
+            display: inline-block;
             color: white;
             text-decoration: none;
             padding: 10px 16px;
             border-radius: 7px;
-            font-size: 14px;
+            font-size: 13px;
             font-weight: bold;
-            background: #2563eb;
-            transition: background 0.2s;
+            border: none;
+            cursor: pointer;
             white-space: nowrap;
+            transition: 0.2s;
+        }
+
+        .nav-actions a {
+            background: #2563eb;
         }
 
         .nav-actions a:hover {
@@ -77,130 +85,200 @@
 
         .logout {
             background: #dc3545;
-            color: white;
-            padding: 10px 16px;
-            border: none;
-            border-radius: 7px;
-            cursor: pointer;
-            font-size: 14px;
-            font-weight: bold;
-            transition: background 0.2s;
-            white-space: nowrap;
         }
 
         .logout:hover {
             background: #b91c1c;
         }
 
+        /* ---------------- MAIN CONTAINER ---------------- */
+
         .main-container {
-            max-width: 807px;
+            max-width: 1000px;
             width: 100%;
-            margin: 28px auto 35px;
-            padding: 0 20px;
+            margin: 30px auto 40px;
+            padding: 0 22px;
         }
 
+        /* ---------------- WORKSPACE HEADER ---------------- */
+
         .workspace-header {
-            background: linear-gradient(120deg, #17365d, #2563a6);
+            background: linear-gradient(120deg, #142d4e, #2563a6);
             color: white;
-            padding: 28px 25px;
-            min-height: 145px;
-            border-radius: 13px;
-            margin-bottom: 22px;
+            padding: 32px;
+            min-height: 165px;
+            border-radius: 14px;
+            margin-bottom: 24px;
             position: relative;
             overflow: hidden;
-            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+            box-shadow: 0 5px 18px rgba(15, 23, 42, 0.08);
         }
 
         .workspace-header::after {
             content: "";
             position: absolute;
-            width: 180px;
-            height: 180px;
+            width: 210px;
+            height: 210px;
             border: 2px solid rgba(255,255,255,0.12);
             border-radius: 50%;
-            right: -45px;
-            top: -75px;
+            right: -55px;
+            top: -100px;
         }
 
         .workspace-header::before {
             content: "";
             position: absolute;
-            width: 110px;
-            height: 110px;
+            width: 125px;
+            height: 125px;
             border: 2px solid rgba(255,255,255,0.10);
             border-radius: 50%;
-            right: 100px;
-            bottom: -75px;
+            right: 115px;
+            bottom: -85px;
         }
 
         .workspace-building-icon {
             position: absolute;
-            right: 30px;
-            top: 30px;
-            width: 55px;
-            height: 55px;
+            right: 35px;
+            top: 35px;
+            width: 60px;
+            height: 60px;
             stroke: #bfdbfe;
-            stroke-width: 1.6;
+            stroke-width: 1.5;
             fill: none;
             stroke-linecap: round;
             stroke-linejoin: round;
-            opacity: 0.85;
+            opacity: 0.9;
             z-index: 1;
         }
 
         .welcome-label {
             color: #bfdbfe;
-            font-size: 10px;
+            font-size: 11px;
             font-weight: bold;
-            letter-spacing: 1px;
-            margin-bottom: 8px;
+            letter-spacing: 1.5px;
+            margin-bottom: 10px;
             position: relative;
             z-index: 1;
         }
 
         .workspace-header h1 {
-            font-size: 22px;
-            margin-bottom: 8px;
+            font-size: 25px;
+            margin-bottom: 10px;
             position: relative;
             z-index: 1;
-            padding-right: 85px;
+            padding-right: 90px;
         }
 
         .workspace-header p {
             color: #e2e8f0;
-            font-size: 12px;
-            line-height: 1.5;
+            font-size: 13px;
+            line-height: 1.6;
             margin-top: 5px;
             position: relative;
             z-index: 1;
         }
 
-        .summary {
+        /* ---------------- COMMON PANELS ---------------- */
+
+        .panel {
             background: white;
-            padding: 25px;
+            padding: 27px;
             border-radius: 13px;
             border: 1px solid #e5eaf2;
-            box-shadow: 0 3px 12px rgba(0,0,0,0.04);
-            margin-bottom: 28px;
+            box-shadow: 0 3px 14px rgba(15, 23, 42, 0.04);
+            margin-bottom: 25px;
         }
 
-        .summary h2,
-        .seat-section h2 {
+        .panel-heading {
             color: #17365d;
-            margin-bottom: 20px;
-            font-size: 21px;
+            font-size: 20px;
+            margin-bottom: 8px;
         }
+
+        .panel-description {
+            color: #64748b;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 23px;
+        }
+
+        /* ---------------- RESERVATION FORM ---------------- */
+
+        .reservation-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr auto;
+            align-items: end;
+            gap: 18px;
+        }
+
+        .form-group {
+            text-align: left;
+            margin-bottom: 15px;
+        }
+
+        .reservation-form .form-group {
+            margin-bottom: 0;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #334155;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px 13px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            font-size: 14px;
+            color: #334155;
+            background: white;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .availability-button {
+            margin-top: 0;
+            padding: 13px 19px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: 0.2s;
+        }
+
+        .availability-button:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+        }
+
+        /* ---------------- SEAT SUMMARY ---------------- */
 
         .summary-container {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 16px;
+            gap: 17px;
         }
 
         .summary-card {
-            padding: 22px 15px;
-            border-radius: 10px;
+            padding: 23px 16px;
+            border-radius: 11px;
             text-align: center;
+            border: 1px solid transparent;
             transition: transform 0.2s;
         }
 
@@ -209,8 +287,8 @@
         }
 
         .summary-card h3 {
-            font-size: 31px;
-            margin-bottom: 9px;
+            font-size: 30px;
+            margin-bottom: 8px;
         }
 
         .summary-card p {
@@ -219,38 +297,46 @@
         }
 
         .total {
-            background: #e0e7ff;
+            background: #eef2ff;
             color: #3730a3;
+            border-color: #c7d2fe;
         }
 
         .available {
-            background: #dcfce7;
+            background: #f0fdf4;
             color: #15803d;
+            border-color: #bbf7d0;
         }
 
         .booked {
-            background: #fee2e2;
+            background: #fef2f2;
             color: #b91c1c;
+            border-color: #fecaca;
         }
+
+        /* ---------------- SEAT SELECTION ---------------- */
 
         .seat-section {
             background: white;
-            padding: 28px;
+            padding: 29px;
             border-radius: 13px;
             border: 1px solid #e5eaf2;
-            box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+            box-shadow: 0 3px 14px rgba(15, 23, 42, 0.04);
         }
 
         .seat-section h2 {
             display: flex;
             align-items: center;
             gap: 10px;
+            color: #17365d;
+            font-size: 21px;
+            margin-bottom: 10px;
         }
 
         .section-chair-icon {
-            width: 23px;
-            height: 23px;
-            stroke: #17365d;
+            width: 25px;
+            height: 25px;
+            stroke: #2563eb;
             stroke-width: 1.8;
             fill: none;
             stroke-linecap: round;
@@ -260,9 +346,9 @@
 
         .instruction {
             color: #64748b;
-            font-size: 14px;
-            margin-bottom: 20px;
+            font-size: 13px;
             line-height: 1.7;
+            margin-bottom: 21px;
         }
 
         .selection-count {
@@ -273,23 +359,30 @@
             padding: 11px 16px;
             border-radius: 8px;
             font-weight: bold;
-            font-size: 14px;
+            font-size: 13px;
             margin-bottom: 22px;
         }
+
+        /* ---------------- SEAT LEGEND ---------------- */
 
         .legend {
             display: flex;
             flex-wrap: wrap;
             gap: 22px;
-            margin-bottom: 25px;
+            padding: 15px 17px;
+            background: #f8fafc;
+            border: 1px solid #e5eaf2;
+            border-radius: 9px;
+            margin-bottom: 26px;
         }
 
         .legend-item {
             display: flex;
             align-items: center;
             gap: 8px;
-            font-size: 13px;
+            font-size: 12px;
             color: #475569;
+            font-weight: bold;
         }
 
         .legend-box {
@@ -313,59 +406,100 @@
             border: 2px solid #2563eb;
         }
 
-        .seat-container {
-    display: grid;
-    grid-template-columns: repeat(2, 115px) 35px repeat(3, 115px);
-    gap: 17px;
-    width: max-content;
-    max-width: 100%;
-    margin: 25px auto;
-    justify-content: center;
-}
+        /* ---------------- WORKSPACE ENTRANCE ---------------- */
 
-.seat-aisle {
-    min-height: 20px;
-}
+        .workspace-entrance {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            margin: 10px auto 27px;
+        }
+
+        .entrance-label {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            width: 190px;
+            padding: 11px 18px;
+            border: 1px dashed #94a3b8;
+            border-radius: 8px;
+            background: #f8fafc;
+            color: #475569;
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 1.2px;
+        }
+
+        .entrance-icon {
+            width: 19px;
+            height: 19px;
+            stroke: #2563eb;
+            stroke-width: 1.8;
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        /* ---------------- SEAT GRID ---------------- */
+
+        .seat-container {
+            display: grid;
+            grid-template-columns:
+                repeat(2, minmax(0, 1fr))
+                30px
+                repeat(3, minmax(0, 1fr));
+            gap: 14px;
+            width: 100%;
+            max-width: 680px;
+            margin: 0 auto 28px;
+            align-items: stretch;
+        }
+
+        .seat-aisle {
+            min-height: 15px;
+        }
 
         .seat-card {
+            min-width: 0;
             min-height: 145px;
             border-radius: 11px;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            gap: 10px;
-            padding: 14px;
+            gap: 9px;
+            padding: 13px 7px;
             transition: 0.2s;
         }
 
         .available-seat {
             background: #f0fdf4;
-            border: 2px solid #16a34a;
+            border: 1.5px solid #16a34a;
         }
 
         .available-seat:hover {
             background: #dcfce7;
             transform: translateY(-3px);
-            box-shadow: 0 5px 12px rgba(22,163,74,0.10);
+            box-shadow: 0 5px 13px rgba(22, 163, 74, 0.12);
         }
 
         .booked-seat {
             background: #fef2f2;
-            border: 2px solid #dc2626;
-            opacity: 0.8;
+            border: 1.5px solid #dc2626;
+            opacity: 0.82;
         }
 
         .selected-seat {
             background: #dbeafe;
             border: 2px solid #2563eb;
-            box-shadow: 0 0 0 3px rgba(37,99,235,0.12);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
             transform: translateY(-3px);
         }
 
         .seat-icon {
-            width: 27px;
-            height: 27px;
+            width: 28px;
+            height: 28px;
             stroke: #17365d;
             stroke-width: 1.8;
             fill: none;
@@ -382,14 +516,16 @@
         }
 
         .seat-number {
-            font-size: 19px;
+            font-size: 18px;
             font-weight: bold;
             color: #17365d;
+            overflow-wrap: anywhere;
         }
 
         .seat-status {
-            font-size: 12px;
+            font-size: 11px;
             font-weight: bold;
+            text-align: center;
         }
 
         .available-seat .seat-status {
@@ -405,13 +541,13 @@
         }
 
         .select-button {
-            padding: 9px 14px;
+            padding: 8px 10px;
             border: none;
             border-radius: 5px;
             background: #16a34a;
             color: white;
             cursor: pointer;
-            font-size: 12px;
+            font-size: 11px;
             font-weight: bold;
             transition: background 0.2s;
         }
@@ -429,17 +565,24 @@
         }
 
         .disabled-button {
-            padding: 8px 13px;
+            padding: 8px 9px;
             border: none;
             border-radius: 5px;
-            background: #cbd5e1;
+            background: #e2e8f0;
             color: #64748b;
             cursor: not-allowed;
-            font-size: 12px;
+            font-size: 10px;
+            font-weight: bold;
+        }
+
+        /* ---------------- BOOKING BUTTON ---------------- */
+
+        .booking-action {
+            text-align: center;
+            padding-top: 5px;
         }
 
         .book-button {
-            margin-top: 28px;
             padding: 14px 25px;
             background: #2563eb;
             color: white;
@@ -447,19 +590,28 @@
             border-radius: 7px;
             font-weight: bold;
             cursor: pointer;
-            font-size: 15px;
+            font-size: 14px;
             transition: 0.2s;
         }
 
         .book-button:hover:not(:disabled) {
             background: #1d4ed8;
             transform: translateY(-2px);
+            box-shadow: 0 5px 12px rgba(37, 99, 235, 0.18);
         }
 
         .book-button:disabled {
             background: #94a3b8;
             cursor: not-allowed;
         }
+
+        .booking-note {
+            margin-top: 12px;
+            color: #94a3b8;
+            font-size: 11px;
+        }
+
+        /* ---------------- NAVIGATION LINKS ---------------- */
 
         .links {
             margin-top: 25px;
@@ -472,18 +624,20 @@
             color: #2563eb;
             text-decoration: none;
             font-weight: bold;
-            font-size: 14px;
+            font-size: 13px;
         }
 
         .links a:hover {
             text-decoration: underline;
         }
 
+        /* ---------------- BOOKING MODAL ---------------- */
+
         .modal {
             display: none;
             position: fixed;
             inset: 0;
-            background: rgba(15,23,42,0.68);
+            background: rgba(15, 23, 42, 0.68);
             justify-content: center;
             align-items: center;
             padding: 20px;
@@ -493,68 +647,54 @@
         .modal-content {
             background: white;
             width: 100%;
-            max-width: 430px;
+            max-width: 450px;
             padding: 30px;
             border-radius: 14px;
             text-align: center;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
             max-height: 90vh;
             overflow-y: auto;
             position: relative;
         }
 
         .modal-icon {
-            font-size: 38px;
-            margin-bottom: 12px;
+            width: 55px;
+            height: 55px;
+            margin: 0 auto 14px;
+            border-radius: 50%;
+            background: #eff6ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 27px;
         }
 
         .modal-content h2 {
             color: #17365d;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
+            font-size: 21px;
         }
 
         .modal-content > p {
             color: #64748b;
-            font-size: 14px;
-            line-height: 1.5;
+            font-size: 13px;
+            line-height: 1.6;
         }
 
         .booking-details {
-            background: #f1f5f9;
+            background: #f8fafc;
+            border: 1px solid #e5eaf2;
             padding: 17px;
             border-radius: 9px;
             margin: 20px 0;
             line-height: 2;
             text-align: left;
-            font-size: 14px;
+            font-size: 13px;
             overflow-wrap: anywhere;
         }
 
-        .form-group {
-            text-align: left;
-            margin-bottom: 15px;
-        }
-
-        .form-group label {
-            display: block;
-            margin-bottom: 7px;
+        .booking-details strong {
             color: #334155;
-            font-weight: bold;
-            font-size: 14px;
-        }
-
-        .form-group input {
-            width: 100%;
-            padding: 12px;
-            border: 1px solid #cbd5e1;
-            border-radius: 7px;
-            font-size: 14px;
-        }
-
-        .form-group input:focus {
-            outline: none;
-            border-color: #2563eb;
-            box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
         }
 
         .confirm-button {
@@ -567,6 +707,7 @@
             font-weight: bold;
             width: 100%;
             margin-top: 8px;
+            transition: 0.2s;
         }
 
         .confirm-button:hover {
@@ -587,24 +728,58 @@
             cursor: pointer;
             width: 100%;
             margin-top: 10px;
+            font-weight: bold;
         }
 
         .cancel-button:hover {
             background: #cbd5e1;
         }
 
+        /* ---------------- FOOTER ---------------- */
+
         .footer {
             text-align: center;
             padding: 25px;
             color: #94a3b8;
-            font-size: 13px;
+            font-size: 12px;
             margin-top: 35px;
             border-top: 1px solid #e5eaf2;
         }
 
+        /* ---------------- ACCESSIBILITY ---------------- */
+
+        button:focus-visible,
+        a:focus-visible,
+        input:focus-visible,
+        select:focus-visible {
+            outline: 3px solid #60a5fa;
+            outline-offset: 3px;
+        }
+
+        /* ---------------- TABLET ---------------- */
+
+        @media (max-width: 750px) {
+
+            .reservation-form {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .availability-button {
+                grid-column: 1 / -1;
+                width: 100%;
+            }
+
+            .main-container {
+                max-width: 100%;
+            }
+        }
+
+        /* ---------------- MOBILE ---------------- */
+
         @media (max-width: 600px) {
+
             .navbar {
-                padding: 12px 16px;
+                padding: 12px 15px;
             }
 
             .navbar-inner {
@@ -616,90 +791,167 @@
             }
 
             .nav-actions {
-                gap: 8px;
+                gap: 7px;
             }
 
             .nav-actions a,
             .logout {
-                font-size: 12px;
-                padding: 9px 11px;
+                font-size: 11px;
+                padding: 9px 10px;
             }
 
             .main-container {
-                margin-top: 22px;
-                padding: 0 16px;
+                margin-top: 20px;
+                padding: 0 14px;
             }
 
             .workspace-header {
-                padding: 22px 20px;
+                padding: 24px 20px;
+                min-height: 150px;
             }
 
             .workspace-header h1 {
-                font-size: 20px;
+                font-size: 21px;
                 padding-right: 55px;
+            }
+
+            .workspace-header p {
+                font-size: 12px;
             }
 
             .workspace-building-icon {
                 right: 15px;
-                top: 20px;
-                width: 45px;
-                height: 45px;
+                top: 22px;
+                width: 43px;
+                height: 43px;
+            }
+
+            .panel {
+                padding: 21px 17px;
+            }
+
+            .panel-heading {
+                font-size: 18px;
+            }
+
+            .reservation-form {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .availability-button {
+                grid-column: auto;
             }
 
             .summary-container {
-                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            .summary-card {
+                padding: 17px 7px;
+            }
+
+            .summary-card h3 {
+                font-size: 24px;
+            }
+
+            .summary-card p {
+                font-size: 11px;
             }
 
             .seat-section {
-                padding: 20px 17px;
+                padding: 22px 14px;
+            }
+
+            .seat-section h2 {
+                font-size: 19px;
+            }
+
+            .legend {
+                gap: 13px;
+                padding: 13px 10px;
+            }
+
+            .legend-item {
+                font-size: 11px;
             }
 
             .seat-container {
-    grid-template-columns:
-        repeat(2, minmax(0, 1fr))
-        15px
-        repeat(3, minmax(0, 1fr));
-    gap: 8px;
-}
-
-.seat-aisle {
-    min-height: 15px;
-}
+                grid-template-columns:
+                    repeat(2, minmax(0, 1fr))
+                    15px
+                    repeat(3, minmax(0, 1fr));
+                gap: 8px;
+            }
 
             .seat-card {
-                min-height: 140px;
-                padding: 12px 8px;
+                min-height: 125px;
+                padding: 10px 4px;
+                gap: 7px;
+            }
+
+            .seat-icon {
+                width: 23px;
+                height: 23px;
+            }
+
+            .seat-number {
+                font-size: 15px;
+            }
+
+            .seat-status {
+                font-size: 10px;
+            }
+
+            .select-button {
+                padding: 7px 5px;
+                font-size: 9px;
+            }
+
+            .disabled-button {
+                padding: 7px 4px;
+                font-size: 8px;
             }
 
             .modal-content {
-                padding: 22px;
+                padding: 23px 19px;
             }
         }
 
+        /* ---------------- SMALL MOBILE ---------------- */
+
         @media (max-width: 350px) {
+
             .navbar-inner {
                 flex-direction: column;
                 align-items: flex-start;
             }
-        }
 
-        .nav-actions a:focus-visible,
-        .logout:focus-visible,
-        .select-button:focus-visible,
-        .book-button:focus-visible,
-        .confirm-button:focus-visible,
-        .cancel-button:focus-visible,
-        .links a:focus-visible {
-            outline: 3px solid #60a5fa;
-            outline-offset: 3px;
+            .summary-card h3 {
+                font-size: 21px;
+            }
+
+            .seat-container {
+                gap: 5px;
+                grid-template-columns:
+                    repeat(2, minmax(0, 1fr))
+                    10px
+                    repeat(3, minmax(0, 1fr));
+            }
+
+            .seat-card {
+                min-height: 112px;
+            }
         }
     </style>
 </head>
 
 <body>
 
-    <!-- Navigation -->
+    <!-- ---------------- NAVIGATION ---------------- -->
+
     <nav class="navbar">
+
         <div class="navbar-inner">
 
             <div class="brand">
@@ -713,6 +965,7 @@
                 </a>
 
                 <form action="{{ url_for('logout') }}" method="POST">
+
                     <input type="hidden"
                            name="csrf_token"
                            value="{{ csrf_token() }}">
@@ -720,44 +973,64 @@
                     <button type="submit" class="logout">
                         Logout
                     </button>
+
                 </form>
 
             </div>
+
         </div>
+
     </nav>
+
 
     <main class="main-container">
 
-        <!-- Workspace information -->
+        <!-- ---------------- WORKSPACE HEADER ---------------- -->
+
         <div class="workspace-header">
 
             <div class="welcome-label">
-                WORKSPACE BOOKING PLATFORM
+                WORKSPACE RESERVATION
             </div>
 
             <svg class="workspace-building-icon"
                  viewBox="0 0 24 24"
                  xmlns="http://www.w3.org/2000/svg"
                  aria-hidden="true">
+
                 <rect x="4" y="2" width="16" height="20" rx="1"/>
                 <path d="M8 6h2 M14 6h2 M8 10h2 M14 10h2"/>
                 <path d="M8 14h2 M14 14h2 M10 22v-4h4v4"/>
+
             </svg>
 
             <h1>{{ workspace['workspace_name'] }}</h1>
 
             <p>📍 {{ workspace['location'] }}</p>
 
-            <p>Select your preferred seats and reserve your workspace easily.</p>
+            <p>
+                Explore the seating arrangement, check availability
+                and reserve your preferred workspace seats.
+            </p>
 
         </div>
 
-        <!-- Reservation Date and Time Slot -->
-        <section class="summary">
 
-            <h2>Choose Date and Time Slot</h2>
+        <!-- ---------------- RESERVATION DATE AND TIME ---------------- -->
 
-            <form method="GET"
+        <section class="panel">
+
+            <h2 class="panel-heading">
+                Plan Your Reservation
+            </h2>
+
+            <p class="panel-description">
+                Select your preferred date and time slot to view
+                the current seat availability.
+            </p>
+
+            <form class="reservation-form"
+                  method="GET"
                   action="{{ url_for('display_seats', workspace_id=workspace['id']) }}">
 
                 <div class="form-group">
@@ -782,10 +1055,11 @@
                     </label>
 
                     <select id="slot_number"
-                            name="slot_number"
-                            style="width:100%; padding:12px; border:1px solid #cbd5e1; border-radius:7px;">
+                            name="slot_number">
 
-                        <option value="">Choose a time slot</option>
+                        <option value="">
+                            Choose a time slot
+                        </option>
 
                         {% for slot in slot_options %}
 
@@ -807,85 +1081,122 @@
 
                 </div>
 
-                <button type="submit" class="book-button">
-                    Check Availability
+                <button type="submit" class="availability-button">
+                    Check Availability →
                 </button>
 
             </form>
 
         </section>
 
-        <!-- Seat Summary -->
-        <section class="summary">
 
-            <h2>Seat Summary</h2>
+        <!-- ---------------- SEAT SUMMARY ---------------- -->
+
+        <section class="panel">
+
+            <h2 class="panel-heading">
+                Seat Availability Overview
+            </h2>
+
+            <p class="panel-description">
+                Review the seating availability for your selected reservation.
+            </p>
 
             <div class="summary-container">
 
                 <div class="summary-card total">
+
                     <h3>{{ total_seats }}</h3>
+
                     <p>Total Seats</p>
+
                 </div>
 
                 <div class="summary-card available">
+
                     <h3>{{ available_seats }}</h3>
+
                     <p>Available Seats</p>
+
                 </div>
 
                 <div class="summary-card booked">
+
                     <h3>{{ booked_seats }}</h3>
+
                     <p>Booked Seats</p>
+
                 </div>
 
             </div>
+
         </section>
 
-        <!-- Seat Selection -->
+
+        <!-- ---------------- SEAT SELECTION ---------------- -->
+
         <section class="seat-section">
 
             <h2>
+
                 <svg class="section-chair-icon"
                      viewBox="0 0 24 24"
                      xmlns="http://www.w3.org/2000/svg"
                      aria-hidden="true">
+
                     <path d="M5 11V7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v4"/>
                     <path d="M4 11h16v5H4z"/>
                     <path d="M5 16v4 M19 16v4"/>
+
                 </svg>
 
-                Select Your Seats
+                Choose Your Seats
+
             </h2>
 
             <p class="instruction">
-                Choose your preferred seats below.
-                You can select a maximum of 5 seats from this workspace.
+                Select your preferred available seats from the seating layout.
+                You can reserve a maximum of 5 seats in one booking.
             </p>
 
             <p class="selection-count" id="selectionCount">
                 Selected Seats: 0 / 5
             </p>
 
-            <!-- Seat legend -->
+
+            <!-- ---------------- SEAT LEGEND ---------------- -->
+
             <div class="legend">
 
                 <div class="legend-item">
+
                     <span class="legend-box green"></span>
+
                     Available
+
                 </div>
 
                 <div class="legend-item">
+
                     <span class="legend-box blue"></span>
+
                     Selected
+
                 </div>
 
                 <div class="legend-item">
+
                     <span class="legend-box red"></span>
+
                     Booked
+
                 </div>
 
             </div>
 
-            <!-- Booking Form -->
+
+            <!-- ---------------- BOOKING FORM ---------------- -->
+
             <form id="bookingForm"
                   action="{{ url_for('book_seats') }}"
                   method="POST">
@@ -901,33 +1212,62 @@
                 <input type="hidden"
                        name="slot_number"
                        value="{{ slot_number }}">
-                       <div class="workspace-entrance">
-    <span> <i class="fas fa-door-open"></i> ENTRANCE </span>
-</div>
+
+
+                <!-- Workspace Entrance -->
+
+                <div class="workspace-entrance">
+
+                    <div class="entrance-label">
+
+                        <svg class="entrance-icon"
+                             viewBox="0 0 24 24"
+                             xmlns="http://www.w3.org/2000/svg"
+                             aria-hidden="true">
+
+                            <path d="M4 21V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v16"/>
+                            <path d="M4 21h16"/>
+                            <path d="M14 12h.01"/>
+                            <path d="M8 21v-5h8v5"/>
+
+                        </svg>
+
+                        WORKSPACE ENTRANCE
+
+                    </div>
+
+                </div>
+
+
+                <!-- ---------------- SEAT GRID ---------------- -->
 
                 <div class="seat-container">
 
-    {% for seat in seats %}
+                    {% for seat in seats %}
 
                         {% if slot_number and seat['slot_status'] == 'Available' %}
 
                             <div class="seat-card available-seat"
                                  id="card-{{ seat['id'] }}">
 
-                            <svg class="seat-icon"
-     viewBox="0 0 24 24"
-     xmlns="http://www.w3.org/2000/svg"
-     aria-hidden="true">
-    <path d="M3 9h18v3H3z"/>
-    <path d="M5 12v8 M19 12v8"/>
-    <path d="M8 9V5h8v4"/>
-</svg>
+                                <svg class="seat-icon"
+                                     viewBox="0 0 24 24"
+                                     xmlns="http://www.w3.org/2000/svg"
+                                     aria-hidden="true">
+
+                                    <path d="M3 9h18v3H3z"/>
+                                    <path d="M5 12v8 M19 12v8"/>
+                                    <path d="M8 9V5h8v4"/>
+
+                                </svg>
 
                                 <div class="seat-number">
                                     {{ seat['seat_number'] }}
                                 </div>
 
-                                <p class="seat-status">Available</p>
+                                <p class="seat-status">
+                                    Available
+                                </p>
 
                                 {% if session.get('user_id') and session.get('role') == 'user' %}
 
@@ -935,13 +1275,18 @@
                                             class="select-button"
                                             data-seat-id="{{ seat['id'] }}"
                                             data-seat-number="{{ seat['seat_number'] }}">
+
                                         Select Seat
+
                                     </button>
 
                                 {% else %}
 
                                     <p>Please login to book.</p>
-                                    <a href="{{ url_for('login') }}">Login</a>
+
+                                    <a href="{{ url_for('login') }}">
+                                        Login
+                                    </a>
 
                                 {% endif %}
 
@@ -951,51 +1296,75 @@
 
                             <div class="seat-card booked-seat">
 
-                            <svg class="seat-icon"
-     viewBox="0 0 24 24"
-     xmlns="http://www.w3.org/2000/svg"
-     aria-hidden="true">
-    <path d="M3 9h18v3H3z"/>
-    <path d="M5 12v8 M19 12v8"/>
-    <path d="M8 9V5h8v4"/>
-</svg>
+                                <svg class="seat-icon"
+                                     viewBox="0 0 24 24"
+                                     xmlns="http://www.w3.org/2000/svg"
+                                     aria-hidden="true">
+
+                                    <path d="M3 9h18v3H3z"/>
+                                    <path d="M5 12v8 M19 12v8"/>
+                                    <path d="M8 9V5h8v4"/>
+
+                                </svg>
 
                                 <div class="seat-number">
                                     {{ seat['seat_number'] }}
                                 </div>
 
                                 <p class="seat-status">
+
                                     {% if slot_number %}
                                         Booked
                                     {% else %}
                                         Select a time slot first
                                     {% endif %}
+
                                 </p>
 
                                 <button type="button"
                                         class="disabled-button"
                                         disabled>
+
                                     Not Available
+
                                 </button>
 
                             </div>
 
                         {% endif %}
+
+
                         {% if loop.index0 % 5 == 1 %}
-    <div class="seat-aisle"></div>
-{% endif %}
+
+                            <div class="seat-aisle"></div>
+
+                        {% endif %}
+
                     {% endfor %}
 
                 </div>
 
+
+                <!-- ---------------- CONTINUE BOOKING ---------------- -->
+
                 {% if session.get('user_id') and session.get('role') == 'user' %}
 
-                    <button type="button"
-                            class="book-button"
-                            id="bookButton"
-                            disabled>
-                        Continue to Booking →
-                    </button>
+                    <div class="booking-action">
+
+                        <button type="button"
+                                class="book-button"
+                                id="bookButton"
+                                disabled>
+
+                            Continue to Booking →
+
+                        </button>
+
+                        <p class="booking-note">
+                            Select at least one available seat to continue.
+                        </p>
+
+                    </div>
 
                 {% endif %}
 
@@ -1003,7 +1372,9 @@
 
         </section>
 
-        <!-- Navigation links -->
+
+        <!-- ---------------- NAVIGATION LINKS ---------------- -->
+
         <div class="links">
 
             <a href="{{ url_for('workspaces') }}">
@@ -1014,16 +1385,32 @@
 
     </main>
 
-    <!-- Booking Details Modal -->
-    <div class="modal" id="bookingModal">
+
+    <!-- ---------------- BOOKING DETAILS MODAL ---------------- -->
+
+    <div class="modal"
+         id="bookingModal"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="modalTitle">
 
         <div class="modal-content">
 
-            <div class="modal-icon">📝</div>
+            <div class="modal-icon">
+                📝
+            </div>
 
-            <h2>Complete Your Booking</h2>
+            <h2 id="modalTitle">
+                Complete Your Booking
+            </h2>
 
-            <p>Please enter your contact details to confirm your seats.</p>
+            <p>
+                Review your reservation details and enter
+                your contact information to confirm your seats.
+            </p>
+
+
+            <!-- Booking Information -->
 
             <div class="booking-details">
 
@@ -1037,20 +1424,20 @@
                     {{ workspace['location'] }}
                 </p>
 
-                <!-- Reservation Date -->
                 <p>
                     <strong>Reservation Date:</strong>
                     {{ reservation_date }}
                 </p>
 
-                <!-- Time Slot -->
                 <p>
                     <strong>Time Slot:</strong>
 
                     {% for slot in slot_options %}
+
                         {% if slot.number == slot_number %}
                             {{ slot.label }}
                         {% endif %}
+
                     {% endfor %}
 
                 </p>
@@ -1067,56 +1454,87 @@
 
             </div>
 
+
+            <!-- Contact Details -->
+
             <div class="form-group">
-                <label for="fullName">Full Name</label>
+
+                <label for="fullName">
+                    Full Name
+                </label>
+
                 <input type="text"
                        id="fullName"
                        placeholder="Enter your full name"
                        maxlength="100"
                        autocomplete="name"
                        required>
+
             </div>
 
+
             <div class="form-group">
-                <label for="phone">Phone Number</label>
+
+                <label for="phone">
+                    Phone Number
+                </label>
+
                 <input type="tel"
                        id="phone"
                        placeholder="Enter your 10-digit phone number"
                        maxlength="15"
                        autocomplete="tel"
                        required>
+
             </div>
 
+
             <div class="form-group">
-                <label for="email">Email Address</label>
+
+                <label for="email">
+                    Email Address
+                </label>
+
                 <input type="email"
                        id="email"
                        placeholder="Enter your email address"
                        maxlength="254"
                        autocomplete="email"
                        required>
+
             </div>
+
 
             <button type="button"
                     class="confirm-button"
                     id="confirmButton">
+
                 Confirm Booking
+
             </button>
 
             <button type="button"
                     class="cancel-button"
                     id="cancelButton">
+
                 Cancel
+
             </button>
 
         </div>
+
     </div>
 
-    <!-- JavaScript -->
+
+    <!-- ---------------- JAVASCRIPT ---------------- -->
+
     <script>
+
         let selectedSeats = [];
 
+
         // Select or deselect a seat.
+
         function selectSeat(seatId, seatNumber) {
 
             const existingIndex = selectedSeats.findIndex(
@@ -1133,12 +1551,15 @@
                 card.classList.add("available-seat");
 
                 card.querySelector(".seat-status").textContent = "Available";
+
                 card.querySelector(".select-button").textContent = "Select Seat";
 
             } else {
 
                 if (selectedSeats.length >= 5) {
+
                     alert("You can select a maximum of 5 seats.");
+
                     return;
                 }
 
@@ -1151,13 +1572,18 @@
                 card.classList.add("selected-seat");
 
                 card.querySelector(".seat-status").textContent = "Selected";
+
                 card.querySelector(".select-button").textContent = "Selected";
+
             }
 
             updateSelection();
+
         }
 
+
         // Update selected seat count.
+
         function updateSelection() {
 
             document.getElementById("selectionCount").textContent =
@@ -1166,15 +1592,22 @@
             const bookButton = document.getElementById("bookButton");
 
             if (bookButton) {
+
                 bookButton.disabled = selectedSeats.length === 0;
+
             }
+
         }
 
+
         // Open booking popup.
+
         function openModal() {
 
             if (selectedSeats.length === 0) {
+
                 alert("Please select at least one seat.");
+
                 return;
             }
 
@@ -1189,133 +1622,221 @@
                 selectedSeats.length;
 
             document.getElementById("bookingModal").style.display = "flex";
+
+            document.getElementById("fullName").focus();
+
         }
+
 
         // Close popup.
+
         function closeModal() {
+
             document.getElementById("bookingModal").style.display = "none";
+
         }
 
+
         // Confirm booking.
+
         function confirmBooking() {
 
             const fullName = document.getElementById("fullName").value.trim();
+
             const phone = document.getElementById("phone").value.trim();
+
             const email = document.getElementById("email").value.trim();
 
+
             if (selectedSeats.length === 0) {
+
                 alert("Please select at least one seat.");
+
                 return;
             }
+
 
             if (!fullName) {
+
                 alert("Please enter your full name.");
+
                 document.getElementById("fullName").focus();
+
                 return;
             }
 
+
             if (fullName.length > 100) {
+
                 alert("Name must be within 100 characters.");
+
                 return;
             }
+
 
             const cleanPhone = phone.replace(/[\s-]/g, "");
 
+
             if (!/^(?:\+91)?[6-9]\d{9}$/.test(cleanPhone)) {
+
                 alert("Please enter a valid 10-digit Indian phone number.");
+
                 document.getElementById("phone").focus();
+
                 return;
             }
+
 
             const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+
             if (!emailPattern.test(email)) {
+
                 alert("Please enter a valid email address.");
+
                 document.getElementById("email").focus();
+
                 return;
             }
 
+
             if (email.length > 254) {
+
                 alert("Email address is too long.");
+
                 return;
             }
+
 
             const form = document.getElementById("bookingForm");
 
+
             const details = {
+
                 full_name: fullName,
+
                 phone: cleanPhone,
+
                 email: email
+
             };
+
 
             Object.entries(details).forEach(([name, value]) => {
 
                 const input = document.createElement("input");
 
                 input.type = "hidden";
+
                 input.name = name;
+
                 input.value = value;
 
                 form.appendChild(input);
+
             });
+
 
             selectedSeats.forEach(seat => {
 
                 const input = document.createElement("input");
 
                 input.type = "hidden";
+
                 input.name = "seat_ids";
+
                 input.value = seat.id;
 
                 form.appendChild(input);
+
             });
+
 
             const confirmButton = document.getElementById("confirmButton");
 
             confirmButton.disabled = true;
+
             confirmButton.textContent = "Processing...";
 
             form.submit();
+
         }
 
+
         // Attach click event to available seats.
+
         document.querySelectorAll(".select-button").forEach(button => {
 
             button.addEventListener("click", function() {
 
                 const seatId = Number(this.dataset.seatId);
+
                 const seatNumber = this.dataset.seatNumber;
 
                 selectSeat(seatId, seatNumber);
+
             });
+
         });
 
+
         // Booking buttons.
+
         document.getElementById("bookButton")?.addEventListener(
-            "click", openModal
+            "click",
+            openModal
         );
+
 
         document.getElementById("confirmButton")?.addEventListener(
-            "click", confirmBooking
+            "click",
+            confirmBooking
         );
+
 
         document.getElementById("cancelButton")?.addEventListener(
-            "click", closeModal
+            "click",
+            closeModal
         );
 
+
         // Close popup when clicking outside.
+
         document.getElementById("bookingModal").addEventListener(
             "click",
             function(event) {
+
                 if (event.target === this) {
+
                     closeModal();
+
                 }
+
             }
         );
+
+
+        // Close popup using Escape key.
+
+        document.addEventListener("keydown", function(event) {
+
+            if (event.key === "Escape") {
+
+                closeModal();
+
+            }
+
+        });
+
     </script>
 
+
+    <!-- ---------------- FOOTER ---------------- -->
+
     <footer class="footer">
+
         © 2026 Book My Seat. All rights reserved.
+
     </footer>
 
 </body>

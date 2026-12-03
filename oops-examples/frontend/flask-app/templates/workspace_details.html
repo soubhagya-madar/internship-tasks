@@ -20,13 +20,16 @@
             background: #f5f7fb;
             color: #172b4d;
             min-height: 100vh;
+            line-height: 1.6;
         }
 
-        /* Navigation */
+        /* NAVIGATION */
+
         .navbar {
             background: #142d4e;
             color: white;
             padding: 13px 20px;
+            box-shadow: 0 3px 12px rgba(15, 23, 42, 0.10);
         }
 
         .navbar-inner {
@@ -60,16 +63,23 @@
             margin: 0;
         }
 
-        .nav-actions a {
+        .nav-actions a,
+        .logout {
+            display: inline-block;
             color: white;
             text-decoration: none;
             padding: 9px 13px;
             border-radius: 7px;
             font-size: 13px;
             font-weight: bold;
-            background: #2563eb;
+            border: none;
+            cursor: pointer;
             transition: background 0.2s;
             white-space: nowrap;
+        }
+
+        .nav-actions a {
+            background: #2563eb;
         }
 
         .nav-actions a:hover {
@@ -78,60 +88,56 @@
 
         .logout {
             background: #dc3545;
-            color: white;
-            padding: 9px 13px;
-            border: none;
-            border-radius: 7px;
-            cursor: pointer;
-            font-size: 13px;
-            font-weight: bold;
-            transition: background 0.2s;
         }
 
         .logout:hover {
             background: #b91c1c;
         }
 
-        /* Main Container */
+        /* MAIN CONTAINER */
+
         .main-container {
             max-width: 807px;
             width: 100%;
-            margin: 28px auto 35px;
+            margin: 32px auto 35px;
             padding: 0 20px;
         }
 
-        /* Page Heading */
+        /* PAGE HEADING */
+
         .page-heading {
-            margin-bottom: 20px;
+            margin-bottom: 23px;
         }
 
         .page-heading h1 {
             color: #17365d;
-            font-size: 22px;
+            font-size: 25px;
             margin-bottom: 7px;
         }
 
         .page-heading p {
             color: #64748b;
-            font-size: 12px;
+            font-size: 13px;
             line-height: 1.7;
         }
 
-        /* Workspace Card */
+        /* WORKSPACE CARD */
+
         .workspace-card {
             background: white;
             border: 1px solid #e5eaf2;
-            border-radius: 12px;
+            border-radius: 13px;
             overflow: hidden;
-            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.055);
         }
 
-        /* Workspace Banner */
+        /* WORKSPACE BANNER */
+
         .workspace-banner {
             background: linear-gradient(120deg, #17365d, #2563a6);
             color: white;
-            padding: 28px 25px;
-            min-height: 145px;
+            padding: 30px 26px;
+            min-height: 180px;
             position: relative;
             overflow: hidden;
         }
@@ -164,9 +170,26 @@
             padding-right: 90px;
         }
 
+        .hero-label {
+            display: block;
+            color: #bfdbfe;
+            font-size: 10px;
+            font-weight: bold;
+            letter-spacing: 1.2px;
+            margin-bottom: 10px;
+        }
+
         .workspace-banner h2 {
-            font-size: 22px;
-            margin-bottom: 12px;
+            font-size: 23px;
+            line-height: 1.4;
+            margin-bottom: 5px;
+            overflow-wrap: anywhere;
+        }
+
+        .banner-location {
+            color: #e2e8f0;
+            font-size: 12px;
+            margin-bottom: 13px;
             overflow-wrap: anywhere;
         }
 
@@ -174,17 +197,18 @@
             display: inline-block;
             background: #dcfce7;
             color: #15803d;
-            padding: 7px 12px;
+            padding: 6px 12px;
             border-radius: 20px;
             font-size: 10px;
             font-weight: bold;
         }
 
-        /* Building Icon */
+        /* BUILDING ICON */
+
         .building-icon {
             position: absolute;
             right: 30px;
-            top: 30px;
+            top: 35px;
             width: 55px;
             height: 55px;
             stroke: #bfdbfe;
@@ -195,29 +219,31 @@
             z-index: 2;
         }
 
-        /* Details Section */
+        /* DETAILS SECTION */
+
         .details-section {
-            padding: 25px;
+            padding: 26px;
         }
 
         .section-heading {
             color: #17365d;
-            font-size: 17px;
-            margin-bottom: 18px;
+            font-size: 18px;
+            margin-bottom: 19px;
         }
 
         .details-grid {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
+            grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 14px;
         }
 
         .detail-item {
             background: #f8fafc;
             border: 1px solid #e2e8f0;
-            border-radius: 8px;
+            border-radius: 9px;
             padding: 17px;
             transition: 0.2s;
+            min-width: 0;
         }
 
         .detail-item:hover {
@@ -228,7 +254,7 @@
         .detail-label {
             color: #64748b;
             font-size: 11px;
-            margin-bottom: 9px;
+            margin-bottom: 8px;
         }
 
         .detail-value {
@@ -243,7 +269,8 @@
             color: #15803d;
         }
 
-        /* Booking Information */
+        /* BOOKING INFORMATION */
+
         .info-box {
             display: flex;
             align-items: flex-start;
@@ -251,15 +278,15 @@
             background: #eff6ff;
             border: 1px solid #dbeafe;
             border-left: 4px solid #2563eb;
-            border-radius: 8px;
-            padding: 17px;
-            margin-top: 22px;
+            border-radius: 9px;
+            padding: 18px;
+            margin-top: 23px;
         }
 
         .info-icon {
-            width: 25px;
-            height: 25px;
-            min-width: 25px;
+            width: 27px;
+            height: 27px;
+            min-width: 27px;
             background: #dbeafe;
             color: #1d4ed8;
             border-radius: 50%;
@@ -272,23 +299,24 @@
 
         .info-content h3 {
             color: #17365d;
-            font-size: 13px;
+            font-size: 14px;
             margin-bottom: 7px;
         }
 
         .info-content p {
             color: #475569;
-            font-size: 11px;
+            font-size: 12px;
             line-height: 1.7;
         }
 
-        /* Action Buttons */
+        /* ACTION BUTTONS */
+
         .actions {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 11px;
             flex-wrap: wrap;
-            margin-top: 22px;
+            margin-top: 24px;
         }
 
         .button {
@@ -296,7 +324,7 @@
             justify-content: center;
             align-items: center;
             gap: 7px;
-            padding: 11px 18px;
+            padding: 12px 19px;
             border-radius: 7px;
             text-decoration: none;
             font-size: 12px;
@@ -323,17 +351,28 @@
             background: #cbd5e1;
         }
 
-        /* Footer */
+        /* FOOTER */
+
         .footer {
             text-align: center;
-            padding: 22px;
+            padding: 23px;
             color: #94a3b8;
             font-size: 12px;
-            margin-top: 30px;
+            margin-top: 35px;
             border-top: 1px solid #e5eaf2;
         }
 
-        /* Responsive */
+        /* ACCESSIBILITY */
+
+        .nav-actions a:focus-visible,
+        .button:focus-visible,
+        .logout:focus-visible {
+            outline: 3px solid #60a5fa;
+            outline-offset: 3px;
+        }
+
+        /* RESPONSIVE DESIGN */
+
         @media (max-width: 600px) {
 
             .navbar {
@@ -360,32 +399,32 @@
             }
 
             .main-container {
-                margin-top: 22px;
+                margin-top: 23px;
                 padding: 0 15px;
             }
 
             .page-heading h1 {
-                font-size: 21px;
+                font-size: 22px;
             }
 
             .workspace-banner {
-                padding: 24px 19px;
-                min-height: 135px;
+                padding: 25px 19px;
+                min-height: 165px;
             }
 
             .workspace-banner h2 {
-                font-size: 19px;
+                font-size: 20px;
             }
 
             .banner-content {
-                padding-right: 65px;
+                padding-right: 60px;
             }
 
             .building-icon {
-                right: 15px;
-                top: 22px;
-                width: 42px;
-                height: 42px;
+                right: 14px;
+                top: 28px;
+                width: 40px;
+                height: 40px;
             }
 
             .details-section {
@@ -409,19 +448,18 @@
             .button {
                 width: 100%;
             }
+
+            .info-box {
+                padding: 15px;
+            }
         }
-        .nav-actions a:focus-visible,
-.button:focus-visible,
-.logout:focus-visible {
-    outline: 3px solid #60a5fa;
-    outline-offset: 3px;
-}
     </style>
 </head>
 
 <body>
 
-    <!-- Navigation -->
+    <!-- NAVIGATION -->
+
     <nav class="navbar">
 
         <div class="navbar-inner">
@@ -436,17 +474,19 @@
                     My Bookings
                 </a>
 
-               <form method="POST" action="{{ url_for('logout') }}">
+                <form method="POST" action="{{ url_for('logout') }}">
 
-    <input type="hidden"
-           name="csrf_token"
-           value="{{ csrf_token() }}">
+                    <input
+                        type="hidden"
+                        name="csrf_token"
+                        value="{{ csrf_token() }}"
+                    >
 
-    <button type="submit" class="logout">
-        Logout
-    </button>
+                    <button type="submit" class="logout">
+                        Logout
+                    </button>
 
-</form>
+                </form>
 
             </div>
 
@@ -454,30 +494,37 @@
 
     </nav>
 
-    <!-- Main Content -->
+    <!-- MAIN CONTENT -->
+
     <main class="main-container">
 
-        <!-- Page Heading -->
+        <!-- PAGE HEADING -->
+
         <div class="page-heading">
 
-            <h1>Workspace Details</h1>
+            <h1>Explore Your Workspace</h1>
 
             <p>
-                View workspace information and check available seats.
+                Discover workspace details, review its location
+                and explore seating options for your reservation.
             </p>
 
         </div>
 
-        <!-- Workspace Card -->
+        <!-- WORKSPACE CARD -->
+
         <div class="workspace-card">
 
-            <!-- Workspace Banner -->
+            <!-- WORKSPACE BANNER -->
+
             <div class="workspace-banner">
 
-                <svg class="building-icon"
-                     viewBox="0 0 24 24"
-                     xmlns="http://www.w3.org/2000/svg"
-                     aria-hidden="true">
+                <svg
+                    class="building-icon"
+                    viewBox="0 0 24 24"
+                    xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true"
+                >
 
                     <rect x="4" y="2" width="16" height="20" rx="1"/>
                     <path d="M8 6h2"/>
@@ -492,7 +539,15 @@
 
                 <div class="banner-content">
 
+                    <span class="hero-label">
+                        WORKSPACE OVERVIEW
+                    </span>
+
                     <h2>{{ workspace['workspace_name'] }}</h2>
+
+                    <p class="banner-location">
+                        📍 {{ workspace['location'] }}
+                    </p>
 
                     <span class="status">
                         ● Active Workspace
@@ -502,18 +557,21 @@
 
             </div>
 
-            <!-- Workspace Information -->
+            <!-- WORKSPACE INFORMATION -->
+
             <section class="details-section">
 
                 <h3 class="section-heading">
-                    Workspace Information
+                    About This Workspace
                 </h3>
 
                 <div class="details-grid">
 
                     <div class="detail-item">
 
-                        <p class="detail-label">Workspace ID</p>
+                        <p class="detail-label">
+                            Workspace ID
+                        </p>
 
                         <h4 class="detail-value">
                             #{{ workspace['id'] }}
@@ -523,7 +581,9 @@
 
                     <div class="detail-item">
 
-                        <p class="detail-label">Workspace Name</p>
+                        <p class="detail-label">
+                            Workspace Name
+                        </p>
 
                         <h4 class="detail-value">
                             {{ workspace['workspace_name'] }}
@@ -533,7 +593,9 @@
 
                     <div class="detail-item">
 
-                        <p class="detail-label">Location</p>
+                        <p class="detail-label">
+                            Location
+                        </p>
 
                         <h4 class="detail-value">
                             {{ workspace['location'] }}
@@ -543,7 +605,9 @@
 
                     <div class="detail-item">
 
-                        <p class="detail-label">Workspace Status</p>
+                        <p class="detail-label">
+                            Workspace Status
+                        </p>
 
                         <h4 class="detail-value active-text">
                             Active
@@ -553,36 +617,46 @@
 
                 </div>
 
-                <!-- Booking Information -->
+                <!-- BOOKING INFORMATION -->
+
                 <div class="info-box">
 
-                    <div class="info-icon">i</div>
+                    <div class="info-icon">
+                        i
+                    </div>
 
                     <div class="info-content">
 
-                        <h3>Ready to book your seat?</h3>
+                        <h3>
+                            Ready to reserve your workspace?
+                        </h3>
 
                         <p>
-                            Click the View Available Seats button below
-                            to check seat availability and select your
-                            preferred seats. You can reserve a maximum
-                            of 5 seats.
+                            Explore the available seats, select your
+                            preferred reservation date and time slot,
+                            and choose up to 5 seats to complete your
+                            booking.
                         </p>
 
                     </div>
 
                 </div>
 
-                <!-- Action Buttons -->
+                <!-- ACTION BUTTONS -->
+
                 <div class="actions">
 
-                    <a class="button primary-button"
-                       href="{{ url_for('display_seats', workspace_id=workspace['id']) }}">
+                    <a
+                        class="button primary-button"
+                        href="{{ url_for('display_seats', workspace_id=workspace['id']) }}"
+                    >
                         View Available Seats →
                     </a>
 
-                    <a class="button secondary-button"
-                       href="{{ url_for('workspaces') }}">
+                    <a
+                        class="button secondary-button"
+                        href="{{ url_for('workspaces') }}"
+                    >
                         ← Back to Workspaces
                     </a>
 
@@ -594,10 +668,12 @@
 
     </main>
 
-    <!-- Footer -->
+    <!-- FOOTER -->
+
     <footer class="footer">
         © 2026 Book My Seat. All rights reserved.
     </footer>
 
 </body>
+
 </html>

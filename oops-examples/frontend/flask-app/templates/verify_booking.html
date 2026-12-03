@@ -1,40 +1,49 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Booking Verification</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Verification | Book My Seat</title>
 
     <style>
+        * {
+            box-sizing: border-box;
+        }
+
         body {
             font-family: Arial, sans-serif;
             background: #f2f5f9;
             margin: 0;
             padding: 30px;
+            color: #333;
         }
 
         .container {
-            max-width: 650px;
+            max-width: 700px;
             margin: 30px auto;
             background: white;
             padding: 30px;
-            border-radius: 10px;
-            box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.08);
         }
 
         h2 {
             text-align: center;
             color: #17365d;
+            margin-bottom: 10px;
         }
 
         .success {
             text-align: center;
-            color: green;
+            color: #198754;
             font-weight: bold;
         }
 
         .detail {
-            padding: 12px;
-            border-bottom: 1px solid #ddd;
+            padding: 13px;
+            border-bottom: 1px solid #e5e7eb;
+            line-height: 1.6;
         }
 
         .label {
@@ -42,24 +51,112 @@
             color: #17365d;
         }
 
+        .status {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .status-booked {
+            background: #d1e7dd;
+            color: #0f5132;
+        }
+
+        .status-cancelled {
+            background: #f8d7da;
+            color: #842029;
+        }
+
+        .action-info {
+            margin-top: 22px;
+            padding: 16px;
+            border-radius: 8px;
+            background: #f5f8fc;
+            border-left: 4px solid #17365d;
+        }
+
+        .action-info h3 {
+            margin-top: 0;
+            color: #17365d;
+            font-size: 17px;
+        }
+
+        .action-info p {
+            margin: 8px 0;
+            font-size: 14px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 20px;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .check-in-btn {
+            background: #198754;
+        }
+
+        .check-in-btn:hover {
+            background: #146c43;
+        }
+
+        .check-out-btn {
+            background: #dc3545;
+        }
+
+        .check-out-btn:hover {
+            background: #bb2d3b;
+        }
+
+        .message {
+            text-align: center;
+            padding: 12px;
+            margin-top: 18px;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+        .message-success {
+            background: #d1e7dd;
+            color: #0f5132;
+        }
+
+        .message-warning {
+            background: #fff3cd;
+            color: #664d03;
+        }
+
         .not-found {
             text-align: center;
             color: #c0392b;
+            padding: 20px;
+        }
+
+        .flash-message {
+            color: #c0392b;
+            text-align: center;
+            font-weight: bold;
         }
     </style>
 </head>
 
 <body>
 
-
 <div class="container">
+
     {% with messages = get_flashed_messages() %}
-    {% for message in messages %}
-        <p style="color:red; text-align:center; font-weight:bold;">
-            {{ message }}
-        </p>
-    {% endfor %}
-{% endwith %}
+        {% for message in messages %}
+            <p class="flash-message">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
 
     {% if bookings %}
 
@@ -102,23 +199,88 @@
         <div class="detail">
             <span class="label">Booking Status:</span>
             {% for booking in bookings %}
-                {{ booking.status }}{% if not loop.last %}, {% endif %}
+                <span class="status
+                    {% if booking.status == 'Booked' %}
+                        status-booked
+                    {% else %}
+                        status-cancelled
+                    {% endif %}">
+                    {{ booking.status }}
+                </span>
+                {% if not loop.last %} {% endif %}
             {% endfor %}
         </div>
 
-        <!-- ADMIN QR CHECK-IN -->
+        {% set all_checked_in = namespace(value=true) %}
+        {% set all_checked_out = namespace(value=true) %}
+        {% set can_check_in = namespace(value=true) %}
+        {% set can_check_out = namespace(value=true) %}
 
-        {% if session.get("role") == "admin" %}
+        {% for booking in bookings %}
 
-            {% set can_check_in = namespace(value=true) %}
+            {% if booking.status != 'Booked' %}
+                {% set can_check_in.value = false %}
+                {% set can_check_out.value = false %}
+                {% set all_checked_in.value = false %}
+                {% set all_checked_out.value = false %}
+            {% endif %}
 
-            {% for booking in bookings %}
-                {% if booking.status != 'Booked'
-                    or booking.check_in_time
-                    or booking.check_out_time %}
-                    {% set can_check_in.value = false %}
-                {% endif %}
-            {% endfor %}
+            {% if not booking.check_in_time %}
+                {% set all_checked_in.value = false %}
+                {% set can_check_out.value = false %}
+            {% endif %}
+
+            {% if not booking.check_out_time %}
+                {% set all_checked_out.value = false %}
+            {% endif %}
+
+            {% if booking.check_in_time or booking.check_out_time %}
+                {% set can_check_in.value = false %}
+            {% endif %}
+
+            {% if not booking.check_in_time or booking.check_out_time %}
+                {% set can_check_out.value = false %}
+            {% endif %}
+
+        {% endfor %}
+
+        <!-- CHECK-IN AND CHECK-OUT HISTORY -->
+
+        <div class="action-info">
+
+            <h3>Check-In Information</h3>
+
+            <p>
+                <span class="label">Check-In Time:</span>
+                {{ bookings[0].check_in_time or "Not checked in yet" }}
+            </p>
+
+            <p>
+                <span class="label">Checked In By:</span>
+                {{ bookings[0].checked_in_by or "Not recorded" }}
+            </p>
+
+        </div>
+
+        <div class="action-info">
+
+            <h3>Check-Out Information</h3>
+
+            <p>
+                <span class="label">Check-Out Time:</span>
+                {{ bookings[0].check_out_time or "Not checked out yet" }}
+            </p>
+
+            <p>
+                <span class="label">Checked Out By:</span>
+                {{ bookings[0].checked_out_by or "Not recorded" }}
+            </p>
+
+        </div>
+
+        <!-- ADMIN QR CHECK-IN / CHECK-OUT -->
+
+        {% if is_admin %}
 
             {% if can_check_in.value %}
 
@@ -130,36 +292,19 @@
                            name="csrf_token"
                            value="{{ csrf_token() }}">
 
-                    <button type="submit"
-                            style="width:100%; padding:14px;
-                            margin-top:20px; background:#198754;
-                            color:white; border:none;
-                            border-radius:6px; cursor:pointer;
-                            font-size:16px;">
+                    <button type="submit" class="check-in-btn">
                         Check In Customer
                     </button>
 
                 </form>
 
-            {% elif bookings[0].check_in_time %}
+            {% elif all_checked_in.value and not all_checked_out.value %}
 
-                <p class="success">
+                <p class="message message-success">
                     Customer has already checked in.
                 </p>
 
-                       {% endif %}
-
-            <!-- ADMIN QR CHECK-OUT -->
-
-            {% set can_check_out = namespace(value=true) %}
-
-            {% for booking in bookings %}
-                {% if booking.status != 'Booked'
-                    or not booking.check_in_time
-                    or booking.check_out_time %}
-                    {% set can_check_out.value = false %}
-                {% endif %}
-            {% endfor %}
+            {% endif %}
 
             {% if can_check_out.value %}
 
@@ -171,21 +316,27 @@
                            name="csrf_token"
                            value="{{ csrf_token() }}">
 
-                    <button type="submit"
-                            style="width:100%; padding:14px;
-                            margin-top:15px; background:#dc3545;
-                            color:white; border:none;
-                            border-radius:6px; cursor:pointer;
-                            font-size:16px;">
-                        Check Out User
+                    <button type="submit" class="check-out-btn">
+                        Check Out Customer
                     </button>
 
                 </form>
 
-            {% elif bookings[0].check_out_time %}
+            {% elif all_checked_out.value %}
 
-                <p class="success">
-                    User has already checked out.
+                <p class="message message-success">
+                    Customer has already checked out.
+                </p>
+
+            {% endif %}
+
+            {% if not can_check_in.value
+                  and not can_check_out.value
+                  and not all_checked_in.value
+                  and not all_checked_out.value %}
+
+                <p class="message message-warning">
+                    This booking is not currently eligible for check-in or check-out.
                 </p>
 
             {% endif %}
@@ -203,7 +354,6 @@
     {% endif %}
 
 </div>
-
 
 </body>
 </html>

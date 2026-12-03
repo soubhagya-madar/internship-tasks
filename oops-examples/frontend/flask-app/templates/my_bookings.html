@@ -51,7 +51,7 @@
             text-decoration: none;
             font-size: 12px;
             font-weight: 600;
-            padding: 8px 15px;
+            padding: 9px 17px;
             border-radius: 6px;
         }
 
@@ -61,7 +61,7 @@
 
         /* Main Container */
         .container {
-            max-width: 1450px;
+            max-width: 1500px;
             width: 94%;
             margin: 35px auto;
             padding: 32px;
@@ -70,15 +70,15 @@
             box-shadow: 0 5px 25px rgba(0,0,0,0.06);
         }
 
-        /* Heading */
+        /* Page Heading */
         .page-header {
-            margin-bottom: 25px;
+            margin-bottom: 28px;
         }
 
         .page-title {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 11px;
             margin-bottom: 9px;
         }
 
@@ -88,8 +88,8 @@
         }
 
         .heading-icon {
-            width: 27px;
-            height: 27px;
+            width: 28px;
+            height: 28px;
             stroke: #17365d;
             stroke-width: 1.8;
             fill: none;
@@ -100,6 +100,7 @@
         .page-header p {
             color: #64748b;
             font-size: 14px;
+            line-height: 1.6;
         }
 
         /* Flash Message */
@@ -113,7 +114,7 @@
             font-size: 14px;
         }
 
-        /* Search and Filter */
+        /* Toolbar */
         .booking-toolbar {
             display: flex;
             justify-content: space-between;
@@ -125,13 +126,13 @@
 
         .booking-search {
             flex: 1;
-            max-width: 400px;
+            max-width: 430px;
         }
 
         .booking-search input,
         .status-filter select {
             width: 100%;
-            padding: 11px 14px;
+            padding: 12px 14px;
             border: 1px solid #cbd5e1;
             border-radius: 7px;
             font-size: 14px;
@@ -146,7 +147,7 @@
         }
 
         .status-filter select {
-            min-width: 155px;
+            min-width: 175px;
             cursor: pointer;
         }
 
@@ -160,7 +161,7 @@
 
         table {
             width: 100%;
-            min-width: 1150px;
+            min-width: 1650px;
             border-collapse: collapse;
         }
 
@@ -168,13 +169,13 @@
             background: #17365d;
             color: white;
             padding: 16px 13px;
-            font-size: 13px;
+            font-size: 12px;
             text-align: left;
             white-space: nowrap;
         }
 
         td {
-            padding: 17px 13px;
+            padding: 16px 13px;
             border-bottom: 1px solid #e2e8f0;
             font-size: 13px;
             color: #475569;
@@ -200,19 +201,20 @@
             white-space: nowrap;
         }
 
-        .seat-number {
+        .seat-number,
+        .date-slot,
+        .actor-name,
+        .not-recorded {
+            white-space: nowrap;
+        }
+
+        .actor-name {
+            color: #334155;
             font-weight: 600;
-            white-space: nowrap;
         }
 
-        .date-slot {
-            white-space: nowrap;
-            line-height: 1.8;
-        }
-
-        .date-slot span {
-            display: block;
-            color: #64748b;
+        .not-recorded {
+            color: #94a3b8;
             font-size: 12px;
         }
 
@@ -220,7 +222,8 @@
         .booked,
         .cancelled {
             display: inline-flex;
-            padding: 6px 12px;
+            align-items: center;
+            padding: 7px 12px;
             border-radius: 20px;
             font-size: 12px;
             font-weight: 600;
@@ -239,13 +242,13 @@
 
         /* Attendance Status */
         .attendance-status {
-            display: inline-block;
-            padding: 6px 10px;
+            display: inline-flex;
+            align-items: center;
+            padding: 7px 11px;
             border-radius: 20px;
             font-size: 11px;
             font-weight: 600;
             white-space: nowrap;
-            margin: 6px 0;
         }
 
         .not-checked-in {
@@ -263,10 +266,17 @@
             color: #475569;
         }
 
+        .not-applicable {
+            background: #f1f5f9;
+            color: #64748b;
+        }
+
         /* Action Buttons */
         .view-details-btn,
         .download-btn,
-        .cancel-btn {
+        .cancel-btn,
+        .check-in-btn,
+        .check-out-btn {
             display: inline-block;
             border: none;
             padding: 9px 12px;
@@ -306,34 +316,18 @@
             background: #b02a37;
         }
 
-        /* Check-in Button */
         .check-in-btn {
             background: #16a34a;
             color: white;
-            border: none;
-            padding: 9px 12px;
-            border-radius: 6px;
-            font-size: 12px;
-            font-weight: 600;
-            cursor: pointer;
-            margin: 3px;
         }
 
         .check-in-btn:hover {
             background: #15803d;
         }
 
-        /* Check-out Button */
         .check-out-btn {
             background: #ea580c;
             color: white;
-            border: none;
-            padding: 9px 12px;
-            border-radius: 6px;
-            font-size: 12px;
-            font-weight: 600;
-            cursor: pointer;
-            margin: 3px;
         }
 
         .check-out-btn:hover {
@@ -343,10 +337,24 @@
         .no-action {
             color: #94a3b8;
             font-size: 12px;
+            white-space: nowrap;
+        }
+
+        /* Expired Reservation */
+        .expired-label {
+            display: inline-block;
+            background: #fee2e2;
+            color: #b91c1c;
+            padding: 7px 11px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            white-space: nowrap;
+            margin: 3px;
         }
 
         .action-cell {
-            min-width: 150px;
+            min-width: 180px;
         }
 
         /* Empty Bookings */
@@ -377,6 +385,7 @@
             color: #64748b;
             font-size: 14px;
             margin-bottom: 20px;
+            line-height: 1.6;
         }
 
         .book-now,
@@ -506,9 +515,9 @@
             color: #17365d;
         }
 
-        /* Details Popup */
+        /* Booking Details Popup */
         .details-modal-content {
-            max-width: 520px;
+            max-width: 540px;
             text-align: left;
             max-height: 85vh;
             overflow-y: auto;
@@ -600,7 +609,7 @@
             }
 
             table {
-                min-width: 1100px;
+                min-width: 1650px;
             }
 
             .details-grid {
@@ -642,7 +651,8 @@
         <!-- Page Heading -->
         <div class="page-header">
             <div class="page-title">
-                <svg class="heading-icon" viewBox="0 0 24 24"
+                <svg class="heading-icon"
+                     viewBox="0 0 24 24"
                      xmlns="http://www.w3.org/2000/svg"
                      aria-hidden="true">
                     <rect x="5" y="3" width="14" height="18" rx="2"/>
@@ -653,17 +663,20 @@
                 </svg>
 
                 <h1>My Bookings</h1>
-                <!-- CHECK-MY-BOOKINGS-TEMPLATE -->
             </div>
 
-            <p>View and manage your workspace seat reservations.</p>
+            <p>
+                View, track and manage your workspace seat reservations.
+            </p>
         </div>
 
         <!-- Flash Messages -->
         {% with messages = get_flashed_messages() %}
             {% if messages %}
                 {% for message in messages %}
-                    <div class="message">{{ message }}</div>
+                    <div class="message">
+                        {{ message }}
+                    </div>
                 {% endfor %}
             {% endif %}
         {% endwith %}
@@ -672,11 +685,10 @@
 
             <!-- Search and Filter -->
             <div class="booking-toolbar">
-
                 <div class="booking-search">
                     <input type="text"
                            id="bookingSearch"
-                           placeholder="Search Booking Reference ID or Workspace..."
+                           placeholder="Search booking reference or workspace..."
                            aria-label="Search bookings">
                 </div>
 
@@ -688,7 +700,6 @@
                         <option value="cancelled">Cancelled</option>
                     </select>
                 </div>
-
             </div>
 
             <!-- Booking Table -->
@@ -702,9 +713,12 @@
                             <th>Seat</th>
                             <th>Reservation Date</th>
                             <th>Time Slot</th>
-                            <th>Status</th>
+                            <th>Booking Status</th>
+                            <th>Attendance Status</th>
                             <th>Check-in Time</th>
+                            <th>Checked In By</th>
                             <th>Check-out Time</th>
+                            <th>Checked Out By</th>
                             <th>Actions</th>
                         </tr>
                     </thead>
@@ -713,24 +727,32 @@
                         {% for booking in bookings %}
                             <tr>
 
+                                <!-- Booking Reference -->
                                 <td class="booking-id">
                                     {{ booking.booking_reference or "N/A" }}
                                 </td>
 
+                                <!-- Workspace -->
                                 <td class="workspace-name">
                                     {{ booking.workspace_name }}
                                 </td>
 
-                                <td>{{ booking.location }}</td>
+                                <!-- Location -->
+                                <td>
+                                    {{ booking.location }}
+                                </td>
 
+                                <!-- Seat -->
                                 <td class="seat-number">
                                     {{ booking.seat_number }}
                                 </td>
 
-                                <td>
+                                <!-- Reservation Date -->
+                                <td class="date-slot">
                                     {{ booking.reservation_date or "N/A" }}
                                 </td>
 
+                                <!-- Time Slot -->
                                 <td class="date-slot">
                                     {% for slot in slot_options %}
                                         {% if booking.slot_number == slot.number %}
@@ -743,59 +765,77 @@
                                     {% endif %}
                                 </td>
 
-                                <!-- Updated Status and Attendance -->
+                                <!-- Booking Status -->
                                 <td>
-    {% if booking.status|trim|lower == 'booked' %}
+                                    {% if booking.status|trim|lower == 'booked' %}
+                                        <span class="booked">
+                                            ✓ Booked
+                                        </span>
+                                    {% else %}
+                                        <span class="cancelled">
+                                            Cancelled
+                                        </span>
+                                    {% endif %}
+                                </td>
 
-        <span class="booked">✓ Booked</span>
+                                <!-- Attendance Status -->
+                                <td>
+                                    {% if booking.status|trim|lower != 'booked' %}
+                                        <span class="attendance-status not-applicable">
+                                            Not Applicable
+                                        </span>
 
-        {% if not booking.check_in_time %}
+                                    {% elif booking.check_out_time %}
+                                        <span class="attendance-status checked-out">
+                                            Checked Out
+                                        </span>
 
-            <form action="{{ url_for('check_in', booking_id=booking.booking_id) }}"
-                  method="POST">
-                <input type="hidden"
-                       name="csrf_token"
-                       value="{{ csrf_token() }}">
+                                    {% elif booking.check_in_time %}
+                                        <span class="attendance-status checked-in">
+                                            Checked In
+                                        </span>
 
-                <button type="submit" class="check-in-btn">
-                    Check In
-                </button>
-            </form>
-
-        {% elif not booking.check_out_time %}
-
-            <form action="{{ url_for('check_out', booking_id=booking.booking_id) }}"
-                  method="POST">
-                <input type="hidden"
-                       name="csrf_token"
-                       value="{{ csrf_token() }}">
-
-                <button type="submit" class="check-out-btn">
-                    Check Out
-                </button>
-            </form>
-
-        {% else %}
-
-            <span class="no-action">Checked Out</span>
-
-        {% endif %}
-
-    {% else %}
-
-        <span class="cancelled">Cancelled</span>
-
-    {% endif %}
-</td>
+                                    {% else %}
+                                        <span class="attendance-status not-checked-in">
+                                            Not Checked In
+                                        </span>
+                                    {% endif %}
+                                </td>
 
                                 <!-- Check-in Time -->
-                                <td>
+                                <td class="date-slot">
                                     {{ booking.check_in_time or 'Not Checked In' }}
                                 </td>
 
-                                <!-- Check-out Time -->
+                                <!-- Checked In By -->
                                 <td>
+                                    {% if booking.checked_in_by %}
+                                        <span class="actor-name">
+                                            {{ booking.checked_in_by }}
+                                        </span>
+                                    {% else %}
+                                        <span class="not-recorded">
+                                            Not Recorded
+                                        </span>
+                                    {% endif %}
+                                </td>
+
+                                <!-- Check-out Time -->
+                                <td class="date-slot">
                                     {{ booking.check_out_time or 'Not Checked Out' }}
+                                </td>
+
+                                <!-- Checked Out By -->
+                                <td>
+                                    {% if booking.checked_out_by %}
+                                        <span class="actor-name">
+                                            {{ booking.checked_out_by }}
+                                        </span>
+                                    {% else %}
+                                        <span class="not-recorded">
+                                            Not Recorded
+                                        </span>
+                                    {% endif %}
                                 </td>
 
                                 <!-- Actions -->
@@ -811,6 +851,11 @@
                                             data-date="{{ booking.reservation_date or 'N/A' }}"
                                             data-slot="{% for slot in slot_options %}{% if booking.slot_number == slot.number %}{{ slot.label }}{% endif %}{% endfor %}"
                                             data-status="{{ booking.status }}"
+                                            data-attendance="{% if booking.status|trim|lower != 'booked' %}Not Applicable{% elif booking.check_out_time %}Checked Out{% elif booking.check_in_time %}Checked In{% else %}Not Checked In{% endif %}"
+                                            data-checkin="{{ booking.check_in_time or 'Not Checked In' }}"
+                                            data-checkout="{{ booking.check_out_time or 'Not Checked Out' }}"
+                                            data-checked-in-by="{{ booking.checked_in_by or 'Not Recorded' }}"
+                                            data-checked-out-by="{{ booking.checked_out_by or 'Not Recorded' }}"
                                             onclick="openDetailsPopup(this)">
                                         View Details
                                     </button>
@@ -823,27 +868,80 @@
 
                                     {% if booking.status|trim|lower == 'booked' %}
 
+                                        <!-- Check-in -->
+                                        {% if booking.can_check_in %}
+                                            <form action="{{ url_for('check_in', booking_id=booking.booking_id) }}"
+                                                  method="POST">
+                                                <input type="hidden"
+                                                       name="csrf_token"
+                                                       value="{{ csrf_token() }}">
+
+                                                <button type="submit"
+                                                        class="check-in-btn">
+                                                    Check In
+                                                </button>
+                                            </form>
+
+                                        <!-- Check-out -->
+                                        {% elif booking.can_check_out %}
+                                            <form action="{{ url_for('check_out', booking_id=booking.booking_id) }}"
+                                                  method="POST">
+                                                <input type="hidden"
+                                                       name="csrf_token"
+                                                       value="{{ csrf_token() }}">
+
+                                                <button type="submit"
+                                                        class="check-out-btn">
+                                                    Check Out
+                                                </button>
+                                            </form>
+
+                                        <!-- Attendance Completed -->
+                                        {% elif booking.check_out_time %}
+                                            <span class="no-action">
+                                                Attendance Completed
+                                            </span>
+
+                                        <!-- Expired Reservation -->
+                                        {% elif booking.is_expired %}
+                                            <span class="expired-label">
+                                                Reservation Expired
+                                            </span>
+                                        {% endif %}
+
                                         <!-- Cancel Booking -->
-                                        <form class="cancel-form"
-                                              action="{{ url_for('cancel_booking', booking_id=booking.booking_id) }}"
-                                              method="POST">
+                                        {% if booking.can_cancel %}
+                                            <form class="cancel-form"
+                                                  action="{{ url_for('cancel_booking', booking_id=booking.booking_id) }}"
+                                                  method="POST">
+                                                <input type="hidden"
+                                                       name="csrf_token"
+                                                       value="{{ csrf_token() }}">
 
-                                            <input type="hidden"
-                                                   name="csrf_token"
-                                                   value="{{ csrf_token() }}">
+                                                <button type="button"
+                                                        class="cancel-btn"
+                                                        data-reference="{{ booking.booking_reference or 'N/A' }}"
+                                                        onclick="openCancelPopup(this)">
+                                                    Cancel Booking
+                                                </button>
+                                            </form>
+                                        {% endif %}
 
-                                            <button type="button"
-                                                    class="cancel-btn"
-                                                    data-reference="{{ booking.booking_reference or 'N/A' }}"
-                                                    onclick="openCancelPopup(this)">
-                                                Cancel Booking
-                                            </button>
-                                        </form>
+                                        <!-- No Further Actions -->
+                                        {% if not booking.can_check_in
+                                              and not booking.can_check_out
+                                              and not booking.can_cancel
+                                              and not booking.is_expired
+                                              and not booking.check_out_time %}
+                                            <span class="no-action">
+                                                No Further Actions
+                                            </span>
+                                        {% endif %}
 
                                     {% else %}
-
-                                        <span class="no-action">No Action</span>
-
+                                        <span class="no-action">
+                                            No Further Actions
+                                        </span>
                                     {% endif %}
 
                                 </td>
@@ -859,7 +957,8 @@
             <div class="empty">
                 <div class="empty-icon">
                     <svg viewBox="0 0 24 24"
-                         xmlns="http://www.w3.org/2000/svg">
+                         xmlns="http://www.w3.org/2000/svg"
+                         aria-hidden="true">
                         <path d="M5 11V7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v4"/>
                         <path d="M4 11h16v5H4z"/>
                         <path d="M5 16v4 M19 16v4"/>
@@ -873,14 +972,16 @@
                     Start exploring available workspaces.
                 </p>
 
-                <a href="{{ url_for('workspaces') }}" class="book-now">
+                <a href="{{ url_for('workspaces') }}"
+                   class="book-now">
                     Explore Workspaces
                 </a>
             </div>
 
         {% endif %}
 
-        <a href="{{ url_for('workspaces') }}" class="back-link">
+        <a href="{{ url_for('workspaces') }}"
+           class="back-link">
             ← Back to Workspaces
         </a>
 
@@ -899,10 +1000,12 @@
 
         <div class="modal-content details-modal-content">
 
-            <h2 id="detailsTitle">Booking Details</h2>
+            <h2 id="detailsTitle">
+                Booking Details
+            </h2>
 
             <p class="details-subtitle">
-                Your workspace reservation information.
+                Your workspace reservation and attendance information.
             </p>
 
             <div class="details-grid">
@@ -942,6 +1045,31 @@
                     <strong id="detailSlot"></strong>
                 </div>
 
+                <div class="detail-item">
+                    <span>Attendance Status</span>
+                    <strong id="detailAttendance"></strong>
+                </div>
+
+                <div class="detail-item">
+                    <span>Check-in Time</span>
+                    <strong id="detailCheckin"></strong>
+                </div>
+
+                <div class="detail-item">
+                    <span>Checked In By</span>
+                    <strong id="detailCheckedInBy"></strong>
+                </div>
+
+                <div class="detail-item">
+                    <span>Check-out Time</span>
+                    <strong id="detailCheckout"></strong>
+                </div>
+
+                <div class="detail-item">
+                    <span>Checked Out By</span>
+                    <strong id="detailCheckedOutBy"></strong>
+                </div>
+
             </div>
 
             <button type="button"
@@ -954,13 +1082,21 @@
     </div>
 
     <!-- Cancellation Confirmation Popup -->
-    <div class="modal" id="cancelModal">
+    <div class="modal"
+         id="cancelModal"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="cancelTitle">
 
         <div class="modal-content">
 
-            <div class="warning-icon">!</div>
+            <div class="warning-icon">
+                !
+            </div>
 
-            <h2>Cancel Booking?</h2>
+            <h2 id="cancelTitle">
+                Cancel Booking?
+            </h2>
 
             <p>
                 Are you sure you want to cancel this booking?
@@ -986,7 +1122,6 @@
                 </button>
 
             </div>
-
         </div>
     </div>
 
@@ -1061,6 +1196,21 @@
             document.getElementById("detailSlot").textContent =
                 button.dataset.slot || "Not available";
 
+            document.getElementById("detailAttendance").textContent =
+                button.dataset.attendance;
+
+            document.getElementById("detailCheckin").textContent =
+                button.dataset.checkin;
+
+            document.getElementById("detailCheckout").textContent =
+                button.dataset.checkout;
+
+            document.getElementById("detailCheckedInBy").textContent =
+                button.dataset.checkedInBy;
+
+            document.getElementById("detailCheckedOutBy").textContent =
+                button.dataset.checkedOutBy;
+
             document.getElementById("detailsModal").classList.add("show");
         }
 
@@ -1120,7 +1270,6 @@
                 closeCancelPopup();
                 closeDetailsPopup();
             }
-
         });
 
     </script>

@@ -1,11 +1,9 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Admin Dashboard | Book My Seat</title>
 
     <style>
@@ -15,644 +13,1322 @@
             box-sizing: border-box;
         }
 
-        body {
-            font-family: Arial, sans-serif;
-            background: #f1f5f9;
-            color: #1e293b;
+        :root {
+            --navy: #142d4e;
+            --navy-light: #1d426d;
+            --blue: #2563eb;
+            --background: #f5f7fb;
+            --text: #1e293b;
+            --muted: #64748b;
+            --border: #e5eaf1;
+            --white: #ffffff;
         }
 
-        /* Navbar */
+        body {
+            font-family: Arial, sans-serif;
+            background: var(--background);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        button {
+            font-family: inherit;
+        }
+
+        /* ================= NAVBAR ================= */
+
         .navbar {
-            background: #142d4e;
+            background: var(--navy);
             color: white;
-            padding: 15px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 3px 12px rgba(0,0,0,.12);
         }
 
         .navbar-inner {
-            max-width: 1150px;
-            margin: 0 auto;
-            padding: 0 20px;
+            max-width: 1250px;
+            min-height: 76px;
+            margin: auto;
+            padding: 12px 25px;
             display: flex;
-            justify-content: space-between;
             align-items: center;
-            gap: 15px;
+            justify-content: flex-start;
+            gap: 35px;
         }
 
         .brand {
             font-size: 23px;
             font-weight: bold;
+            letter-spacing: 0.3px;
+            white-space: nowrap;
+            color: white;
+            flex-shrink: 0;
         }
 
         .brand span {
             color: #60a5fa;
         }
 
-        .navbar-actions {
+        .nav-menu {
             display: flex;
             align-items: center;
-            gap: 12px;
+            justify-content: flex-start;
+            gap: 5px;
+            flex: 1;
         }
 
-        .admin-label {
-            background: #2563eb;
-            color: white;
-            padding: 10px 15px;
+        .nav-menu a {
+            color: #dbe7f5;
+            font-size: 13px;
+            font-weight: 500;
+            padding: 10px 16px;
             border-radius: 7px;
-            font-size: 12px;
+            white-space: nowrap;
+            transition: .2s;
+        }
+
+        .nav-menu a:hover {
+            background: rgba(255,255,255,.12);
+            color: white;
+        }
+
+        .nav-menu a.active {
+            background: #2563a6;
+            color: white;
             font-weight: bold;
+        }
+
+        .navbar-right {
+            display: flex;
+            align-items: center;
+            margin-left: auto;
+            flex-shrink: 0;
+        }
+
+        .logout-form {
+            margin: 0;
         }
 
         .logout-button {
             background: #dc2626;
             color: white;
             border: none;
-            padding: 10px 15px;
             border-radius: 7px;
+            padding: 10px 15px;
             font-size: 13px;
             font-weight: bold;
             cursor: pointer;
-            transition: 0.2s;
+            transition: .2s;
+            white-space: nowrap;
         }
 
         .logout-button:hover {
             background: #b91c1c;
-        }
-
-        /* Main container */
-        .main-container {
-            max-width: 1150px;
-            width: 100%;
-            margin: 35px auto;
-            padding: 0 20px;
-        }
-
-        /* Welcome section */
-        .welcome-section {
-            background: linear-gradient(120deg, #17365d, #2563a6);
-            color: white;
-            padding: 28px 25px;
-            border-radius: 12px;
-            margin-bottom: 22px;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .welcome-section::after {
-            content: "▥";
-            position: absolute;
-            right: 40px;
-            top: 5px;
-            font-size: 85px;
-            color: #93c5fd;
-            opacity: 0.2;
-        }
-
-        .welcome-section h1 {
-            font-size: 22px;
-            margin-bottom: 10px;
-            position: relative;
-            z-index: 1;
-        }
-
-        .welcome-section p {
-            color: #dbeafe;
-            font-size: 13px;
-            position: relative;
-            z-index: 1;
-        }
-
-        /* Section heading */
-        .section-heading {
-            color: #17365d;
-            font-size: 20px;
-            margin-bottom: 18px;
-        }
-
-        /* Dashboard cards */
-        .dashboard-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 18px;
-            margin-bottom: 30px;
-        }
-
-        .dashboard-card {
-            background: white;
-            padding: 22px 18px;
-            border-radius: 11px;
-            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
-            border-bottom: 3px solid #2563eb;
-            transition: 0.2s;
-        }
-
-        .dashboard-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
-        }
-
-        /* Card icon */
-        .card-icon {
-            width: 42px;
-            height: 42px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: #eff6ff;
-            border-radius: 10px;
-            margin-bottom: 14px;
-            color: #2563eb;
-        }
-
-        .card-icon svg {
-            width: 23px;
-            height: 23px;
-            stroke: currentColor;
-            fill: none;
-            stroke-width: 1.8;
-            stroke-linecap: round;
-            stroke-linejoin: round;
-        }
-
-        .dashboard-card h3 {
-            color: #64748b;
-            font-size: 13px;
-            font-weight: normal;
-            margin-bottom: 9px;
-        }
-
-        .dashboard-card h2 {
-            color: #17365d;
-            font-size: 29px;
-        }
-
-        .workspace-card {
-            border-bottom-color: #2563eb;
-        }
-
-        .seat-card {
-            border-bottom-color: #16a34a;
-        }
-
-        .user-card {
-            border-bottom-color: #9333ea;
-        }
-
-        .booking-card {
-            border-bottom-color: #ea580c;
-        }
-
-        /* Management section */
-        .management-section {
-            background: white;
-            padding: 26px;
-            border-radius: 12px;
-            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
-        }
-
-        .management-section .section-heading {
-            margin-bottom: 12px;
-        }
-
-        .management-description {
-            color: #64748b;
-            font-size: 13px;
-            margin-bottom: 20px;
-            line-height: 1.6;
-        }
-
-        .management-card {
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
-            border-radius: 10px;
-            padding: 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 15px;
-        }
-
-        .management-card:hover {
-            border-color: #93c5fd;
-            background: #f1f7ff;
-            transition: 0.2s;
-        }
-
-        .management-card h3 {
-            color: #17365d;
-            font-size: 16px;
-            margin-bottom: 8px;
-        }
-
-        .management-card p {
-            color: #64748b;
-            font-size: 13px;
-            line-height: 1.5;
-        }
-
-        .manage-button {
-            display: inline-block;
-            background: #2563eb;
-            color: white;
-            padding: 12px 17px;
-            text-decoration: none;
-            border-radius: 7px;
-            font-size: 12px;
-            font-weight: bold;
-            white-space: nowrap;
-            transition: 0.2s;
-        }
-
-        .manage-button:hover {
-            background: #1d4ed8;
             transform: translateY(-1px);
         }
 
-        /* Footer */
-        .footer {
-            text-align: center;
-            padding: 24px;
-            color: #64748b;
+        .menu-toggle {
+            display: none;
+            background: #2563a6;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            width: 42px;
+            height: 40px;
+            font-size: 22px;
+            cursor: pointer;
+        }
+
+        /* ================= MAIN CONTAINER ================= */
+
+        .main-container {
+            max-width: 1250px;
+            margin: 30px auto;
+            padding: 0 25px;
+        }
+
+        /* ================= WELCOME SECTION ================= */
+
+        .welcome {
+            background: linear-gradient(120deg, #142d4e, #1d426d);
+            border: none;
+            border-radius: 14px;
+            padding: 28px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            margin-bottom: 32px;
+            box-shadow: 0 6px 18px rgba(20,45,78,.16);
+        }
+
+        .welcome-main {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            min-width: 0;
+        }
+
+        .welcome-logo {
+            width: 58px;
+            height: 58px;
+            min-width: 58px;
+            background: #2563a6;
+            border: 1px solid rgba(255,255,255,.2);
+            border-radius: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            color: white;
+        }
+
+        .welcome-label {
+            color: #93c5fd;
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 1.3px;
+            margin-bottom: 8px;
+        }
+
+        .welcome h1 {
+            color: white;
+            font-size: 25px;
+            margin-bottom: 7px;
+        }
+
+        .welcome p {
+            color: #dbeafe;
+            font-size: 13px;
+        }
+
+        .welcome-date {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(255,255,255,.12);
+            border: 1px solid rgba(255,255,255,.15);
+            padding: 13px 17px;
+            border-radius: 9px;
+            flex-shrink: 0;
+        }
+
+        .date-icon {
+            width: 39px;
+            height: 39px;
+            background: rgba(255,255,255,.16);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 9px;
+            font-size: 20px;
+        }
+
+        .welcome-date strong {
+            display: block;
+            color: white;
             font-size: 12px;
-            margin-top: 35px;
-            border-top: 1px solid #e2e8f0;
         }
 
-        /* Responsive */
-        @media (max-width: 800px) {
-            .dashboard-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
+        .welcome-date span {
+            display: block;
+            color: #bfdbfe;
+            font-size: 11px;
+            margin-top: 3px;
         }
 
-        @media (max-width: 550px) {
-            .navbar {
-                padding: 14px 5%;
-            }
+        /* ================= SECTION HEADINGS ================= */
 
+        .section-heading {
+            margin-bottom: 18px;
+        }
+
+        .section-heading h2 {
+            color: var(--navy);
+            font-size: 20px;
+            margin-bottom: 5px;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        /* ================= STATISTICS ================= */
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 17px;
+            margin-bottom: 35px;
+        }
+
+        .stat-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 21px;
+            min-width: 0;
+            box-shadow: 0 2px 8px rgba(15,23,42,.025);
+            transition: .2s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 22px rgba(15,23,42,.07);
+        }
+
+        .stat-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .stat-icon {
+            width: 43px;
+            height: 43px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 19px;
+        }
+
+        .stat-indicator {
+            font-size: 10px;
+            color: #94a3b8;
+            font-weight: bold;
+        }
+
+        .blue { background: #eff6ff; color: #2563eb; }
+        .green { background: #ecfdf5; color: #059669; }
+        .purple { background: #f5f3ff; color: #7c3aed; }
+        .orange { background: #fff7ed; color: #ea580c; }
+        .red { background: #fef2f2; color: #dc2626; }
+        .teal { background: #f0fdfa; color: #0d9488; }
+
+        .stat-number {
+            color: var(--navy);
+            font-size: 29px;
+            font-weight: bold;
+            margin-bottom: 5px;
+            overflow-wrap: anywhere;
+        }
+
+        .stat-label {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        /* ================= QUICK MANAGEMENT ================= */
+
+        .management-section {
+            margin-bottom: 35px;
+        }
+
+        .management-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .management-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 19px;
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            min-width: 0;
+            color: var(--text);
+            box-shadow: 0 2px 8px rgba(15,23,42,.025);
+            transition: .25s ease;
+        }
+
+        .management-card:hover {
+            transform: translateY(-4px);
+            border-color: #b9d1f5;
+            box-shadow: 0 9px 22px rgba(15,23,42,.07);
+        }
+
+        .management-icon {
+            width: 45px;
+            height: 45px;
+            flex-shrink: 0;
+            border-radius: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .management-info {
+            min-width: 0;
+        }
+
+        .management-info h3 {
+            color: var(--navy);
+            font-size: 13px;
+            margin-bottom: 4px;
+        }
+
+        .management-info p {
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+        .management-arrow {
+            margin-left: auto;
+            color: #94a3b8;
+            font-size: 20px;
+            flex-shrink: 0;
+            transition: .2s;
+        }
+
+        .management-card:hover .management-arrow {
+            color: var(--blue);
+            transform: translateX(4px);
+        }
+
+        /* ================= ANALYTICS ================= */
+
+        .analytics-section {
+            margin-bottom: 35px;
+        }
+
+        .analytics-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+            gap: 20px;
+        }
+
+        .panel {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            padding: 24px;
+            min-width: 0;
+            box-shadow: 0 2px 8px rgba(15,23,42,.025);
+        }
+
+        .panel-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+
+        .panel-heading h3 {
+            color: var(--navy);
+            font-size: 15px;
+        }
+
+        .panel-heading span {
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        /* ================= BOOKING CHART ================= */
+
+        .chart {
+            height: 190px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            gap: 12px;
+            border-bottom: 1px solid var(--border);
+            padding: 0 5px;
+        }
+
+        .chart-column {
+            flex: 1;
+            height: 100%;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .chart-value {
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .chart-bar {
+            width: 65%;
+            max-width: 42px;
+            background: linear-gradient(180deg, #60a5fa, #2563eb);
+            border-radius: 6px 6px 0 0;
+            transition: .2s;
+        }
+
+        .chart-bar:hover {
+            background: var(--navy);
+        }
+
+        .chart-label {
+            color: var(--muted);
+            font-size: 10px;
+            margin-top: 9px;
+            white-space: nowrap;
+        }
+
+        /* ================= SEAT AVAILABILITY ================= */
+
+        .seat-summary {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            margin: 24px 0 16px;
+        }
+
+        .seat-summary strong {
+            font-size: 26px;
+            color: var(--navy);
+        }
+
+        .seat-summary span {
+            display: block;
+            color: var(--muted);
+            font-size: 11px;
+            margin-top: 5px;
+        }
+
+        .progress-track {
+            height: 12px;
+            width: 100%;
+            display: flex;
+            overflow: hidden;
+            border-radius: 20px;
+            background: #e2e8f0;
+        }
+
+        .available-progress {
+            background: #10b981;
+            height: 100%;
+        }
+
+        .booked-progress {
+            background: #f59e0b;
+            height: 100%;
+        }
+
+        .legend {
+            display: flex;
+            flex-direction: column;
+            gap: 17px;
+            margin-top: 25px;
+        }
+
+        .legend-item,
+        .legend-name {
+            display: flex;
+            align-items: center;
+        }
+
+        .legend-item {
+            justify-content: space-between;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .legend-name {
+            gap: 9px;
+        }
+
+        .legend-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        .legend-item strong {
+            color: var(--navy);
+        }
+
+        /* ================= RECENT BOOKINGS ================= */
+
+        .recent-panel {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            padding: 24px;
+            margin-bottom: 35px;
+            box-shadow: 0 2px 8px rgba(15,23,42,.025);
+        }
+
+        .view-all {
+            color: var(--blue);
+            font-size: 12px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .view-all:hover {
+            text-decoration: underline;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            min-width: 700px;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #f8fafc;
+            color: var(--muted);
+            text-align: left;
+            font-size: 10px;
+            letter-spacing: .5px;
+            padding: 14px 12px;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 15px 12px;
+            border-bottom: 1px solid #edf1f5;
+            color: #475569;
+            font-size: 12px;
+            vertical-align: middle;
+        }
+
+        tbody tr:hover {
+            background: #f8fafc;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .reference {
+            color: var(--blue);
+            font-weight: bold;
+        }
+
+        .seat-list {
+            white-space: normal;
+            min-width: 90px;
+            max-width: 160px;
+            line-height: 1.6;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: bold;
+        }
+
+        .status-booked {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .status-cancelled {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 35px;
+            color: var(--muted);
+        }
+
+        /* ================= FOOTER ================= */
+
+        .footer {
+            background: var(--navy);
+            color: #cbd5e1;
+            text-align: center;
+            padding: 20px;
+            font-size: 11px;
+        }
+
+        /* ================= RESPONSIVE ================= */
+
+        @media (max-width: 1150px) {
             .navbar-inner {
-                padding: 0;
+                gap: 20px;
             }
 
-            .brand {
-                font-size: 18px;
+            .stats-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
             }
 
-            .navbar-actions {
-                gap: 7px;
+            .management-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
             }
+        }
 
-            .admin-label,
-            .logout-button {
-                padding: 9px 10px;
-                font-size: 10px;
-            }
-
-            .main-container {
-                margin-top: 24px;
-            }
-
-            .welcome-section {
-                padding: 24px;
-            }
-
-            .welcome-section h1 {
-                font-size: 21px;
-            }
-
-            .welcome-section::after {
-                right: 12px;
-                font-size: 55px;
-            }
-
-            .dashboard-grid {
-                grid-template-columns: repeat(2, 1fr);
+        @media (max-width: 750px) {
+            .navbar-inner {
+                min-height: 68px;
+                flex-wrap: wrap;
+                padding: 11px 16px;
                 gap: 12px;
             }
 
-            .dashboard-card {
-                padding: 18px 14px;
-                min-width: 0;
+            .brand {
+                font-size: 20px;
             }
 
-            .dashboard-card h3 {
-                font-size: 12px;
-                line-height: 1.4;
+            .menu-toggle {
+                display: block;
+                margin-left: auto;
             }
 
-            .dashboard-card h2 {
-                font-size: 25px;
-                overflow-wrap: anywhere;
+            .navbar-right {
+                margin-left: 0;
             }
 
-            .management-section {
-                padding: 19px;
+            .nav-menu {
+                display: none;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 5px;
+                padding: 8px 0 5px;
+                width: 100%;
+                flex-basis: 100%;
+                order: 3;
             }
 
-            .management-card {
+            .nav-menu.open {
+                display: flex;
+            }
+
+            .nav-menu a {
+                padding: 11px 13px;
+            }
+
+            .main-container {
+                margin: 22px auto;
+                padding: 0 16px;
+            }
+
+            .welcome {
+                padding: 21px;
                 flex-direction: column;
                 align-items: flex-start;
             }
 
-            .manage-button {
+            .welcome-main {
+                align-items: flex-start;
+            }
+
+            .welcome-logo {
+                width: 48px;
+                height: 48px;
+                min-width: 48px;
+                font-size: 25px;
+            }
+
+            .welcome h1 {
+                font-size: 22px;
+            }
+
+            .welcome-date {
                 width: 100%;
-                text-align: center;
-            }
-        }
-
-        @media (max-width: 350px) {
-            .navbar {
-                flex-wrap: wrap;
             }
 
-            .dashboard-grid {
+            .analytics-grid {
                 grid-template-columns: 1fr;
             }
         }
 
-        /* Keyboard Focus */
-        .logout-button:focus-visible,
-        .manage-button:focus-visible {
-            outline: 3px solid #60a5fa;
-            outline-offset: 3px;
+        @media (max-width: 550px) {
+            .management-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .navbar-inner {
+                gap: 10px;
+            }
+
+            .navbar-right {
+                margin-left: auto;
+            }
+
+            .logout-button {
+                padding: 9px 12px;
+                font-size: 12px;
+            }
         }
+
+        @media (max-width: 480px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 10px;
+            }
+
+            .stat-card {
+                padding: 15px;
+            }
+
+            .stat-icon {
+                width: 36px;
+                height: 36px;
+                font-size: 16px;
+            }
+
+            .stat-number {
+                font-size: 23px;
+            }
+
+            .stat-label {
+                font-size: 10px;
+            }
+
+            .panel,
+            .recent-panel {
+                padding: 16px;
+            }
+
+            .chart {
+                gap: 5px;
+                height: 165px;
+            }
+
+            .chart-label {
+                font-size: 9px;
+            }
+
+            .chart-bar {
+                width: 75%;
+            }
+
+            .section-heading h2 {
+                font-size: 18px;
+            }
+
+            .panel-heading h3 {
+                font-size: 14px;
+            }
+        }
+
+        @media (max-width: 350px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .welcome-main {
+                gap: 12px;
+            }
+
+            .welcome h1 {
+                font-size: 19px;
+            }
+        }
+
     </style>
 </head>
 
 <body>
 
-    <!-- Navigation -->
-    <nav class="navbar">
+    <!-- ================= NAVBAR ================= -->
+
+    <header class="navbar">
+
         <div class="navbar-inner">
 
-            <div class="brand">
+            <a href="{{ url_for('admin_dashboard') }}" class="brand">
                 Book <span>My</span> Seat
-            </div>
+            </a>
 
-            <div class="navbar-actions">
+            <nav class="nav-menu" id="navMenu">
+                <a href="{{ url_for('admin_dashboard') }}" class="active">
+                    Dashboard
+                </a>
+            </nav>
 
-                <div class="admin-label">
-                    ADMIN DASHBOARD
-                </div>
+            <div class="navbar-right">
 
-                <form action="{{ url_for('logout') }}" method="POST">
-
-                    <input type="hidden"
-                           name="csrf_token"
-                           value="{{ csrf_token() }}">
+                <form
+                    action="{{ url_for('logout') }}"
+                    method="POST"
+                    class="logout-form"
+                >
+                    <input
+                        type="hidden"
+                        name="csrf_token"
+                        value="{{ csrf_token() }}"
+                    >
 
                     <button type="submit" class="logout-button">
-                        ↪ Logout
+                        Logout ↪
                     </button>
-
                 </form>
 
             </div>
 
+            <button
+                type="button"
+                class="menu-toggle"
+                id="menuButton"
+                onclick="toggleMenu()"
+                aria-label="Toggle navigation"
+                aria-expanded="false"
+            >
+                ☰
+            </button>
+
         </div>
-    </nav>
+
+    </header>
+
+
+    <!-- ================= MAIN CONTENT ================= -->
 
     <main class="main-container">
 
-        <!-- Welcome Section -->
-        <section class="welcome-section">
+        <!-- WELCOME SECTION -->
 
-            <h1>
-                Welcome, {{ session.get('user_name') }}!
-            </h1>
+        <section class="welcome">
 
-            <p>Logged in as Administrator</p>
+            <div class="welcome-main">
+
+                <div class="welcome-logo">
+                    ▦
+                </div>
+
+                <div>
+                    <div class="welcome-label">
+                        ADMINISTRATION
+                    </div>
+
+                    <h1>
+                        Welcome to Book My Seat!
+                    </h1>
+
+                    <p>
+                        Manage your workspaces, users, reservations and
+                        attendance from your dashboard.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="welcome-date">
+
+                <div class="date-icon">
+                    ◷
+                </div>
+
+                <div>
+                    <strong id="currentDate">Management Portal</strong>
+                    <span>Book My Seat</span>
+                </div>
+
+            </div>
 
         </section>
 
-        <!-- Dashboard Overview -->
-        <h2 class="section-heading">
-            Dashboard Overview
-        </h2>
 
-        <div class="dashboard-grid">
+        <!-- DASHBOARD OVERVIEW -->
 
-            <!-- Total Workspaces -->
-            <div class="dashboard-card workspace-card">
+        <section>
 
-                <div class="card-icon">
-                    <svg viewBox="0 0 24 24">
-                        <rect x="3" y="3" width="18" height="18" rx="2"/>
-                        <path d="M9 21V9h6v12"/>
-                        <path d="M7 7h2M15 7h2M7 11h1M16 11h1"/>
-                    </svg>
+            <div class="section-heading">
+                <h2>Dashboard Overview</h2>
+                <p>Summary of your workspace booking system.</p>
+            </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon blue">🏢</div>
+                        <span class="stat-indicator">WORKSPACES</span>
+                    </div>
+                    <div class="stat-number">{{ total_workspaces }}</div>
+                    <div class="stat-label">Active Workspaces</div>
                 </div>
 
-                <h3>Total Workspaces</h3>
-                <h2>{{ total_workspaces }}</h2>
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon green">💺</div>
+                        <span class="stat-indicator">SEATS</span>
+                    </div>
+                    <div class="stat-number">{{ total_seats }}</div>
+                    <div class="stat-label">Active Seats</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon purple">👥</div>
+                        <span class="stat-indicator">USERS</span>
+                    </div>
+                    <div class="stat-number">{{ total_users }}</div>
+                    <div class="stat-label">Registered Users</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon teal">✓</div>
+                        <span class="stat-indicator">AVAILABLE</span>
+                    </div>
+                    <div class="stat-number">{{ available_seats }}</div>
+                    <div class="stat-label">Available Seats</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon orange">▣</div>
+                        <span class="stat-indicator">BOOKED</span>
+                    </div>
+                    <div class="stat-number">{{ booked_seats }}</div>
+                    <div class="stat-label">Booked Seats</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon blue">📅</div>
+                        <span class="stat-indicator">TOTAL</span>
+                    </div>
+                    <div class="stat-number">{{ total_bookings }}</div>
+                    <div class="stat-label">Total Reservations</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon green">✓</div>
+                        <span class="stat-indicator">ACTIVE</span>
+                    </div>
+                    <div class="stat-number">{{ active_bookings }}</div>
+                    <div class="stat-label">Active Reservations</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon red">✕</div>
+                        <span class="stat-indicator">CANCELLED</span>
+                    </div>
+                    <div class="stat-number">{{ cancelled_bookings }}</div>
+                    <div class="stat-label">Cancelled Reservations</div>
+                </div>
 
             </div>
 
-            <!-- Total Active Seats -->
-            <div class="dashboard-card seat-card">
+        </section>
 
-                <div class="card-icon">
-                    <svg viewBox="0 0 24 24">
-                        <path d="M7 11V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v6"/>
-                        <path d="M5 11h14l1 5H4l1-5Z"/>
-                        <path d="M6 16v3M18 16v3M12 16v5"/>
-                    </svg>
-                </div>
 
-                <h3>Total Active Seats</h3>
-                <h2>{{ total_seats }}</h2>
+        <!-- QUICK MANAGEMENT -->
 
-            </div>
-
-            <!-- Total Users -->
-            <div class="dashboard-card user-card">
-
-                <div class="card-icon">
-                    <svg viewBox="0 0 24 24">
-                        <circle cx="9" cy="8" r="3"/>
-                        <path d="M3 20v-2a6 6 0 0 1 12 0v2"/>
-                        <path d="M16 5a3 3 0 0 1 0 6"/>
-                        <path d="M18 14a5 5 0 0 1 3 4v2"/>
-                    </svg>
-                </div>
-
-                <h3>Total Users</h3>
-                <h2>{{ total_users }}</h2>
-
-            </div>
-
-            <!-- Available Seats -->
-            <div class="dashboard-card seat-card">
-
-                <div class="card-icon">
-                    <svg viewBox="0 0 24 24">
-                        <circle cx="12" cy="12" r="9"/>
-                        <path d="m8 12 3 3 5-6"/>
-                    </svg>
-                </div>
-
-                <h3>Available Seats</h3>
-                <h2>{{ available_seats }}</h2>
-
-            </div>
-
-            <!-- Booked Seats -->
-            <div class="dashboard-card booking-card">
-
-                <div class="card-icon">
-                    <svg viewBox="0 0 24 24">
-                        <rect x="3" y="5" width="18" height="16" rx="2"/>
-                        <path d="M16 3v4M8 3v4M3 10h18"/>
-                        <path d="m9 15 2 2 4-4"/>
-                    </svg>
-                </div>
-
-                <h3>Booked Seats</h3>
-                <h2>{{ booked_seats }}</h2>
-
-            </div>
-
-            <!-- Total Bookings -->
-            <div class="dashboard-card booking-card">
-
-                <div class="card-icon">
-                    <svg viewBox="0 0 24 24">
-                        <rect x="3" y="5" width="18" height="16" rx="2"/>
-                        <path d="M16 3v4M8 3v4M3 10h18"/>
-                    </svg>
-                </div>
-
-                <h3>Total Bookings</h3>
-                <h2>{{ total_bookings }}</h2>
-
-            </div>
-
-            <!-- Cancelled Bookings -->
-            <div class="dashboard-card booking-card">
-
-                <div class="card-icon">
-                    <svg viewBox="0 0 24 24">
-                        <circle cx="12" cy="12" r="9"/>
-                        <path d="m9 9 6 6M15 9l-6 6"/>
-                    </svg>
-                </div>
-
-                <h3>Cancelled Bookings</h3>
-                <h2>{{ cancelled_bookings }}</h2>
-
-            </div>
-
-        </div>
-
-        <!-- Admin Management -->
         <section class="management-section">
 
-            <h2 class="section-heading">
-                Admin Management
-            </h2>
+            <div class="section-heading">
+                <h2>Management Options</h2>
+                <p>Quick access to manage your booking system.</p>
+            </div>
 
-            <p class="management-description">
-                Manage registered users, workspace information and control
-                the seats available for users.
-            </p>
+            <div class="management-grid">
 
-            <!-- Manage Workspaces -->
-            <div class="management-card">
+                <a href="{{ url_for('admin_workspaces') }}" class="management-card">
+                    <div class="management-icon blue">🏢</div>
+                    <div class="management-info">
+                        <h3>Workspaces & Seats</h3>
+                        <p>Manage workspaces and seat availability.</p>
+                    </div>
+                    <span class="management-arrow">→</span>
+                </a>
 
-                <div>
-                    <h3>🏢 Manage Workspaces and Seats</h3>
+                <a href="{{ url_for('admin_users') }}" class="management-card">
+                    <div class="management-icon purple">👥</div>
+                    <div class="management-info">
+                        <h3>Manage Users</h3>
+                        <p>View and manage registered users.</p>
+                    </div>
+                    <span class="management-arrow">→</span>
+                </a>
 
-                    <p>
-                        Add, view, update and manage workspaces
-                        and their seats.
-                    </p>
-                </div>
+                <a href="{{ url_for('admin_booking_reports') }}" class="management-card">
+                    <div class="management-icon green">📊</div>
+                    <div class="management-info">
+                        <h3>Booking Reports</h3>
+                        <p>Review reservation records and reports.</p>
+                    </div>
+                    <span class="management-arrow">→</span>
+                </a>
 
-                <a class="manage-button"
-                   href="{{ url_for('admin_workspaces') }}">
-                    Manage Workspaces &amp; Seats →
+                <a href="{{ url_for('admin_qr_verification') }}" class="management-card">
+                    <div class="management-icon orange">▦</div>
+                    <div class="management-info">
+                        <h3>QR Verification</h3>
+                        <p>Verify bookings using QR codes.</p>
+                    </div>
+                    <span class="management-arrow">→</span>
+                </a>
+
+                <a href="{{ url_for('admin_check_in_history') }}" class="management-card">
+                    <div class="management-icon teal">🕒</div>
+                    <div class="management-info">
+                        <h3>Attendance History</h3>
+                        <p>View check-in and check-out records.</p>
+                    </div>
+                    <span class="management-arrow">→</span>
                 </a>
 
             </div>
 
-            <!-- Manage Users -->
-            <div class="management-card" style="margin-top: 15px;">
+        </section>
 
-                <div>
-                    <h3>👥 Manage Users</h3>
 
-                    <p>
-                        View all registered users, search by name or email,
-                        and manage user accounts.
-                    </p>
+        <!-- BOOKING ANALYTICS -->
+
+        <section class="analytics-section">
+
+            <div class="section-heading">
+                <h2>Booking Analytics</h2>
+                <p>Recent reservation activity and seat availability.</p>
+            </div>
+
+            <div class="analytics-grid">
+
+                <div class="panel">
+
+                    <div class="panel-heading">
+                        <h3>Booking Trends</h3>
+                        <span>Last 7 days</span>
+                    </div>
+
+                    <div class="chart">
+
+                        {% for item in booking_trend %}
+
+                        <div class="chart-column">
+
+                            <div class="chart-value">
+                                {{ item.count }}
+                            </div>
+
+                            <div
+                                class="chart-bar"
+                                style="height: {{ item.height }}%;"
+                                title="{{ item.count }} reservations"
+                            ></div>
+
+                            <div class="chart-label">
+                                {{ item.label }}
+                            </div>
+
+                        </div>
+
+                        {% endfor %}
+
+                    </div>
+
                 </div>
 
-                <a class="manage-button"
-                   href="{{ url_for('admin_users') }}">
-                    Manage Users →
+
+                <div class="panel">
+
+                    <div class="panel-heading">
+                        <h3>Seat Availability</h3>
+                        <span>Active seats</span>
+                    </div>
+
+                    <div class="seat-summary">
+
+                        <div>
+                            <strong>{{ seat_availability_percent }}%</strong>
+                            <span>Available</span>
+                        </div>
+
+                        <div style="text-align:right;">
+                            <strong>{{ total_seats }}</strong>
+                            <span>Total seats</span>
+                        </div>
+
+                    </div>
+
+                    <div class="progress-track">
+
+                        <div
+                            class="available-progress"
+                            style="width: {{ seat_availability_percent }}%;"
+                        ></div>
+
+                        <div
+                            class="booked-progress"
+                            style="width: {{ booked_seat_percent }}%;"
+                        ></div>
+
+                    </div>
+
+                    <div class="legend">
+
+                        <div class="legend-item">
+                            <div class="legend-name">
+                                <span class="legend-dot" style="background:#10b981;"></span>
+                                Available Seats
+                            </div>
+                            <strong>{{ available_seats }}</strong>
+                        </div>
+
+                        <div class="legend-item">
+                            <div class="legend-name">
+                                <span class="legend-dot" style="background:#f59e0b;"></span>
+                                Booked Seats
+                            </div>
+                            <strong>{{ booked_seats }}</strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- RECENT BOOKINGS -->
+
+        <section class="recent-panel">
+
+            <div class="panel-heading">
+
+                <div>
+                    <h3>Recent Bookings</h3>
+                    <span>Latest 6 unique reservations</span>
+                </div>
+
+                <a href="{{ url_for('admin_booking_reports') }}" class="view-all">
+                    View All →
                 </a>
 
             </div>
 
-            <!-- Booking Reports -->
-            <div class="management-card" style="margin-top: 15px;">
+            <div class="table-wrapper">
 
-                <div>
-                    <h3>📊 Booking Reports</h3>
+                <table>
 
-                    <p>
-                        View customer booking records, filter by date,
-                        workspace, time slot and booking status.
-                    </p>
-                </div>
+                    <thead>
+                        <tr>
+                            <th>REFERENCE ID</th>
+                            <th>USER</th>
+                            <th>WORKSPACE</th>
+                            <th>SEATS</th>
+                            <th>DATE</th>
+                            <th>STATUS</th>
+                        </tr>
+                    </thead>
 
-                <a class="manage-button"
-                   href="{{ url_for('admin_booking_reports') }}">
-                    View Booking Reports →
-                </a>
+                    <tbody>
+
+                        {% for booking in recent_bookings %}
+
+                        <tr>
+                            <td class="reference">
+                                {{ booking.booking_reference }}
+                            </td>
+
+                            <td>
+                                {{ booking.user_name or 'N/A' }}
+                            </td>
+
+                            <td>
+                                {{ booking.workspace_name or 'N/A' }}
+                            </td>
+
+                            <td class="seat-list">
+                                {{ booking.seat_numbers or 'N/A' }}
+                            </td>
+
+                            <td>
+                                {{ booking.reservation_date or 'N/A' }}
+                            </td>
+
+                            <td>
+                                {% if booking.status == 'Cancelled' %}
+                                    <span class="status status-cancelled">
+                                        Cancelled
+                                    </span>
+                                {% else %}
+                                    <span class="status status-booked">
+                                        {{ booking.status or 'N/A' }}
+                                    </span>
+                                {% endif %}
+                            </td>
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+                            <td colspan="6" class="empty-message">
+                                No bookings found.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
 
             </div>
 
-<!-- QR Booking Verification -->
-<div class="management-card" style="margin-top: 15px;">
-
-    <div>
-        <h3>📱 QR Booking Verification</h3>
-
-        <p>
-            Verify customer bookings using their booking reference
-            and perform customer check-in.
-        </p>
-    </div>
-
-    <a class="manage-button"
-       href="{{ url_for('admin_qr_verification') }}">
-        Verify Booking →
-    </a>
-
-</div>
-<!-- Check-in History -->
-<div class="management-card" style="margin-top: 15px;">
-    <div>
-        <h3>📋 Check-in & Check-out History</h3>
-        <p>
-            View all user check-ins and see whether
-            Admin or User performed the check-in.
-        </p>
-    </div>
-
-    <a class="manage-button"
-       href="{{ url_for('admin_check_in_history') }}">
-        View Check-in & Check-out History →
-    </a>
-</div>
         </section>
 
     </main>
 
-    <!-- Footer -->
+
+    <!-- FOOTER -->
+
     <footer class="footer">
-        © 2026 Book My Seat. All rights reserved.
+        © 2026 <strong>Book My Seat</strong>. All rights reserved.
     </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        function toggleMenu() {
+
+            const navMenu = document.getElementById("navMenu");
+            const menuButton = document.getElementById("menuButton");
+
+            navMenu.classList.toggle("open");
+
+            menuButton.setAttribute(
+                "aria-expanded",
+                navMenu.classList.contains("open")
+            );
+
+            menuButton.textContent =
+                navMenu.classList.contains("open") ? "✕" : "☰";
+        }
+
+        const today = new Date();
+
+        document.getElementById("currentDate").textContent =
+            today.toLocaleDateString("en-IN", {
+                day: "numeric",
+                month: "long",
+                year: "numeric"
+            });
+
+    </script>
 
 </body>
 </html>

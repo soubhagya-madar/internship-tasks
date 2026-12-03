@@ -33,15 +33,6 @@
             text-align: center;
         }
 
-        input {
-            width: 100%;
-            padding: 12px;
-            margin-top: 15px;
-            box-sizing: border-box;
-            border: 1px solid #ccc;
-            border-radius: 5px;
-        }
-
         button {
             width: 100%;
             padding: 13px;
@@ -70,82 +61,91 @@
 
         <hr style="margin:25px 0;">
 
-<h3 style="text-align:center; color:#142d4e;">
-    Scan Customer QR Code
-</h3>
+        <h3 style="text-align:center; color:#142d4e;">
+            Scan Customer QR Code
+        </h3>
 
-<div id="qr-reader" style="width:100%;"></div>
+        <div id="qr-reader" style="width:100%;"></div>
 
-<button type="button" onclick="startQRScanner()">
-    Start Camera Scanner
-</button>
+        <button type="button" onclick="startQRScanner()">
+            Start Camera Scanner
+        </button>
 
-<button type="button"
-        onclick="stopQRScanner()"
-        style="background:#dc3545;">
-    Stop Camera
-</button>
+        <button type="button"
+                onclick="stopQRScanner()"
+                style="background:#dc3545;">
+            Stop Camera
+        </button>
 
-<p id="qr-message"></p>
+        <p id="qr-message"></p>
 
     </div>
 
-<script src="https://unpkg.com/html5-qrcode"></script>
+    <script src="https://unpkg.com/html5-qrcode"></script>
 
-<script>
-    let qrScanner = null;
+    <script>
 
-    function startQRScanner() {
+        let qrScanner = null;
 
-        qrScanner = new Html5Qrcode("qr-reader");
+        // START QR SCANNER
 
-        qrScanner.start(
-            { facingMode: "user" },
-            { fps: 10, qrbox: 250 },
+        function startQRScanner() {
 
-            function(decodedText) {
+            qrScanner = new Html5Qrcode("qr-reader");
 
-                let bookingReference = decodedText;
+            qrScanner.start(
+                { facingMode: "user" },
+                { fps: 10, qrbox: 250 },
 
-                try {
-                    const scannedURL = new URL(decodedText);
+                function(decodedText) {
 
-                    bookingReference =
-                        scannedURL.pathname.split("/").pop();
+                    let bookingReference = decodedText;
 
-                } catch (error) {
-                    // Use scanned text directly.
+                    try {
+                        const scannedURL = new URL(decodedText);
+
+                        bookingReference =
+                            scannedURL.pathname.split("/").pop();
+
+                    } catch (error) {
+                        // Use scanned text directly.
+                    }
+
+                    document.getElementById(
+                        "qr-message"
+                    ).innerText =
+                        "QR code scanned successfully! Opening booking details...";
+
+                    stopQRScanner();
+
+                    window.location.href =
+                        "/verify-booking/" + encodeURIComponent(bookingReference);
                 }
 
+            ).catch(function(error) {
+
                 document.getElementById(
-    "qr-message"
-).innerText = "QR code scanned successfully! Opening booking details...";
+                    "qr-message"
+                ).innerText =
+                    "Unable to start camera. Please allow camera access.";
 
-stopQRScanner();
-
-window.location.href =
-    "/verify-booking/" + encodeURIComponent(bookingReference);
-            }
-
-        ).catch(function(error) {
-
-            document.getElementById(
-                "qr-message"
-            ).innerText =
-                "Unable to start camera. Please allow camera access.";
-
-        });
-    }
-
-    function stopQRScanner() {
-
-        if (qrScanner && qrScanner.isScanning) {
-            qrScanner.stop().catch(function(error) {
-                console.log(error);
             });
         }
-    }
-</script>
+
+
+        // STOP QR SCANNER
+
+        function stopQRScanner() {
+
+            if (qrScanner && qrScanner.isScanning) {
+
+                qrScanner.stop().catch(function(error) {
+                    console.log(error);
+                });
+            }
+        }
+
+    </script>
 
 </body>
 </html>

@@ -1,65 +1,212 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Admin Check-in History</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Check-in & Check-out History | Book My Seat</title>
 
     <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
         body {
             font-family: Arial, sans-serif;
             background: #f4f6f9;
-            margin: 0;
             padding: 30px;
+            color: #333;
         }
 
         .container {
-            max-width: 1100px;
+            max-width: 1300px;
             margin: auto;
             background: white;
-            padding: 25px;
-            border-radius: 10px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            padding: 28px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
         }
 
         h2 {
             color: #142d4e;
-            text-align: center;
+            font-size: 24px;
         }
 
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 25px;
+        .subtitle {
+            color: #777;
+            font-size: 13px;
+            margin-top: 6px;
         }
 
-        th, td {
-            padding: 13px;
-            border: 1px solid #ddd;
-            text-align: center;
+        .record-count {
+            background: #eaf1f8;
+            color: #142d4e;
+            padding: 10px 15px;
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: bold;
         }
 
-        th {
-            background: #142d4e;
-            color: white;
+        .toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 18px;
         }
 
-        tr:nth-child(even) {
-            background: #f2f5f9;
+        .search-box {
+            flex: 1;
+            min-width: 230px;
+            padding: 12px 14px;
+            border: 1px solid #d5dce5;
+            border-radius: 7px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .search-box:focus {
+            border-color: #315b87;
+            box-shadow: 0 0 0 3px rgba(49,91,135,0.1);
         }
 
         .back-button {
             display: inline-block;
             background: #142d4e;
             color: white;
-            padding: 10px 18px;
+            padding: 11px 18px;
             text-decoration: none;
-            border-radius: 5px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .back-button:hover {
+            background: #1e4775;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            border: 1px solid #e5e9ef;
+            border-radius: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1050px;
+        }
+
+        th, td {
+            padding: 15px 13px;
+            border-bottom: 1px solid #e8ebef;
+            text-align: center;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        th {
+            background: #142d4e;
+            color: white;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        tbody tr:hover {
+            background: #f5f8fc;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .reference {
+            color: #17365d;
+            font-weight: bold;
+        }
+
+        .person {
+            font-weight: 600;
+            color: #444;
+        }
+
+        .muted {
+            color: #999;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 11px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .completed {
+            background: #d8f3dc;
+            color: #1b6b35;
+        }
+
+        .checked-in {
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+
+        .not-checked-in {
+            background: #fff0cc;
+            color: #946200;
         }
 
         .empty {
             text-align: center;
             color: #777;
-            padding: 20px;
+            padding: 35px;
+            font-size: 14px;
+        }
+
+        .no-results {
+            display: none;
+            text-align: center;
+            padding: 25px;
+            color: #777;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 12px;
+            }
+
+            .container {
+                padding: 16px;
+            }
+
+            h2 {
+                font-size: 20px;
+            }
+
+            .toolbar {
+                align-items: stretch;
+                flex-direction: column;
+            }
+
+            .back-button {
+                text-align: center;
+            }
         }
     </style>
 </head>
@@ -68,79 +215,180 @@
 
 <div class="container">
 
-    <h2>Check-in & Check-out History</h2>
-    <input type="text"
-       id="historySearch"
-       placeholder="Search by booking reference or user name..."
-       onkeyup="searchHistory()"
-       style="width:100%; padding:12px; margin:15px 0;
-       border:1px solid #ccc; border-radius:6px;
-       box-sizing:border-box;">
+    <div class="page-header">
 
-    <a href="{{ url_for('admin_dashboard') }}"
-       class="back-button">
-        ← Back to Dashboard
-    </a>
-<table id="historyTable">
-        <thead>
-            <tr>
-                <th>Booking Reference</th>
-<th>User</th>
-<th>Check-in Time</th>
-<th>Checked In By</th>
-<th>Check-out Time</th>
-<th>Checked Out By</th>
+        <div>
+            <h2>Check-in & Check-out History</h2>
+            <p class="subtitle">
+                Monitor customer attendance and booking activity.
+            </p>
+        </div>
 
-            </tr>
-        </thead>
+        <div class="record-count">
+            Total Records: {{ check_in_history|length }}
+        </div>
 
-        <tbody>
-            {% for booking in check_in_history %}
-            <tr>
-                <td>{{ booking.booking_reference }}</td>
-<td>{{ booking.user_name }}</td>
-<td>{{ booking.check_in_time }}</td>
-<td>{{ booking.checked_in_by or 'Unknown' }}</td>
-<td>{{ booking.check_out_time or 'Not Checked Out' }}</td>
-<td>
-    {% if booking.check_out_time %}
-        {{ booking.checked_out_by or 'Unknown' }}
-    {% else %}
-        Not Checked Out
-    {% endif %}
-</td>
-            </tr>
-            {% else %}
-            <tr>
-                <td colspan="6" class="empty">
-                    No check-in records found.
-                </td>
-            </tr>
-            {% endfor %}
-        </tbody>
-    </table>
+    </div>
+
+    <div class="toolbar">
+
+        <input
+            type="text"
+            id="historySearch"
+            class="search-box"
+            placeholder="Search booking reference, customer or admin..."
+            oninput="searchHistory()"
+        >
+
+        <a href="{{ url_for('admin_dashboard') }}" class="back-button">
+            &#8592; Back to Dashboard
+        </a>
+
+    </div>
+
+    <div class="table-wrapper">
+
+        <table id="historyTable">
+
+            <thead>
+                <tr>
+                    <th>Booking Reference</th>
+                    <th>Customer</th>
+                    <th>Check-in Time</th>
+                    <th>Checked In By</th>
+                    <th>Check-out Time</th>
+                    <th>Checked Out By</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for booking in check_in_history %}
+
+                <tr>
+
+                    <td class="reference">
+                        {{ booking.booking_reference }}
+                    </td>
+
+                    <td class="person">
+                        {{ booking.user_name }}
+                    </td>
+
+                    <td>
+                        {% if booking.check_in_time %}
+                            {{ booking.check_in_time }}
+                        {% else %}
+                            <span class="muted">Not checked in</span>
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        {% if booking.checked_in_by %}
+                            {{ booking.checked_in_by }}
+                        {% else %}
+                            <span class="muted">Not recorded</span>
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        {% if booking.check_out_time %}
+                            {{ booking.check_out_time }}
+                        {% else %}
+                            <span class="muted">Not checked out</span>
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        {% if booking.checked_out_by %}
+                            {{ booking.checked_out_by }}
+                        {% else %}
+                            <span class="muted">Not recorded</span>
+                        {% endif %}
+                    </td>
+
+                    <td>
+
+                        {% if booking.check_out_time %}
+
+                            <span class="status completed">
+                                Completed
+                            </span>
+
+                        {% elif booking.check_in_time %}
+
+                            <span class="status checked-in">
+                                Checked In
+                            </span>
+
+                        {% else %}
+
+                            <span class="status not-checked-in">
+                                Not Checked In
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="7" class="empty">
+                        No booking history records found.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+        <div id="noResults" class="no-results">
+            No matching records found.
+        </div>
+
+    </div>
 
 </div>
+
 <script>
 function searchHistory() {
 
-    let input = document.getElementById("historySearch");
-    let filter = input.value.toLowerCase();
+    const input = document.getElementById("historySearch");
+    const filter = input.value.toLowerCase();
 
-    let table = document.getElementById("historyTable");
-    let rows = table.getElementsByTagName("tr");
+    const table = document.getElementById("historyTable");
+    const rows = table.querySelectorAll("tbody tr");
 
-    for (let i = 1; i < rows.length; i++) {
+    let visibleCount = 0;
 
-        let rowText = rows[i].innerText.toLowerCase();
+    rows.forEach(function(row) {
+
+        if (row.querySelector(".empty")) {
+            return;
+        }
+
+        const rowText = row.innerText.toLowerCase();
 
         if (rowText.includes(filter)) {
-            rows[i].style.display = "";
+            row.style.display = "";
+            visibleCount++;
         } else {
-            rows[i].style.display = "none";
+            row.style.display = "none";
         }
-    }
+
+    });
+
+    document.getElementById("noResults").style.display =
+        visibleCount === 0 && rows.length > 0 &&
+        !rows[0].querySelector(".empty") ? "block" : "none";
 }
 </script>
+
 </body>
 </html>
