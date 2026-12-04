@@ -1,0 +1,427 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Workspaces | Book My Seat</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f6fb;
+            color: #263449;
+        }
+
+        .navbar {
+            background: #142d4e;
+            color: white;
+            padding: 17px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .brand {
+            font-size: 21px;
+            font-weight: bold;
+        }
+
+        .brand span {
+            color: #42c5b5;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .nav-links a:hover {
+            color: #42c5b5;
+        }
+
+        .logout-btn {
+            background: #eaf2f8;
+            color: #142d4e;
+            border: none;
+            padding: 9px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1150px;
+            margin: 32px auto;
+        }
+
+        .heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .heading h1 {
+            color: #142d4e;
+            font-size: 26px;
+            margin-bottom: 8px;
+        }
+
+        .heading p {
+            color: #718096;
+            font-size: 14px;
+        }
+
+        .count-label {
+            background: #e2f5f1;
+            color: #168b80;
+            padding: 10px 15px;
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .workspace-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .workspace-card {
+            background: white;
+            border-radius: 11px;
+            padding: 23px;
+            box-shadow: 0 3px 13px rgba(20, 45, 78, 0.06);
+            border-top: 4px solid #42b9aa;
+        }
+
+        .workspace-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 9px;
+        }
+
+        .workspace-card h2 {
+            color: #142d4e;
+            font-size: 19px;
+        }
+
+        .active-label {
+            background: #e3f5ed;
+            color: #21845b;
+            padding: 5px 9px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .location {
+            color: #718096;
+            font-size: 13px;
+            margin-bottom: 17px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin: 17px 0;
+        }
+
+        .stat {
+            background: #f3f7fa;
+            border-radius: 7px;
+            padding: 14px 7px;
+            text-align: center;
+        }
+
+        .stat strong {
+            display: block;
+            font-size: 22px;
+            color: #142d4e;
+            margin-bottom: 5px;
+        }
+
+        .stat span {
+            font-size: 11px;
+            color: #718096;
+        }
+
+        .description {
+            color: #718096;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-top: 12px;
+        }
+
+        .facilities {
+            color: #168b80;
+            font-size: 12px;
+            margin-top: 12px;
+            line-height: 1.5;
+        }
+
+        /* WORKSPACE ACTION BUTTONS */
+
+        .workspace-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 18px;
+        }
+
+        .manage-seats-btn,
+        .manage-slots-btn {
+            display: inline-block;
+            padding: 10px 17px;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: bold;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .manage-seats-btn {
+            background: #142d4e;
+        }
+
+        .manage-seats-btn:hover {
+            background: #42b9aa;
+            color: #142d4e;
+        }
+
+        .manage-slots-btn {
+            background: #168b80;
+        }
+
+        .manage-slots-btn:hover {
+            background: #d9f3ef;
+            color: #126b63;
+        }
+
+        .empty-state {
+            background: white;
+            padding: 45px 20px;
+            border-radius: 10px;
+            text-align: center;
+            color: #718096;
+            grid-column: 1 / -1;
+            box-shadow: 0 3px 13px rgba(20, 45, 78, 0.06);
+        }
+
+        .empty-state h3 {
+            color: #142d4e;
+            margin-bottom: 10px;
+        }
+
+        .footer {
+            text-align: center;
+            color: #8794a5;
+            padding: 25px;
+            font-size: 12px;
+        }
+
+        @media (max-width: 700px) {
+            .navbar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .nav-links {
+                width: 100%;
+                justify-content: space-between;
+                flex-wrap: wrap;
+            }
+
+            .container {
+                width: 94%;
+            }
+
+            .workspace-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .heading {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .workspace-actions {
+                gap: 8px;
+            }
+
+            .manage-seats-btn,
+            .manage-slots-btn {
+                padding: 10px 13px;
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="navbar">
+
+        <div class="brand">
+            Book <span>My Seat</span>
+        </div>
+
+        <nav class="nav-links">
+
+            <a href="{{ url_for('owner_dashboard') }}">
+                Dashboard
+            </a>
+
+            <a href="{{ url_for('owner_workspaces') }}">
+                My Workspaces
+            </a>
+
+            <span>Welcome, {{ owner_name }}</span>
+
+            <form action="{{ url_for('logout') }}" method="POST">
+                <input type="hidden"
+                       name="csrf_token"
+                       value="{{ csrf_token() }}">
+
+                <button type="submit" class="logout-btn">
+                    Logout
+                </button>
+            </form>
+
+        </nav>
+
+    </header>
+
+    <main class="container">
+
+        <section class="heading">
+
+            <div>
+                <h1>My Assigned Workspaces</h1>
+                <p>View and monitor the workspaces assigned to your account.</p>
+            </div>
+
+            <div class="count-label">
+                {{ workspaces|length }} Assigned Workspace(s)
+            </div>
+
+        </section>
+
+        <section class="workspace-grid">
+
+            {% for workspace in workspaces %}
+
+            <article class="workspace-card">
+
+                <div class="workspace-top">
+
+                    <h2>{{ workspace.workspace_name }}</h2>
+
+                    <span class="active-label">
+                        Active
+                    </span>
+
+                </div>
+
+                <div class="location">
+                    Location: {{ workspace.location }}
+                </div>
+
+                <div class="stats">
+
+                    <div class="stat">
+                        <strong>{{ workspace.total_seats }}</strong>
+                        <span>Total Seats</span>
+                    </div>
+
+                    <div class="stat">
+                        <strong>{{ workspace.available_seats }}</strong>
+                        <span>Available</span>
+                    </div>
+
+                    <div class="stat">
+                        <strong>{{ workspace.booked_seats }}</strong>
+                        <span>Booked</span>
+                    </div>
+
+                </div>
+
+                {% if workspace.description %}
+                    <p class="description">
+                        {{ workspace.description }}
+                    </p>
+                {% endif %}
+
+                {% if workspace.facilities %}
+                    <p class="facilities">
+                        Facilities: {{ workspace.facilities }}
+                    </p>
+                {% endif %}
+
+                <!-- WORKSPACE MANAGEMENT BUTTONS -->
+
+                <div class="workspace-actions">
+
+                    <a href="{{ url_for('owner_seats', workspace_id=workspace.id) }}"
+                       class="manage-seats-btn">
+                        Manage Seats →
+                    </a>
+
+                    <a href="{{ url_for('owner_time_slots', workspace_id=workspace.id) }}"
+                       class="manage-slots-btn">
+                        Manage Time Slots →
+                    </a>
+
+                </div>
+
+            </article>
+
+            {% else %}
+
+            <div class="empty-state">
+
+                <h3>No Assigned Workspaces</h3>
+
+                <p>
+                    No active workspaces are currently assigned
+                    to your account. Please contact the administrator.
+                </p>
+
+            </div>
+
+            {% endfor %}
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        Book My Seat | Workspace Owner Portal
+    </footer>
+
+</body>
+</html>

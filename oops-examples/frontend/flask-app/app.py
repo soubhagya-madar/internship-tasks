@@ -74,6 +74,7 @@ def connect_db():
     return conn
 
 
+
 # ---------------- ADMIN ACCESS CHECK ----------------
 
 def admin_required(function):
@@ -82,15 +83,18 @@ def admin_required(function):
     def wrapper(*args, **kwargs):
 
         if "user_id" not in session:
-            return redirect(url_for("login"))
+            return redirect(url_for("admin_login"))
 
         if session.get("role") != "admin":
-            flash("Admin access required.")
+            flash("Admin access required.", "error")
             return redirect(url_for("workspaces"))
 
         return function(*args, **kwargs)
 
     return wrapper
+
+
+
 
 
 # ---------------- CREATE TABLES ----------------
@@ -102,6 +106,8 @@ def create_table():
 
     try:
 
+        # ---------------- USERS ----------------
+
         cursor.execute("""
             CREATE TABLE IF NOT EXISTS users (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -112,6 +118,8 @@ def create_table():
                 is_active INTEGER NOT NULL DEFAULT 1
             )
         """)
+
+        # ---------------- WORKSPACES ----------------
 
         cursor.execute("""
             CREATE TABLE IF NOT EXISTS workspaces (
@@ -125,6 +133,23 @@ def create_table():
             )
         """)
 
+        # ---------------- WORKSPACE OWNER ASSIGNMENTS ----------------
+
+        cursor.execute("""
+            CREATE TABLE IF NOT EXISTS workspace_owners (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                owner_id INTEGER NOT NULL,
+                workspace_id INTEGER NOT NULL,
+
+                FOREIGN KEY (owner_id) REFERENCES users(id),
+                FOREIGN KEY (workspace_id) REFERENCES workspaces(id),
+
+                UNIQUE(owner_id, workspace_id)
+            )
+        """)
+
+        # ---------------- SEATS ----------------
+
         cursor.execute("""
             CREATE TABLE IF NOT EXISTS seats (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -132,9 +157,12 @@ def create_table():
                 seat_number TEXT NOT NULL,
                 status TEXT DEFAULT 'Available',
                 is_active INTEGER NOT NULL DEFAULT 1,
+
                 FOREIGN KEY (workspace_id) REFERENCES workspaces(id)
             )
         """)
+
+        # ---------------- BOOKINGS ----------------
 
         cursor.execute("""
             CREATE TABLE IF NOT EXISTS bookings (
@@ -143,14 +171,52 @@ def create_table():
                 seat_id INTEGER NOT NULL,
                 booking_date TEXT NOT NULL,
                 status TEXT DEFAULT 'Booked',
+
                 FOREIGN KEY (user_id) REFERENCES users(id),
                 FOREIGN KEY (seat_id) REFERENCES seats(id)
+            )
+        """)
+
+        # ==================================================
+        # NEW TABLE: WORKSPACE TIME SLOTS
+        # Each workspace can have its own time slots.
+        # ==================================================
+
+        cursor.execute("""
+            CREATE TABLE IF NOT EXISTS time_slots (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                workspace_id INTEGER NOT NULL,
+                slot_name TEXT NOT NULL,
+                start_time TEXT NOT NULL,
+                end_time TEXT NOT NULL,
+                is_active INTEGER NOT NULL DEFAULT 1,
+                created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+                FOREIGN KEY (workspace_id) REFERENCES workspaces(id)
+            )
+        """)
+
+        # ==================================================
+        # NEW TABLE: WORKSPACE BOOKING DATES
+        # Owners can open or close individual dates.
+        # ==================================================
+
+        cursor.execute("""
+            CREATE TABLE IF NOT EXISTS workspace_booking_dates (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                workspace_id INTEGER NOT NULL,
+                booking_date TEXT NOT NULL,
+                is_open INTEGER NOT NULL DEFAULT 1,
+                created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+                FOREIGN KEY (workspace_id) REFERENCES workspaces(id)
             )
         """)
 
         # ---------------- DATABASE MIGRATIONS ----------------
 
         migrations = {
+
             "users": [
                 ("role", "TEXT NOT NULL DEFAULT 'user'"),
                 ("is_active", "INTEGER NOT NULL DEFAULT 1")
@@ -177,7 +243,13 @@ def create_table():
                 ("check_in_time", "TEXT"),
                 ("check_out_time", "TEXT"),
                 ("checked_in_by", "TEXT"),
-                ("checked_out_by", "TEXT")
+                ("checked_out_by", "TEXT"),
+
+                # New dynamic time-slot fields
+                ("time_slot_id", "INTEGER"),
+                ("slot_name", "TEXT"),
+                ("slot_start_time", "TEXT"),
+                ("slot_end_time", "TEXT")
             ]
         }
 
@@ -193,16 +265,79 @@ def create_table():
             for column_name, column_definition in columns_to_add:
 
                 if column_name not in existing_columns:
+
                     cursor.execute(
                         f"ALTER TABLE {table_name} "
                         f"ADD COLUMN {column_name} {column_definition}"
                     )
+
+        # ---------------- BACKFILL OLD BOOKING TIMES ----------------
+        # Preserve the original fixed-slot information for old bookings.
+
+        cursor.execute("""
+            UPDATE bookings
+            SET
+                slot_name = CASE slot_number
+                    WHEN 1 THEN 'Morning'
+                    WHEN 2 THEN 'Afternoon'
+                    WHEN 3 THEN 'Evening'
+                    ELSE slot_name
+                END,
+
+                slot_start_time = CASE slot_number
+                    WHEN 1 THEN '09:00'
+                    WHEN 2 THEN '12:00'
+                    WHEN 3 THEN '15:00'
+                    ELSE slot_start_time
+                END,
+
+                slot_end_time = CASE slot_number
+                    WHEN 1 THEN '12:00'
+                    WHEN 2 THEN '15:00'
+                    WHEN 3 THEN '18:00'
+                    ELSE slot_end_time
+                END
+
+            WHERE time_slot_id IS NULL
+              AND slot_number IN (1, 2, 3)
+              AND (
+                  slot_name IS NULL
+                  OR slot_start_time IS NULL
+                  OR slot_end_time IS NULL
+              )
+        """)
 
         # ---------------- UNIQUE WORKSPACE SEAT ----------------
 
         cursor.execute("""
             CREATE UNIQUE INDEX IF NOT EXISTS unique_workspace_seat
             ON seats(workspace_id, seat_number)
+        """)
+
+        # ---------------- TIME SLOT INDEXES ----------------
+
+        cursor.execute("""
+            CREATE UNIQUE INDEX IF NOT EXISTS unique_workspace_slot_name
+            ON time_slots(workspace_id, slot_name)
+        """)
+
+        cursor.execute("""
+            CREATE INDEX IF NOT EXISTS idx_time_slots_workspace
+            ON time_slots(workspace_id, is_active)
+        """)
+
+        # ---------------- BOOKING DATE INDEX ----------------
+
+        cursor.execute("""
+            CREATE UNIQUE INDEX IF NOT EXISTS unique_workspace_booking_date
+            ON workspace_booking_dates(workspace_id, booking_date)
+        """)
+
+        # ---------------- DYNAMIC BOOKING INDEX ----------------
+
+        cursor.execute("""
+            CREATE INDEX IF NOT EXISTS idx_bookings_time_slot
+            ON bookings(time_slot_id)
         """)
 
         # Remove older indexes that may prevent
@@ -220,7 +355,7 @@ def create_table():
             DROP INDEX IF EXISTS idx_one_active_booking
         """)
 
-        # One active booking per seat, reservation date and slot.
+        # One active booking per seat, date and legacy slot.
 
         cursor.execute("""
             CREATE UNIQUE INDEX IF NOT EXISTS unique_seat_date_slot
@@ -265,16 +400,49 @@ def create_table():
                     VALUES (?, ?, 'Available')
                 """, (workspace["id"], f"A{number}"))
 
+        # ---------------- STARTER TIME SLOTS ----------------
+        # Give existing workspaces their current three slots.
+        # Owners can manage these later.
+
+        starter_slots = [
+            ("Morning", "09:00", "12:00"),
+            ("Afternoon", "12:00", "15:00"),
+            ("Evening", "15:00", "18:00")
+        ]
+
+        for workspace in workspaces_list:
+
+            for slot in starter_slots:
+
+                cursor.execute("""
+                    INSERT OR IGNORE INTO time_slots (
+                        workspace_id,
+                        slot_name,
+                        start_time,
+                        end_time
+                    )
+                    VALUES (?, ?, ?, ?)
+                """, (
+                    workspace["id"],
+                    slot[0],
+                    slot[1],
+                    slot[2]
+                ))
+
         conn.commit()
+
         print("Database created successfully")
 
     except Exception:
+
         conn.rollback()
         logging.exception("Database setup failed")
         raise
 
     finally:
+
         conn.close()
+
 
 
 # ---------------- REGISTER ----------------
@@ -289,15 +457,15 @@ def register():
         password = request.form.get("password", "")
 
         if not name or not email or not password:
-            flash("Please fill all fields.")
+            flash("Please fill all fields.", "error")
             return redirect(url_for("register"))
 
         if not re.match(r"^[^@\s]+@[^@\s]+\.[^@\s]+$", email):
-            flash("Please enter a valid email address.")
+            flash("Please enter a valid email address.", "error")
             return redirect(url_for("register"))
 
         if len(password) < 6:
-            flash("Password must contain at least 6 characters.")
+            flash("Password must contain at least 6 characters.", "error")
             return redirect(url_for("register"))
 
         hashed_password = generate_password_hash(password)
@@ -311,8 +479,8 @@ def register():
             """, (email,)).fetchone()
 
             if existing_user:
-                flash("Email already registered. Please login.")
-                return redirect(url_for("login"))
+                flash("Email already registered. Please login.", "error")
+                return redirect(url_for("user_login"))
 
             conn.execute("""
                 INSERT INTO users (name, email, password, role, is_active)
@@ -324,20 +492,21 @@ def register():
 
         except sqlite3.IntegrityError:
             conn.rollback()
-            flash("Email already registered.")
+            flash("Email already registered.", "error")
 
         finally:
             conn.close()
 
-        return redirect(url_for("login"))
+        return redirect(url_for("user_login"))
 
     return render_template("register.html")
 
 
-# ---------------- LOGIN ----------------
 
-@app.route("/login", methods=["GET", "POST"])
-def login():
+# ---------------- USER LOGIN ----------------
+
+@app.route("/user-login", methods=["GET", "POST"])
+def user_login():
 
     if request.method == "POST":
 
@@ -346,7 +515,7 @@ def login():
 
         if not email or not password:
             flash("Please enter both email and password.", "error")
-            return render_template("login.html")
+            return render_template("user_login.html")
 
         conn = connect_db()
 
@@ -355,46 +524,1904 @@ def login():
                 SELECT *
                 FROM users
                 WHERE LOWER(email) = LOWER(?)
+                AND role = 'user'
             """, (email,)).fetchone()
 
         except sqlite3.Error:
-            logging.exception("Database error during login")
+            logging.exception("Database error during user login")
             flash("Unable to login. Please try again.", "error")
-            return render_template("login.html")
+            return render_template("user_login.html")
 
         finally:
             conn.close()
 
-        if user is None:
+        if user is None or not check_password_hash(user["password"], password):
             flash("Invalid email or password.", "error")
-            return render_template("login.html")
-
-        if not check_password_hash(user["password"], password):
-            flash("Invalid email or password.", "error")
-            return render_template("login.html")
+            return render_template("user_login.html")
 
         if "is_active" in user.keys() and user["is_active"] != 1:
             flash("Your account is inactive. Please contact the administrator.", "error")
-            return render_template("login.html")
+            return render_template("user_login.html")
 
-        # Start a fresh authenticated session.
         session.clear()
         session["user_id"] = user["id"]
         session["user_name"] = user["name"]
         session["role"] = user["role"]
 
-        logging.info(
-            "Login successful for user ID %s with role %s",
-            user["id"],
-            user["role"]
-        )
-
-        if user["role"] == "admin":
-            return redirect(url_for("admin_dashboard"))
+        logging.info("User login successful: ID %s", user["id"])
 
         return redirect(url_for("workspaces"))
 
-    return render_template("login.html")
+    return render_template("user_login.html")
+
+
+# ---------------- ADMIN LOGIN ----------------
+
+@app.route("/admin-login", methods=["GET", "POST"])
+def admin_login():
+
+    if request.method == "POST":
+
+        email = request.form.get("email", "").strip().lower()
+        password = request.form.get("password", "")
+
+        if not email or not password:
+            flash("Please enter both email and password.", "error")
+            return render_template("admin_login.html")
+
+        conn = connect_db()
+
+        try:
+            user = conn.execute("""
+                SELECT *
+                FROM users
+                WHERE LOWER(email) = LOWER(?)
+                AND role = 'admin'
+            """, (email,)).fetchone()
+
+        except sqlite3.Error:
+            logging.exception("Database error during admin login")
+            flash("Unable to login. Please try again.", "error")
+            return render_template("admin_login.html")
+
+        finally:
+            conn.close()
+
+        if user is None or not check_password_hash(user["password"], password):
+            flash("Invalid admin email or password.", "error")
+            return render_template("admin_login.html")
+
+        if "is_active" in user.keys() and user["is_active"] != 1:
+            flash("Your account is inactive.", "error")
+            return render_template("admin_login.html")
+
+        session.clear()
+        session["user_id"] = user["id"]
+        session["user_name"] = user["name"]
+        session["role"] = user["role"]
+
+        logging.info("Admin login successful: ID %s", user["id"])
+
+        return redirect(url_for("admin_dashboard"))
+
+    return render_template("admin_login.html")
+
+# ---------------- OWNER LOGIN ----------------
+
+@app.route("/owner-login", methods=["GET", "POST"])
+def owner_login():
+
+    if request.method == "POST":
+
+        email = request.form.get("email", "").strip().lower()
+        password = request.form.get("password", "")
+
+        if not email or not password:
+            flash("Please enter both email and password.", "error")
+            return render_template("owner_login.html")
+
+        conn = connect_db()
+
+        try:
+            owner = conn.execute("""
+                SELECT *
+                FROM users
+                WHERE LOWER(email) = LOWER(?)
+                AND role = 'owner'
+            """, (email,)).fetchone()
+
+        except sqlite3.Error:
+            logging.exception("Database error during owner login")
+            flash("Unable to login. Please try again.", "error")
+            return render_template("owner_login.html")
+
+        finally:
+            conn.close()
+
+        if owner is None or not check_password_hash(
+            owner["password"], password
+        ):
+            flash("Invalid owner email or password.", "error")
+            return render_template("owner_login.html")
+
+        if "is_active" in owner.keys() and owner["is_active"] != 1:
+            flash(
+                "Your account is inactive. Please contact the administrator.",
+                "error"
+            )
+            return render_template("owner_login.html")
+
+        session.clear()
+        session["user_id"] = owner["id"]
+        session["user_name"] = owner["name"]
+        session["role"] = owner["role"]
+
+        logging.info("Workspace Owner login successful: ID %s", owner["id"])
+
+        return redirect(url_for("owner_dashboard"))
+
+    return render_template("owner_login.html")
+
+
+# ---------------- OWNER DASHBOARD ----------------
+
+@app.route("/owner")
+def owner_dashboard():
+
+    # Check Owner login
+    if "user_id" not in session:
+        return redirect(url_for("owner_login"))
+
+    if session.get("role") != "owner":
+        flash("Owner access required.", "error")
+
+        if session.get("role") == "admin":
+            return redirect(url_for("admin_dashboard"))
+
+        return redirect(url_for("user_login"))
+
+    owner_id = session["user_id"]
+
+    conn = connect_db()
+
+    # Current date and time
+    today = date.today().isoformat()
+    current_time = datetime.now().strftime("%H:%M")
+
+    try:
+
+        # ---------------- ASSIGNED WORKSPACE COUNT ----------------
+
+        total_workspaces = conn.execute("""
+            SELECT COUNT(*)
+            FROM workspace_owners wo
+            JOIN workspaces w ON wo.workspace_id = w.id
+            WHERE wo.owner_id = ?
+            AND w.is_active = 1
+        """, (owner_id,)).fetchone()[0]
+
+        # ---------------- TOTAL ACTIVE SEATS ----------------
+
+        total_seats = conn.execute("""
+            SELECT COUNT(*)
+            FROM seats s
+            JOIN workspace_owners wo
+                ON s.workspace_id = wo.workspace_id
+            JOIN workspaces w
+                ON s.workspace_id = w.id
+            WHERE wo.owner_id = ?
+            AND s.is_active = 1
+            AND w.is_active = 1
+        """, (owner_id,)).fetchone()[0]
+
+        # ---------------- AVAILABLE SEATS ----------------
+
+        available_seats = conn.execute("""
+            SELECT COUNT(*)
+            FROM seats s
+            JOIN workspace_owners wo
+                ON s.workspace_id = wo.workspace_id
+            JOIN workspaces w
+                ON s.workspace_id = w.id
+
+            WHERE wo.owner_id = ?
+            AND s.is_active = 1
+            AND w.is_active = 1
+
+            AND NOT EXISTS (
+                SELECT 1
+                FROM bookings b
+                WHERE b.seat_id = s.id
+                AND b.status = 'Booked'
+                AND (
+                    b.reservation_date > ?
+                    OR (
+                        b.reservation_date = ?
+                        AND (
+                            (b.slot_number = 1 AND ? < '12:00')
+                            OR
+                            (b.slot_number = 2 AND ? < '15:00')
+                            OR
+                            (b.slot_number = 3 AND ? < '18:00')
+                        )
+                    )
+                )
+            )
+        """, (
+            owner_id,
+            today,
+            today,
+            current_time,
+            current_time,
+            current_time
+        )).fetchone()[0]
+
+        # ---------------- BOOKED SEATS ----------------
+
+        booked_seats = conn.execute("""
+            SELECT COUNT(*)
+            FROM seats s
+            JOIN workspace_owners wo
+                ON s.workspace_id = wo.workspace_id
+            JOIN workspaces w
+                ON s.workspace_id = w.id
+
+            WHERE wo.owner_id = ?
+            AND s.is_active = 1
+            AND w.is_active = 1
+
+            AND EXISTS (
+                SELECT 1
+                FROM bookings b
+                WHERE b.seat_id = s.id
+                AND b.status = 'Booked'
+                AND (
+                    b.reservation_date > ?
+                    OR (
+                        b.reservation_date = ?
+                        AND (
+                            (b.slot_number = 1 AND ? < '12:00')
+                            OR
+                            (b.slot_number = 2 AND ? < '15:00')
+                            OR
+                            (b.slot_number = 3 AND ? < '18:00')
+                        )
+                    )
+                )
+            )
+        """, (
+            owner_id,
+            today,
+            today,
+            current_time,
+            current_time,
+            current_time
+        )).fetchone()[0]
+
+        # ---------------- BOOKING COUNTS ----------------
+
+        total_bookings = conn.execute("""
+            SELECT COUNT(DISTINCT b.booking_reference)
+            FROM bookings b
+            JOIN seats s ON b.seat_id = s.id
+            JOIN workspace_owners wo
+                ON s.workspace_id = wo.workspace_id
+            WHERE wo.owner_id = ?
+            AND b.booking_reference IS NOT NULL
+        """, (owner_id,)).fetchone()[0]
+
+        # ---------------- CURRENT ACTIVE BOOKINGS ----------------
+
+        active_bookings = conn.execute("""
+            SELECT COUNT(DISTINCT b.booking_reference)
+            FROM bookings b
+            JOIN seats s ON b.seat_id = s.id
+            JOIN workspace_owners wo
+                ON s.workspace_id = wo.workspace_id
+
+            WHERE wo.owner_id = ?
+            AND b.status = 'Booked'
+            AND b.booking_reference IS NOT NULL
+            AND (
+                b.reservation_date > ?
+                OR (
+                    b.reservation_date = ?
+                    AND (
+                        (b.slot_number = 1 AND ? < '12:00')
+                        OR
+                        (b.slot_number = 2 AND ? < '15:00')
+                        OR
+                        (b.slot_number = 3 AND ? < '18:00')
+                    )
+                )
+            )
+        """, (
+            owner_id,
+            today,
+            today,
+            current_time,
+            current_time,
+            current_time
+        )).fetchone()[0]
+
+        # ---------------- CANCELLED BOOKINGS ----------------
+
+        cancelled_bookings = conn.execute("""
+            SELECT COUNT(DISTINCT b.booking_reference)
+            FROM bookings b
+            JOIN seats s ON b.seat_id = s.id
+            JOIN workspace_owners wo
+                ON s.workspace_id = wo.workspace_id
+            WHERE wo.owner_id = ?
+            AND b.status = 'Cancelled'
+            AND b.booking_reference IS NOT NULL
+        """, (owner_id,)).fetchone()[0]
+
+        # ---------------- SEAT AVAILABILITY ----------------
+
+        seat_availability_percent = (
+            round((available_seats / total_seats) * 100)
+            if total_seats > 0 else 0
+        )
+
+        booked_seat_percent = (
+            round((booked_seats / total_seats) * 100)
+            if total_seats > 0 else 0
+        )
+
+        # ---------------- ASSIGNED WORKSPACES ----------------
+
+        assigned_workspaces = conn.execute("""
+            SELECT
+                w.id,
+                w.workspace_name,
+                w.location,
+                w.description,
+                w.facilities,
+
+                COUNT(DISTINCT s.id) AS total_seats,
+
+                COUNT(DISTINCT CASE
+                    WHEN NOT EXISTS (
+                        SELECT 1
+                        FROM bookings b
+                        WHERE b.seat_id = s.id
+                        AND b.status = 'Booked'
+                        AND (
+                            b.reservation_date > ?
+                            OR (
+                                b.reservation_date = ?
+                                AND (
+                                    (b.slot_number = 1 AND ? < '12:00')
+                                    OR
+                                    (b.slot_number = 2 AND ? < '15:00')
+                                    OR
+                                    (b.slot_number = 3 AND ? < '18:00')
+                                )
+                            )
+                        )
+                    )
+                    THEN s.id
+                END) AS available_seats,
+
+                COUNT(DISTINCT CASE
+                    WHEN EXISTS (
+                        SELECT 1
+                        FROM bookings b
+                        WHERE b.seat_id = s.id
+                        AND b.status = 'Booked'
+                        AND (
+                            b.reservation_date > ?
+                            OR (
+                                b.reservation_date = ?
+                                AND (
+                                    (b.slot_number = 1 AND ? < '12:00')
+                                    OR
+                                    (b.slot_number = 2 AND ? < '15:00')
+                                    OR
+                                    (b.slot_number = 3 AND ? < '18:00')
+                                )
+                            )
+                        )
+                    )
+                    THEN s.id
+                END) AS booked_seats
+
+            FROM workspace_owners wo
+
+            JOIN workspaces w
+                ON wo.workspace_id = w.id
+
+            LEFT JOIN seats s
+                ON w.id = s.workspace_id
+                AND s.is_active = 1
+
+            WHERE wo.owner_id = ?
+            AND w.is_active = 1
+
+            GROUP BY
+                w.id,
+                w.workspace_name,
+                w.location,
+                w.description,
+                w.facilities
+
+            ORDER BY w.workspace_name
+        """, (
+            today, today, current_time, current_time, current_time,
+            today, today, current_time, current_time, current_time,
+            owner_id
+        )).fetchall()
+
+        # ---------------- RECENT BOOKINGS ----------------
+
+        recent_bookings = conn.execute("""
+            SELECT
+                b.booking_reference,
+                MAX(b.reservation_date) AS reservation_date,
+                MAX(b.slot_number) AS slot_number,
+                MAX(b.status) AS status,
+                MAX(u.name) AS user_name,
+                MAX(w.workspace_name) AS workspace_name,
+                GROUP_CONCAT(DISTINCT s.seat_number) AS seat_numbers,
+                MAX(b.id) AS latest_id
+
+            FROM bookings b
+
+            JOIN users u
+                ON b.user_id = u.id
+
+            JOIN seats s
+                ON b.seat_id = s.id
+
+            JOIN workspaces w
+                ON s.workspace_id = w.id
+
+            JOIN workspace_owners wo
+                ON w.id = wo.workspace_id
+
+            WHERE wo.owner_id = ?
+            AND b.booking_reference IS NOT NULL
+
+            GROUP BY b.booking_reference
+
+            ORDER BY latest_id DESC
+
+            LIMIT 6
+        """, (owner_id,)).fetchall()
+
+        # ---------------- 7-DAY BOOKING TREND ----------------
+
+        today_date = date.today()
+        start_date = today_date - timedelta(days=6)
+
+        trend_rows = conn.execute("""
+            SELECT
+                b.reservation_date,
+                COUNT(DISTINCT b.booking_reference) AS total
+
+            FROM bookings b
+
+            JOIN seats s
+                ON b.seat_id = s.id
+
+            JOIN workspace_owners wo
+                ON s.workspace_id = wo.workspace_id
+
+            WHERE wo.owner_id = ?
+            AND b.reservation_date BETWEEN ? AND ?
+            AND b.booking_reference IS NOT NULL
+
+            GROUP BY b.reservation_date
+        """, (
+            owner_id,
+            start_date.isoformat(),
+            today_date.isoformat()
+        )).fetchall()
+
+        booking_counts = {
+            row["reservation_date"]: row["total"]
+            for row in trend_rows
+        }
+
+        booking_trend = []
+
+        for day_offset in range(6, -1, -1):
+
+            current_day = today_date - timedelta(days=day_offset)
+            day_key = current_day.isoformat()
+
+            booking_trend.append({
+                "label": current_day.strftime("%d %b"),
+                "count": booking_counts.get(day_key, 0)
+            })
+
+        max_daily_bookings = max(
+            [item["count"] for item in booking_trend] + [1]
+        )
+
+        for item in booking_trend:
+            item["height"] = round(
+                (item["count"] / max_daily_bookings) * 100
+            )
+
+    except sqlite3.Error:
+
+        logging.exception("Owner dashboard database error")
+        flash("Unable to load Owner Dashboard.", "error")
+        return redirect(url_for("owner_login"))
+
+    finally:
+        conn.close()
+
+    return render_template(
+        "owner_dashboard.html",
+        owner_name=session.get("user_name"),
+        total_workspaces=total_workspaces,
+        total_seats=total_seats,
+        available_seats=available_seats,
+        booked_seats=booked_seats,
+        total_bookings=total_bookings,
+        active_bookings=active_bookings,
+        cancelled_bookings=cancelled_bookings,
+        seat_availability_percent=seat_availability_percent,
+        booked_seat_percent=booked_seat_percent,
+        assigned_workspaces=assigned_workspaces,
+        recent_bookings=recent_bookings,
+        booking_trend=booking_trend
+    )
+  
+# ---------------- OWNER ASSIGNED WORKSPACES ----------------
+
+@app.route("/owner/workspaces")
+def owner_workspaces():
+
+    # Check Owner login
+    if "user_id" not in session:
+        return redirect(url_for("owner_login"))
+
+    if session.get("role") != "owner":
+        flash("Owner access required.", "error")
+
+        if session.get("role") == "admin":
+            return redirect(url_for("admin_dashboard"))
+
+        return redirect(url_for("user_login"))
+
+    owner_id = session["user_id"]
+    conn = connect_db()
+
+    today = date.today().isoformat()
+    current_time = datetime.now().strftime("%H:%M")
+
+    try:
+        workspaces = conn.execute("""
+            SELECT
+                w.id,
+                w.workspace_name,
+                w.location,
+                w.description,
+                w.facilities,
+
+                COUNT(DISTINCT s.id) AS total_seats,
+
+                COUNT(DISTINCT CASE
+                    WHEN NOT EXISTS (
+                        SELECT 1
+                        FROM bookings b
+                        WHERE b.seat_id = s.id
+                        AND b.status = 'Booked'
+                        AND (
+                            b.reservation_date > ?
+                            OR (
+                                b.reservation_date = ?
+                                AND (
+                                    (b.slot_number = 1 AND ? < '12:00')
+                                    OR
+                                    (b.slot_number = 2 AND ? < '15:00')
+                                    OR
+                                    (b.slot_number = 3 AND ? < '18:00')
+                                )
+                            )
+                        )
+                    )
+                    THEN s.id
+                END) AS available_seats,
+
+                COUNT(DISTINCT CASE
+                    WHEN EXISTS (
+                        SELECT 1
+                        FROM bookings b
+                        WHERE b.seat_id = s.id
+                        AND b.status = 'Booked'
+                        AND (
+                            b.reservation_date > ?
+                            OR (
+                                b.reservation_date = ?
+                                AND (
+                                    (b.slot_number = 1 AND ? < '12:00')
+                                    OR
+                                    (b.slot_number = 2 AND ? < '15:00')
+                                    OR
+                                    (b.slot_number = 3 AND ? < '18:00')
+                                )
+                            )
+                        )
+                    )
+                    THEN s.id
+                END) AS booked_seats
+
+            FROM workspace_owners wo
+
+            JOIN workspaces w
+                ON wo.workspace_id = w.id
+
+            LEFT JOIN seats s
+                ON w.id = s.workspace_id
+                AND s.is_active = 1
+
+            WHERE wo.owner_id = ?
+            AND w.is_active = 1
+
+            GROUP BY
+                w.id,
+                w.workspace_name,
+                w.location,
+                w.description,
+                w.facilities
+
+            ORDER BY w.workspace_name ASC
+
+        """, (
+            today, today, current_time, current_time, current_time,
+            today, today, current_time, current_time, current_time,
+            owner_id
+        )).fetchall()
+
+    except sqlite3.Error:
+        logging.exception("Owner workspace list error")
+        flash("Unable to load assigned workspaces.", "error")
+        return redirect(url_for("owner_dashboard"))
+
+    finally:
+        conn.close()
+
+    return render_template(
+        "owner_workspaces.html",
+        workspaces=workspaces,
+        owner_name=session.get("user_name")
+    )
+
+# ---------------- OWNER MANAGE TIME SLOTS ----------------
+
+@app.route(
+    "/owner/workspace/<int:workspace_id>/time-slots",
+    methods=["GET", "POST"]
+)
+def owner_time_slots(workspace_id):
+
+    # Check Owner login
+    if "user_id" not in session:
+        return redirect(url_for("owner_login"))
+
+    if session.get("role") != "owner":
+        flash("Owner access required.", "error")
+
+        if session.get("role") == "admin":
+            return redirect(url_for("admin_dashboard"))
+
+        return redirect(url_for("user_login"))
+
+    owner_id = session["user_id"]
+
+    conn = connect_db()
+
+    try:
+
+        # Verify that this workspace belongs to the logged-in Owner.
+
+        workspace = conn.execute("""
+            SELECT
+                w.id,
+                w.workspace_name,
+                w.location
+
+            FROM workspaces w
+
+            JOIN workspace_owners wo
+                ON w.id = wo.workspace_id
+
+            WHERE w.id = ?
+            AND wo.owner_id = ?
+            AND w.is_active = 1
+
+        """, (workspace_id, owner_id)).fetchone()
+
+        if workspace is None:
+            flash(
+                "You do not have access to this workspace.",
+                "error"
+            )
+            return redirect(url_for("owner_workspaces"))
+
+        # ---------------- HANDLE FORM SUBMISSION ----------------
+
+        if request.method == "POST":
+
+            action = request.form.get("action", "").strip()
+
+            # ---------------- ADD TIME SLOT ----------------
+
+            if action == "add":
+
+                slot_name = request.form.get(
+                    "slot_name", ""
+                ).strip()
+
+                start_time = request.form.get(
+                    "start_time", ""
+                ).strip()
+
+                end_time = request.form.get(
+                    "end_time", ""
+                ).strip()
+
+                if not slot_name or not start_time or not end_time:
+                    flash("Please fill in all time slot fields.", "error")
+                    return redirect(
+                        url_for(
+                            "owner_time_slots",
+                            workspace_id=workspace_id
+                        )
+                    )
+
+                if len(slot_name) > 50:
+                    flash("Slot name cannot exceed 50 characters.", "error")
+                    return redirect(
+                        url_for(
+                            "owner_time_slots",
+                            workspace_id=workspace_id
+                        )
+                    )
+
+                try:
+                    start_obj = datetime.strptime(start_time, "%H:%M")
+                    end_obj = datetime.strptime(end_time, "%H:%M")
+
+                except ValueError:
+                    flash("Please enter valid start and end times.", "error")
+                    return redirect(
+                        url_for(
+                            "owner_time_slots",
+                            workspace_id=workspace_id
+                        )
+                    )
+
+                if start_obj >= end_obj:
+                    flash("End time must be later than start time.", "error")
+                    return redirect(
+                        url_for(
+                            "owner_time_slots",
+                            workspace_id=workspace_id
+                        )
+                    )
+
+                # Check duplicate slot name.
+
+                duplicate_name = conn.execute("""
+                    SELECT id
+                    FROM time_slots
+                    WHERE workspace_id = ?
+                    AND LOWER(slot_name) = LOWER(?)
+                """, (workspace_id, slot_name)).fetchone()
+
+                if duplicate_name:
+                    flash("A slot with this name already exists.", "error")
+                    return redirect(
+                        url_for(
+                            "owner_time_slots",
+                            workspace_id=workspace_id
+                        )
+                    )
+
+                # Prevent overlapping active slots.
+
+                overlap = conn.execute("""
+                    SELECT id
+                    FROM time_slots
+                    WHERE workspace_id = ?
+                    AND is_active = 1
+                    AND start_time < ?
+                    AND end_time > ?
+                """, (
+                    workspace_id,
+                    end_time,
+                    start_time
+                )).fetchone()
+
+                if overlap:
+                    flash(
+                        "This time overlaps with another active slot.",
+                        "error"
+                    )
+                    return redirect(
+                        url_for(
+                            "owner_time_slots",
+                            workspace_id=workspace_id
+                        )
+                    )
+
+                conn.execute("""
+                    INSERT INTO time_slots (
+                        workspace_id,
+                        slot_name,
+                        start_time,
+                        end_time,
+                        is_active
+                    )
+                    VALUES (?, ?, ?, ?, 1)
+                """, (
+                    workspace_id,
+                    slot_name,
+                    start_time,
+                    end_time
+                ))
+
+                conn.commit()
+
+                flash("Time slot added successfully.", "success")
+
+                return redirect(
+                    url_for(
+                        "owner_time_slots",
+                        workspace_id=workspace_id
+                    )
+                )
+
+            # ---------------- EDIT TIME SLOT ----------------
+
+            elif action == "update":
+
+                slot_id = request.form.get("slot_id", type=int)
+
+                slot_name = request.form.get(
+                    "slot_name", ""
+                ).strip()
+
+                start_time = request.form.get(
+                    "start_time", ""
+                ).strip()
+
+                end_time = request.form.get(
+                    "end_time", ""
+                ).strip()
+
+                if not slot_id or not slot_name or not start_time or not end_time:
+                    flash("Please provide all required slot details.", "error")
+                    return redirect(
+                        url_for(
+                            "owner_time_slots",
+                            workspace_id=workspace_id
+                        )
+                    )
+
+                if len(slot_name) > 50:
+                    flash("Slot name cannot exceed 50 characters.", "error")
+                    return redirect(
+                        url_for(
+                            "owner_time_slots",
+                            workspace_id=workspace_id
+                        )
+                    )
+
+                try:
+                    start_obj = datetime.strptime(start_time, "%H:%M")
+                    end_obj = datetime.strptime(end_time, "%H:%M")
+
+                except ValueError:
+                    flash("Please enter valid start and end times.", "error")
+                    return redirect(
+                        url_for(
+                            "owner_time_slots",
+                            workspace_id=workspace_id
+                        )
+                    )
+
+                if start_obj >= end_obj:
+                    flash("End time must be later than start time.", "error")
+                    return redirect(
+                        url_for(
+                            "owner_time_slots",
+                            workspace_id=workspace_id
+                        )
+                    )
+
+                # Confirm slot belongs to this workspace.
+
+                existing_slot = conn.execute("""
+                    SELECT *
+                    FROM time_slots
+                    WHERE id = ?
+                    AND workspace_id = ?
+                """, (slot_id, workspace_id)).fetchone()
+
+                if existing_slot is None:
+                    flash("Time slot not found.", "error")
+                    return redirect(
+                        url_for(
+                            "owner_time_slots",
+                            workspace_id=workspace_id
+                        )
+                    )
+
+                # Protect existing booking history.
+
+                existing_bookings = conn.execute("""
+                    SELECT COUNT(*) AS total
+                    FROM bookings
+                    WHERE time_slot_id = ?
+                """, (slot_id,)).fetchone()["total"]
+
+                if existing_bookings > 0:
+                    flash(
+                        "This slot has booking history and cannot be edited. "
+                        "Deactivate it and create a new slot instead.",
+                        "error"
+                    )
+                    return redirect(
+                        url_for(
+                            "owner_time_slots",
+                            workspace_id=workspace_id
+                        )
+                    )
+
+                # Check duplicate name excluding this slot.
+
+                duplicate_name = conn.execute("""
+                    SELECT id
+                    FROM time_slots
+                    WHERE workspace_id = ?
+                    AND LOWER(slot_name) = LOWER(?)
+                    AND id != ?
+                """, (
+                    workspace_id,
+                    slot_name,
+                    slot_id
+                )).fetchone()
+
+                if duplicate_name:
+                    flash("Another slot already uses this name.", "error")
+                    return redirect(
+                        url_for(
+                            "owner_time_slots",
+                            workspace_id=workspace_id
+                        )
+                    )
+
+                # Check overlapping active slots.
+
+                overlap = conn.execute("""
+                    SELECT id
+                    FROM time_slots
+                    WHERE workspace_id = ?
+                    AND is_active = 1
+                    AND id != ?
+                    AND start_time < ?
+                    AND end_time > ?
+                """, (
+                    workspace_id,
+                    slot_id,
+                    end_time,
+                    start_time
+                )).fetchone()
+
+                if overlap:
+                    flash(
+                        "This time overlaps with another active slot.",
+                        "error"
+                    )
+                    return redirect(
+                        url_for(
+                            "owner_time_slots",
+                            workspace_id=workspace_id
+                        )
+                    )
+
+                conn.execute("""
+                    UPDATE time_slots
+
+                    SET
+                        slot_name = ?,
+                        start_time = ?,
+                        end_time = ?
+
+                    WHERE id = ?
+                    AND workspace_id = ?
+                """, (
+                    slot_name,
+                    start_time,
+                    end_time,
+                    slot_id,
+                    workspace_id
+                ))
+
+                conn.commit()
+
+                flash("Time slot updated successfully.", "success")
+
+                return redirect(
+                    url_for(
+                        "owner_time_slots",
+                        workspace_id=workspace_id
+                    )
+                )
+
+            # ---------------- ACTIVATE / DEACTIVATE SLOT ----------------
+
+            elif action == "toggle":
+
+                slot_id = request.form.get("slot_id", type=int)
+
+                if not slot_id:
+                    flash("Invalid time slot.", "error")
+                    return redirect(
+                        url_for(
+                            "owner_time_slots",
+                            workspace_id=workspace_id
+                        )
+                    )
+
+                slot = conn.execute("""
+                    SELECT *
+                    FROM time_slots
+                    WHERE id = ?
+                    AND workspace_id = ?
+                """, (slot_id, workspace_id)).fetchone()
+
+                if slot is None:
+                    flash("Time slot not found.", "error")
+                    return redirect(
+                        url_for(
+                            "owner_time_slots",
+                            workspace_id=workspace_id
+                        )
+                    )
+
+                new_status = 0 if slot["is_active"] == 1 else 1
+
+                # Check overlap before reactivating.
+
+                if new_status == 1:
+
+                    overlap = conn.execute("""
+                        SELECT id
+                        FROM time_slots
+                        WHERE workspace_id = ?
+                        AND is_active = 1
+                        AND id != ?
+                        AND start_time < ?
+                        AND end_time > ?
+                    """, (
+                        workspace_id,
+                        slot_id,
+                        slot["end_time"],
+                        slot["start_time"]
+                    )).fetchone()
+
+                    if overlap:
+                        flash(
+                            "Cannot activate this slot because its time "
+                            "overlaps with another active slot.",
+                            "error"
+                        )
+                        return redirect(
+                            url_for(
+                                "owner_time_slots",
+                                workspace_id=workspace_id
+                            )
+                        )
+
+                conn.execute("""
+                    UPDATE time_slots
+                    SET is_active = ?
+                    WHERE id = ?
+                    AND workspace_id = ?
+                """, (
+                    new_status,
+                    slot_id,
+                    workspace_id
+                ))
+
+                conn.commit()
+
+                if new_status == 1:
+                    flash("Time slot activated successfully.", "success")
+                else:
+                    flash("Time slot deactivated successfully.", "success")
+
+                return redirect(
+                    url_for(
+                        "owner_time_slots",
+                        workspace_id=workspace_id
+                    )
+                )
+
+            else:
+                flash("Invalid action.", "error")
+
+                return redirect(
+                    url_for(
+                        "owner_time_slots",
+                        workspace_id=workspace_id
+                    )
+                )
+
+        # ---------------- LOAD TIME SLOTS ----------------
+
+        time_slots = conn.execute("""
+            SELECT
+                ts.*,
+
+                (
+                    SELECT COUNT(*)
+                    FROM bookings b
+                    WHERE b.time_slot_id = ts.id
+                ) AS booking_count
+
+            FROM time_slots ts
+
+            WHERE ts.workspace_id = ?
+
+            ORDER BY ts.start_time ASC
+        """, (workspace_id,)).fetchall()
+
+        return render_template(
+            "owner_time_slots.html",
+            workspace=workspace,
+            time_slots=time_slots,
+            owner_name=session.get("user_name")
+        )
+
+    except sqlite3.Error:
+        conn.rollback()
+        logging.exception("Owner time slot management error")
+        flash("Unable to manage time slots. Please try again.", "error")
+
+        return redirect(url_for("owner_workspaces"))
+
+    finally:
+        conn.close()
+
+# ---------------- OWNER MANAGE BOOKING DATES ----------------
+
+@app.route(
+    "/owner/workspace/<int:workspace_id>/booking-dates",
+    methods=["GET", "POST"]
+)
+def owner_booking_dates(workspace_id):
+
+    if "user_id" not in session:
+        return redirect(url_for("owner_login"))
+
+    if session.get("role") != "owner":
+        flash("Owner access required.", "error")
+
+        if session.get("role") == "admin":
+            return redirect(url_for("admin_dashboard"))
+
+        return redirect(url_for("user_login"))
+
+    owner_id = session["user_id"]
+    today = date.today().isoformat()
+
+    conn = connect_db()
+
+    try:
+        # Confirm that this workspace belongs to the logged-in owner
+        workspace = conn.execute("""
+            SELECT w.id, w.workspace_name, w.location
+            FROM workspaces w
+            JOIN workspace_owners wo
+                ON w.id = wo.workspace_id
+            WHERE w.id = ?
+              AND wo.owner_id = ?
+              AND w.is_active = 1
+        """, (workspace_id, owner_id)).fetchone()
+
+        if workspace is None:
+            flash("You do not have access to this workspace.", "error")
+            return redirect(url_for("owner_workspaces"))
+
+        if request.method == "POST":
+
+            action = request.form.get("action", "").strip()
+
+            # ADD A BOOKING DATE
+            if action == "add":
+
+                booking_date = request.form.get(
+                    "booking_date", ""
+                ).strip()
+
+                try:
+                    selected_date = datetime.strptime(
+                        booking_date, "%Y-%m-%d"
+                    ).date()
+
+                    if selected_date.isoformat() < today:
+                        flash("Past dates cannot be added.", "error")
+                        return redirect(url_for(
+                            "owner_booking_dates",
+                            workspace_id=workspace_id
+                        ))
+
+                except ValueError:
+                    flash("Please select a valid booking date.", "error")
+                    return redirect(url_for(
+                        "owner_booking_dates",
+                        workspace_id=workspace_id
+                    ))
+
+                existing_date = conn.execute("""
+                    SELECT id
+                    FROM workspace_booking_dates
+                    WHERE workspace_id = ?
+                      AND booking_date = ?
+                """, (workspace_id, booking_date)).fetchone()
+
+                if existing_date:
+                    flash("This date already exists for this workspace.", "error")
+                else:
+                    conn.execute("""
+                        INSERT INTO workspace_booking_dates
+                            (workspace_id, booking_date, is_open)
+                        VALUES (?, ?, 1)
+                    """, (workspace_id, booking_date))
+
+                    conn.commit()
+                    flash("Booking date added successfully.", "success")
+
+                return redirect(url_for(
+                    "owner_booking_dates",
+                    workspace_id=workspace_id
+                ))
+
+            # OPEN OR CLOSE A BOOKING DATE
+            elif action == "toggle":
+
+                date_id = request.form.get("date_id", type=int)
+
+                date_record = conn.execute("""
+                    SELECT *
+                    FROM workspace_booking_dates
+                    WHERE id = ?
+                      AND workspace_id = ?
+                """, (date_id, workspace_id)).fetchone()
+
+                if date_record is None:
+                    flash("Booking date not found.", "error")
+                    return redirect(url_for(
+                        "owner_booking_dates",
+                        workspace_id=workspace_id
+                    ))
+
+                # Do not close a date that already has bookings
+                if date_record["is_open"] == 1:
+
+                    booking_count = conn.execute("""
+                        SELECT COUNT(*)
+                        FROM bookings b
+                        JOIN seats s ON b.seat_id = s.id
+                        WHERE s.workspace_id = ?
+                          AND b.reservation_date = ?
+                          AND b.status = 'Booked'
+                    """, (
+                        workspace_id,
+                        date_record["booking_date"]
+                    )).fetchone()[0]
+
+                    if booking_count > 0:
+                        flash(
+                            "This date cannot be closed because it has existing bookings.",
+                            "error"
+                        )
+                        return redirect(url_for(
+                            "owner_booking_dates",
+                            workspace_id=workspace_id
+                        ))
+
+                new_status = 0 if date_record["is_open"] == 1 else 1
+
+                conn.execute("""
+                    UPDATE workspace_booking_dates
+                    SET is_open = ?
+                    WHERE id = ?
+                      AND workspace_id = ?
+                """, (new_status, date_id, workspace_id))
+
+                conn.commit()
+
+                if new_status == 1:
+                    flash("Booking date opened successfully.", "success")
+                else:
+                    flash("Booking date closed successfully.", "success")
+
+                return redirect(url_for(
+                    "owner_booking_dates",
+                    workspace_id=workspace_id
+                ))
+
+            else:
+                flash("Invalid action.", "error")
+                return redirect(url_for(
+                    "owner_booking_dates",
+                    workspace_id=workspace_id
+                ))
+
+        # LOAD BOOKING DATES
+        booking_dates = conn.execute("""
+            SELECT
+                wd.*,
+                (
+                    SELECT COUNT(*)
+                    FROM bookings b
+                    JOIN seats s ON b.seat_id = s.id
+                    WHERE s.workspace_id = wd.workspace_id
+                      AND b.reservation_date = wd.booking_date
+                      AND b.status = 'Booked'
+                ) AS booking_count
+            FROM workspace_booking_dates wd
+            WHERE wd.workspace_id = ?
+            ORDER BY wd.booking_date ASC
+        """, (workspace_id,)).fetchall()
+
+        return render_template(
+            "owner_booking_dates.html",
+            workspace=workspace,
+            booking_dates=booking_dates,
+            today=today,
+            owner_name=session.get("user_name")
+        )
+
+    except sqlite3.Error:
+        conn.rollback()
+        logging.exception("Owner booking date management error")
+        flash("Unable to manage booking dates. Please try again.", "error")
+        return redirect(url_for("owner_workspaces"))
+
+    finally:
+        conn.close()
+
+
+
+
+# ---------------- OWNER SEAT LIST / CREATE ----------------
+
+@app.route(
+    "/owner/workspace/<int:workspace_id>/seats",
+    methods=["GET", "POST"]
+)
+def owner_seats(workspace_id):
+
+    if "user_id" not in session:
+        return redirect(url_for("owner_login"))
+
+    if session.get("role") != "owner":
+        flash("Owner access required.", "error")
+
+        if session.get("role") == "admin":
+            return redirect(url_for("admin_dashboard"))
+
+        return redirect(url_for("user_login"))
+
+    owner_id = session["user_id"]
+    conn = connect_db()
+
+    try:
+        # ---------------- VERIFY WORKSPACE ASSIGNMENT ----------------
+
+        workspace = conn.execute("""
+            SELECT w.*
+            FROM workspaces w
+            JOIN workspace_owners wo
+                ON w.id = wo.workspace_id
+            WHERE w.id = ?
+            AND wo.owner_id = ?
+        """, (workspace_id, owner_id)).fetchone()
+
+        if workspace is None:
+            flash("Workspace not found or not assigned to you.", "error")
+            return redirect(url_for("owner_workspaces"))
+
+        # ---------------- ADD NEW SEAT ----------------
+
+        if request.method == "POST":
+
+            if workspace["is_active"] != 1:
+                flash("Cannot add seats to an inactive workspace.", "error")
+                return redirect(url_for(
+                    "owner_seats",
+                    workspace_id=workspace_id
+                ))
+
+            seat_number = request.form.get(
+                "seat_number", ""
+            ).strip().upper()
+
+            if not seat_number:
+                flash("Please enter a seat number.", "error")
+                return redirect(url_for(
+                    "owner_seats",
+                    workspace_id=workspace_id
+                ))
+
+            try:
+                conn.execute("""
+                    INSERT INTO seats
+                    (workspace_id, seat_number, status, is_active)
+                    VALUES (?, ?, 'Available', 1)
+                """, (workspace_id, seat_number))
+
+                conn.commit()
+                flash("Seat added successfully.", "success")
+
+            except sqlite3.IntegrityError:
+                conn.rollback()
+                flash(
+                    "This seat number already exists in this workspace.",
+                    "error"
+                )
+
+            return redirect(url_for(
+                "owner_seats",
+                workspace_id=workspace_id
+            ))
+
+        # ---------------- CURRENT DATE AND TIME ----------------
+
+        today = date.today().isoformat()
+        current_time = datetime.now().strftime("%H:%M")
+
+        # ---------------- LOAD SEATS WITH CALCULATED STATUS ----------------
+
+        seats = conn.execute("""
+            SELECT
+                s.id,
+                s.workspace_id,
+                s.seat_number,
+                s.is_active,
+
+                CASE
+                    WHEN EXISTS (
+                        SELECT 1
+                        FROM bookings b
+                        WHERE b.seat_id = s.id
+                        AND b.status = 'Booked'
+                        AND (
+                            b.reservation_date > ?
+
+                            OR (
+                                b.reservation_date = ?
+                                AND (
+                                    (b.slot_number = 1 AND ? < '12:00')
+                                    OR
+                                    (b.slot_number = 2 AND ? < '15:00')
+                                    OR
+                                    (b.slot_number = 3 AND ? < '18:00')
+                                )
+                            )
+                        )
+                    )
+                    THEN 'Booked'
+                    ELSE 'Available'
+                END AS status
+
+            FROM seats s
+
+            WHERE s.workspace_id = ?
+            AND s.is_active = 1
+
+            ORDER BY s.seat_number
+        """, (
+            today,
+            today,
+            current_time,
+            current_time,
+            current_time,
+            workspace_id
+        )).fetchall()
+
+    except sqlite3.Error:
+        logging.exception("Owner seat page error")
+        flash("Unable to load seats.", "error")
+        return redirect(url_for("owner_workspaces"))
+
+    finally:
+        conn.close()
+
+    return render_template(
+        "owner_seats.html",
+        workspace=workspace,
+        seats=seats,
+        owner_name=session.get("user_name")
+    )
+
+
+# ---------------- OWNER UPDATE SEAT ----------------
+
+@app.route(
+    "/owner/seat/update/<int:seat_id>",
+    methods=["POST"]
+)
+def owner_update_seat(seat_id):
+
+    if "user_id" not in session:
+        return redirect(url_for("owner_login"))
+
+    if session.get("role") != "owner":
+        flash("Owner access required.", "error")
+
+        if session.get("role") == "admin":
+            return redirect(url_for("admin_dashboard"))
+
+        return redirect(url_for("user_login"))
+
+    owner_id = session["user_id"]
+    workspace_id = None
+    conn = connect_db()
+
+    try:
+        today = date.today().isoformat()
+        current_time = datetime.now().strftime("%H:%M")
+
+        # ---------------- VERIFY SEAT ASSIGNMENT ----------------
+
+        seat = conn.execute("""
+            SELECT
+                s.*,
+                w.is_active AS workspace_is_active,
+
+                CASE
+                    WHEN EXISTS (
+                        SELECT 1
+                        FROM bookings b
+                        WHERE b.seat_id = s.id
+                        AND b.status = 'Booked'
+                        AND (
+                            b.reservation_date > ?
+
+                            OR (
+                                b.reservation_date = ?
+                                AND (
+                                    (b.slot_number = 1 AND ? < '12:00')
+                                    OR
+                                    (b.slot_number = 2 AND ? < '15:00')
+                                    OR
+                                    (b.slot_number = 3 AND ? < '18:00')
+                                )
+                            )
+                        )
+                    )
+                    THEN 'Booked'
+                    ELSE 'Available'
+                END AS effective_status
+
+            FROM seats s
+
+            JOIN workspaces w
+                ON s.workspace_id = w.id
+
+            JOIN workspace_owners wo
+                ON w.id = wo.workspace_id
+
+            WHERE s.id = ?
+            AND wo.owner_id = ?
+        """, (
+            today,
+            today,
+            current_time,
+            current_time,
+            current_time,
+            seat_id,
+            owner_id
+        )).fetchone()
+
+        if seat is None:
+            flash("Seat not found or not assigned to you.", "error")
+            return redirect(url_for("owner_workspaces"))
+
+        workspace_id = seat["workspace_id"]
+
+        if seat["workspace_is_active"] != 1:
+            flash("Cannot update seats in an inactive workspace.", "error")
+            return redirect(url_for(
+                "owner_seats",
+                workspace_id=workspace_id
+            ))
+
+        if seat["is_active"] != 1:
+            flash("Cannot update an inactive seat.", "error")
+            return redirect(url_for(
+                "owner_seats",
+                workspace_id=workspace_id
+            ))
+
+        if seat["effective_status"] == "Booked":
+            flash(
+                "Cannot update a currently or upcoming booked seat.",
+                "error"
+            )
+            return redirect(url_for(
+                "owner_seats",
+                workspace_id=workspace_id
+            ))
+
+        # ---------------- VALIDATE NEW SEAT NUMBER ----------------
+
+        seat_number = request.form.get(
+            "seat_number", ""
+        ).strip().upper()
+
+        if not seat_number:
+            flash("Please enter a seat number.", "error")
+            return redirect(url_for(
+                "owner_seats",
+                workspace_id=workspace_id
+            ))
+
+        # ---------------- UPDATE SEAT ----------------
+
+        cursor = conn.execute("""
+            UPDATE seats
+            SET seat_number = ?
+            WHERE id = ?
+            AND is_active = 1
+
+            AND EXISTS (
+                SELECT 1
+                FROM workspace_owners wo
+                WHERE wo.workspace_id = seats.workspace_id
+                AND wo.owner_id = ?
+            )
+
+            AND NOT EXISTS (
+                SELECT 1
+                FROM bookings b
+                WHERE b.seat_id = seats.id
+                AND b.status = 'Booked'
+                AND (
+                    b.reservation_date > ?
+
+                    OR (
+                        b.reservation_date = ?
+                        AND (
+                            (b.slot_number = 1 AND ? < '12:00')
+                            OR
+                            (b.slot_number = 2 AND ? < '15:00')
+                            OR
+                            (b.slot_number = 3 AND ? < '18:00')
+                        )
+                    )
+                )
+            )
+        """, (
+            seat_number,
+            seat_id,
+            owner_id,
+            today,
+            today,
+            current_time,
+            current_time,
+            current_time
+        ))
+
+        conn.commit()
+
+        if cursor.rowcount == 0:
+            flash("Seat could not be updated.", "error")
+        else:
+            flash("Seat updated successfully.", "success")
+
+    except sqlite3.IntegrityError:
+        conn.rollback()
+        flash(
+            "This seat number already exists in the workspace.",
+            "error"
+        )
+
+    except sqlite3.Error:
+        conn.rollback()
+        logging.exception("Owner seat update error")
+        flash("Unable to update seat.", "error")
+
+    finally:
+        conn.close()
+
+    if workspace_id is None:
+        return redirect(url_for("owner_workspaces"))
+
+    return redirect(url_for(
+        "owner_seats",
+        workspace_id=workspace_id
+    ))
+
+
+# ---------------- OWNER DEACTIVATE SEAT ----------------
+
+@app.route(
+    "/owner/seat/deactivate/<int:seat_id>",
+    methods=["POST"]
+)
+def owner_deactivate_seat(seat_id):
+
+    if "user_id" not in session:
+        return redirect(url_for("owner_login"))
+
+    if session.get("role") != "owner":
+        flash("Owner access required.", "error")
+
+        if session.get("role") == "admin":
+            return redirect(url_for("admin_dashboard"))
+
+        return redirect(url_for("user_login"))
+
+    owner_id = session["user_id"]
+    workspace_id = None
+    conn = connect_db()
+
+    try:
+        today = date.today().isoformat()
+        current_time = datetime.now().strftime("%H:%M")
+
+        # ---------------- VERIFY SEAT ASSIGNMENT ----------------
+
+        seat = conn.execute("""
+            SELECT
+                s.*,
+                w.is_active AS workspace_is_active,
+
+                CASE
+                    WHEN EXISTS (
+                        SELECT 1
+                        FROM bookings b
+                        WHERE b.seat_id = s.id
+                        AND b.status = 'Booked'
+                        AND (
+                            b.reservation_date > ?
+
+                            OR (
+                                b.reservation_date = ?
+                                AND (
+                                    (b.slot_number = 1 AND ? < '12:00')
+                                    OR
+                                    (b.slot_number = 2 AND ? < '15:00')
+                                    OR
+                                    (b.slot_number = 3 AND ? < '18:00')
+                                )
+                            )
+                        )
+                    )
+                    THEN 'Booked'
+                    ELSE 'Available'
+                END AS effective_status
+
+            FROM seats s
+
+            JOIN workspaces w
+                ON s.workspace_id = w.id
+
+            JOIN workspace_owners wo
+                ON w.id = wo.workspace_id
+
+            WHERE s.id = ?
+            AND wo.owner_id = ?
+        """, (
+            today,
+            today,
+            current_time,
+            current_time,
+            current_time,
+            seat_id,
+            owner_id
+        )).fetchone()
+
+        if seat is None:
+            flash("Seat not found or not assigned to you.", "error")
+            return redirect(url_for("owner_workspaces"))
+
+        workspace_id = seat["workspace_id"]
+
+        if seat["workspace_is_active"] != 1:
+            flash("Cannot deactivate seats in an inactive workspace.", "error")
+            return redirect(url_for(
+                "owner_seats",
+                workspace_id=workspace_id
+            ))
+
+        if seat["is_active"] != 1:
+            flash("This seat is already inactive.", "error")
+            return redirect(url_for(
+                "owner_seats",
+                workspace_id=workspace_id
+            ))
+
+        if seat["effective_status"] == "Booked":
+            flash(
+                "Cannot deactivate a currently or upcoming booked seat.",
+                "error"
+            )
+            return redirect(url_for(
+                "owner_seats",
+                workspace_id=workspace_id
+            ))
+
+        # ---------------- DEACTIVATE SEAT ----------------
+
+        cursor = conn.execute("""
+            UPDATE seats
+            SET is_active = 0
+            WHERE id = ?
+            AND is_active = 1
+
+            AND EXISTS (
+                SELECT 1
+                FROM workspace_owners wo
+                WHERE wo.workspace_id = seats.workspace_id
+                AND wo.owner_id = ?
+            )
+
+            AND NOT EXISTS (
+                SELECT 1
+                FROM bookings b
+                WHERE b.seat_id = seats.id
+                AND b.status = 'Booked'
+                AND (
+                    b.reservation_date > ?
+
+                    OR (
+                        b.reservation_date = ?
+                        AND (
+                            (b.slot_number = 1 AND ? < '12:00')
+                            OR
+                            (b.slot_number = 2 AND ? < '15:00')
+                            OR
+                            (b.slot_number = 3 AND ? < '18:00')
+                        )
+                    )
+                )
+            )
+        """, (
+            seat_id,
+            owner_id,
+            today,
+            today,
+            current_time,
+            current_time,
+            current_time
+        ))
+
+        conn.commit()
+
+        if cursor.rowcount == 0:
+            flash("Seat could not be deactivated.", "error")
+        else:
+            flash("Seat deactivated successfully.", "success")
+
+    except sqlite3.Error:
+        conn.rollback()
+        logging.exception("Owner seat deactivation error")
+        flash("Unable to deactivate seat.", "error")
+
+    finally:
+        conn.close()
+
+    if workspace_id is None:
+        return redirect(url_for("owner_workspaces"))
+
+    return redirect(url_for(
+        "owner_seats",
+        workspace_id=workspace_id
+    ))
 
 
 # ---------------- REST API REGISTER ----------------
@@ -491,13 +2518,22 @@ def api_login():
     }), 401
 
 
+
 # ---------------- LOGOUT ----------------
 
 @app.route("/logout", methods=["POST"])
 def logout():
 
+    user_role = session.get("role")
+
     session.clear()
-    return redirect(url_for("login"))
+
+    if user_role == "admin":
+        return redirect(url_for("admin_login"))
+
+    return redirect(url_for("user_login"))
+
+
 
 
 # ---------------- USER DASHBOARD ----------------
@@ -506,12 +2542,14 @@ def logout():
 def dashboard():
 
     if "user_id" not in session:
-        return redirect(url_for("login"))
+        return redirect(url_for("user_login"))
 
     if session.get("role") == "admin":
         return redirect(url_for("admin_dashboard"))
 
     return redirect(url_for("workspaces"))
+
+
 
 
 # ---------------- USER WORKSPACES ----------------
@@ -520,7 +2558,7 @@ def dashboard():
 def workspaces():
 
     if "user_id" not in session:
-        return redirect(url_for("login"))
+        return redirect(url_for("user_login"))
 
     if session.get("role") == "admin":
         return redirect(url_for("admin_dashboard"))
@@ -560,13 +2598,18 @@ def workspaces():
     )
 
 
+
 # ---------------- WORKSPACE DETAILS ----------------
 
 @app.route("/workspace/<int:workspace_id>")
 def workspace_details(workspace_id):
 
     if "user_id" not in session:
-        return redirect(url_for("login"))
+        return redirect(url_for("user_login"))
+
+    if session.get("role") != "user":
+        flash("User access required.", "error")
+        return redirect(url_for("admin_dashboard"))
 
     conn = connect_db()
 
@@ -582,7 +2625,7 @@ def workspace_details(workspace_id):
         conn.close()
 
     if workspace is None:
-        flash("Workspace not found or inactive.")
+        flash("Workspace not found or inactive.", "error")
         return redirect(url_for("workspaces"))
 
     return render_template(
@@ -591,13 +2634,19 @@ def workspace_details(workspace_id):
     )
 
 
+
+
 # ---------------- DISPLAY SEATS ----------------
 
 @app.route("/workspace/<int:workspace_id>/seats")
 def display_seats(workspace_id):
 
     if "user_id" not in session:
-        return redirect(url_for("login"))
+        return redirect(url_for("user_login"))
+
+    if session.get("role") != "user":
+        flash("User access required.", "error")
+        return redirect(url_for("admin_dashboard"))
 
     conn = connect_db()
 
@@ -740,15 +2789,18 @@ def display_seats(workspace_id):
 
     finally:
         conn.close()
-        # ---------------- BOOK MULTIPLE SEATS ----------------
+
+        
+# ---------------- BOOK MULTIPLE SEATS ----------------
 
 @app.route("/book-seats", methods=["POST"])
 def book_seats():
 
     if "user_id" not in session:
-        return redirect(url_for("login"))
+        return redirect(url_for("user_login"))
 
-    if session.get("role") == "admin":
+    if session.get("role") != "user":
+        flash("User access required.", "error")
         return redirect(url_for("admin_dashboard"))
 
     full_name = request.form.get("full_name", "").strip()
@@ -1029,15 +3081,17 @@ def book_seats():
         conn.close()
 
 
+
 # ---------------- BOOKING SUCCESS ----------------
 
 @app.route("/booking-success")
 def booking_success():
 
     if "user_id" not in session:
-        return redirect(url_for("login"))
+        return redirect(url_for("user_login"))
 
-    if session.get("role") == "admin":
+    if session.get("role") != "user":
+        flash("User access required.", "error")
         return redirect(url_for("admin_dashboard"))
 
     booking_ids = session.get("last_booking_ids", [])
@@ -1417,13 +3471,18 @@ def admin_qr_verification():
 
 
 
+
 # ---------------- MY BOOKINGS ----------------
 
 @app.route("/my-bookings")
 def my_bookings():
 
     if "user_id" not in session:
-        return redirect(url_for("login"))
+        return redirect(url_for("user_login"))
+
+    if session.get("role") != "user":
+        flash("User access required.", "error")
+        return redirect(url_for("admin_dashboard"))
 
     conn = connect_db()
 
@@ -1547,13 +3606,19 @@ def my_bookings():
     )
 
 
+
+
 # ---------------- USER CHECK IN ----------------
 
 @app.route("/check-in/<int:booking_id>", methods=["POST"])
 def check_in(booking_id):
 
     if "user_id" not in session:
-        return redirect(url_for("login"))
+        return redirect(url_for("user_login"))
+
+    if session.get("role") != "user":
+        flash("User access required.", "error")
+        return redirect(url_for("admin_dashboard"))
 
     conn = connect_db()
 
@@ -1659,13 +3724,18 @@ def check_in(booking_id):
     return redirect(url_for("my_bookings"))
 
 
+
 # ---------------- USER CHECK OUT ----------------
 
 @app.route("/check-out/<int:booking_id>", methods=["POST"])
 def check_out(booking_id):
 
     if "user_id" not in session:
-        return redirect(url_for("login"))
+        return redirect(url_for("user_login"))
+
+    if session.get("role") != "user":
+        flash("User access required.", "error")
+        return redirect(url_for("admin_dashboard"))
 
     conn = connect_db()
 
@@ -1745,13 +3815,18 @@ def check_out(booking_id):
 
 
 
+
 # ---------------- DOWNLOAD BOOKING PDF ----------------
 
 @app.route("/download-booking/<int:booking_id>")
 def download_booking(booking_id):
 
     if "user_id" not in session:
-        return redirect(url_for("login"))
+        return redirect(url_for("user_login"))
+
+    if session.get("role") != "user":
+        flash("User access required.", "error")
+        return redirect(url_for("admin_dashboard"))
 
     conn = connect_db()
 
@@ -1955,7 +4030,8 @@ def download_booking(booking_id):
         ]))
 
         elements.append(reference_table)
-                # ---------------- BOOKING QR CODE ----------------
+
+        # ---------------- BOOKING QR CODE ----------------
 
         qr_path = os.path.join(
             app.static_folder,
@@ -2180,13 +4256,19 @@ def download_booking(booking_id):
 
 
 
+
+
 # ---------------- CANCEL BOOKING ----------------
 
 @app.route("/cancel-booking/<int:booking_id>", methods=["POST"])
 def cancel_booking(booking_id):
 
     if "user_id" not in session:
-        return redirect(url_for("login"))
+        return redirect(url_for("user_login"))
+
+    if session.get("role") != "user":
+        flash("User access required.", "error")
+        return redirect(url_for("admin_dashboard"))
 
     conn = connect_db()
 
@@ -2296,6 +4378,7 @@ def cancel_booking(booking_id):
 
 
 
+
 # ---------------- ADMIN DASHBOARD ----------------
 
 @app.route("/admin")
@@ -2303,6 +4386,9 @@ def cancel_booking(booking_id):
 def admin_dashboard():
 
     conn = connect_db()
+
+    today = date.today().isoformat()
+    current_time = datetime.now().strftime("%H:%M")
 
     try:
         # ---------------- DASHBOARD COUNTS ----------------
@@ -2319,25 +4405,91 @@ def admin_dashboard():
             WHERE is_active = 1
         """).fetchone()[0]
 
+        # ---------------- TOTAL ACTIVE SEATS ----------------
+
         total_seats = conn.execute("""
             SELECT COUNT(*)
-            FROM seats
-            WHERE is_active = 1
+            FROM seats s
+            JOIN workspaces w ON s.workspace_id = w.id
+            WHERE s.is_active = 1
+            AND w.is_active = 1
         """).fetchone()[0]
+
+        # ---------------- AVAILABLE SEATS ----------------
 
         available_seats = conn.execute("""
             SELECT COUNT(*)
-            FROM seats
-            WHERE status = 'Available'
-            AND is_active = 1
-        """).fetchone()[0]
+            FROM seats s
+            JOIN workspaces w ON s.workspace_id = w.id
+
+            WHERE s.is_active = 1
+            AND w.is_active = 1
+
+            AND NOT EXISTS (
+                SELECT 1
+                FROM bookings b
+                WHERE b.seat_id = s.id
+                AND b.status = 'Booked'
+                AND (
+                    b.reservation_date > ?
+                    OR (
+                        b.reservation_date = ?
+                        AND (
+                            (b.slot_number = 1 AND ? < '12:00')
+                            OR
+                            (b.slot_number = 2 AND ? < '15:00')
+                            OR
+                            (b.slot_number = 3 AND ? < '18:00')
+                        )
+                    )
+                )
+            )
+        """, (
+            today,
+            today,
+            current_time,
+            current_time,
+            current_time
+        )).fetchone()[0]
+
+        # ---------------- BOOKED SEATS ----------------
 
         booked_seats = conn.execute("""
             SELECT COUNT(*)
-            FROM seats
-            WHERE status = 'Booked'
-            AND is_active = 1
-        """).fetchone()[0]
+            FROM seats s
+            JOIN workspaces w ON s.workspace_id = w.id
+
+            WHERE s.is_active = 1
+            AND w.is_active = 1
+
+            AND EXISTS (
+                SELECT 1
+                FROM bookings b
+                WHERE b.seat_id = s.id
+                AND b.status = 'Booked'
+                AND (
+                    b.reservation_date > ?
+                    OR (
+                        b.reservation_date = ?
+                        AND (
+                            (b.slot_number = 1 AND ? < '12:00')
+                            OR
+                            (b.slot_number = 2 AND ? < '15:00')
+                            OR
+                            (b.slot_number = 3 AND ? < '18:00')
+                        )
+                    )
+                )
+            )
+        """, (
+            today,
+            today,
+            current_time,
+            current_time,
+            current_time
+        )).fetchone()[0]
+
+        # ---------------- BOOKING COUNTS ----------------
 
         # Count unique reservations, not individual seat rows.
 
@@ -2354,12 +4506,33 @@ def admin_dashboard():
             AND booking_reference IS NOT NULL
         """).fetchone()[0]
 
+        # ---------------- CURRENT ACTIVE BOOKINGS ----------------
+
         active_bookings = conn.execute("""
             SELECT COUNT(DISTINCT booking_reference)
             FROM bookings
             WHERE status = 'Booked'
             AND booking_reference IS NOT NULL
-        """).fetchone()[0]
+            AND (
+                reservation_date > ?
+                OR (
+                    reservation_date = ?
+                    AND (
+                        (slot_number = 1 AND ? < '12:00')
+                        OR
+                        (slot_number = 2 AND ? < '15:00')
+                        OR
+                        (slot_number = 3 AND ? < '18:00')
+                    )
+                )
+            )
+        """, (
+            today,
+            today,
+            current_time,
+            current_time,
+            current_time
+        )).fetchone()[0]
 
         # ---------------- SEAT AVAILABILITY ----------------
 
@@ -2410,8 +4583,8 @@ def admin_dashboard():
 
         # ---------------- 7-DAY BOOKING TREND ----------------
 
-        today = date.today()
-        start_date = today - timedelta(days=6)
+        today_date = date.today()
+        start_date = today_date - timedelta(days=6)
 
         trend_rows = conn.execute("""
             SELECT
@@ -2426,7 +4599,7 @@ def admin_dashboard():
             GROUP BY reservation_date
         """, (
             start_date.isoformat(),
-            today.isoformat()
+            today_date.isoformat()
         )).fetchall()
 
         booking_counts = {
@@ -2438,7 +4611,7 @@ def admin_dashboard():
 
         for day_offset in range(6, -1, -1):
 
-            current_day = today - timedelta(days=day_offset)
+            current_day = today_date - timedelta(days=day_offset)
             day_key = current_day.isoformat()
 
             booking_trend.append({
@@ -2459,7 +4632,7 @@ def admin_dashboard():
 
         logging.exception("Admin dashboard database error")
         flash("Unable to load dashboard.")
-        return redirect(url_for("login"))
+        return redirect(url_for("admin_login"))
 
     finally:
         conn.close()
@@ -3088,6 +5261,193 @@ def toggle_user_status(user_id):
         url_for("view_user", user_id=user_id)
     )
 
+# ---------------- ADMIN MANAGE WORKSPACE OWNERS ----------------
+
+@app.route("/admin/owners", methods=["GET", "POST"])
+@admin_required
+def admin_owners():
+
+    conn = connect_db()
+
+    try:
+
+        # ---------------- CREATE WORKSPACE OWNER ----------------
+
+        if request.method == "POST":
+
+            name = request.form.get("name", "").strip()
+            email = request.form.get("email", "").strip().lower()
+            password = request.form.get("password", "")
+
+            workspace_ids = request.form.getlist("workspace_ids")
+
+            if not name or not email or not password:
+                flash("Please fill all owner details.", "error")
+                return redirect(url_for("admin_owners"))
+
+            if not re.match(r"^[^@\s]+@[^@\s]+\.[^@\s]+$", email):
+                flash("Please enter a valid email address.", "error")
+                return redirect(url_for("admin_owners"))
+
+            if len(password) < 6:
+                flash(
+                    "Password must contain at least 6 characters.",
+                    "error"
+                )
+                return redirect(url_for("admin_owners"))
+
+            if not workspace_ids:
+                flash(
+                    "Please assign at least one workspace.",
+                    "error"
+                )
+                return redirect(url_for("admin_owners"))
+
+            # Convert workspace IDs into unique integers
+            try:
+                selected_ids = sorted(set(
+                    int(workspace_id)
+                    for workspace_id in workspace_ids
+                ))
+            except ValueError:
+                flash("Invalid workspace selection.", "error")
+                return redirect(url_for("admin_owners"))
+
+            # Check whether email already exists
+            existing_owner = conn.execute("""
+                SELECT id
+                FROM users
+                WHERE LOWER(email) = LOWER(?)
+            """, (email,)).fetchone()
+
+            if existing_owner:
+                flash(
+                    "This email address is already registered.",
+                    "error"
+                )
+                return redirect(url_for("admin_owners"))
+
+            # Check that every selected workspace exists and is active
+            placeholders = ",".join("?" for _ in selected_ids)
+
+            valid_workspaces = conn.execute(f"""
+                SELECT id
+                FROM workspaces
+                WHERE is_active = 1
+                AND id IN ({placeholders})
+            """, selected_ids).fetchall()
+
+            if len(valid_workspaces) != len(selected_ids):
+                flash(
+                    "One or more selected workspaces are invalid or inactive.",
+                    "error"
+                )
+                return redirect(url_for("admin_owners"))
+
+            hashed_password = generate_password_hash(password)
+
+            try:
+
+                # Create owner account
+                cursor = conn.execute("""
+                    INSERT INTO users
+                    (name, email, password, role, is_active)
+                    VALUES (?, ?, ?, 'owner', 1)
+                """, (
+                    name,
+                    email,
+                    hashed_password
+                ))
+
+                owner_id = cursor.lastrowid
+
+                # Assign multiple workspaces to the owner
+                for workspace_id in selected_ids:
+
+                    conn.execute("""
+                        INSERT INTO workspace_owners
+                        (owner_id, workspace_id)
+                        VALUES (?, ?)
+                    """, (
+                        owner_id,
+                        workspace_id
+                    ))
+
+                conn.commit()
+
+                flash(
+                    "Workspace Owner created and workspaces assigned successfully.",
+                    "success"
+                )
+
+            except sqlite3.IntegrityError:
+                conn.rollback()
+                flash(
+                    "Unable to create owner. Please check the email and assignments.",
+                    "error"
+                )
+
+            return redirect(url_for("admin_owners"))
+
+        # ---------------- DISPLAY EXISTING OWNERS ----------------
+
+        owners = conn.execute("""
+            SELECT
+                u.id,
+                u.name,
+                u.email,
+                u.is_active,
+                GROUP_CONCAT(
+                    w.workspace_name || ' (' || w.location || ')',
+                    ', '
+                ) AS assigned_workspaces
+
+            FROM users u
+
+            LEFT JOIN workspace_owners wo
+                ON u.id = wo.owner_id
+
+            LEFT JOIN workspaces w
+                ON wo.workspace_id = w.id
+
+            WHERE u.role = 'owner'
+
+            GROUP BY
+                u.id,
+                u.name,
+                u.email,
+                u.is_active
+
+            ORDER BY u.id DESC
+        """).fetchall()
+
+        # Only active workspaces can be assigned
+        workspaces = conn.execute("""
+            SELECT id, workspace_name, location
+            FROM workspaces
+            WHERE is_active = 1
+            ORDER BY workspace_name ASC
+        """).fetchall()
+
+    except sqlite3.Error:
+
+        conn.rollback()
+        logging.exception("Admin owner management error")
+
+        flash("Unable to manage workspace owners.", "error")
+
+        return redirect(url_for("admin_dashboard"))
+
+    finally:
+        conn.close()
+
+    return render_template(
+        "admin_owners.html",
+        owners=owners,
+        workspaces=workspaces
+    )
+
+
 
 # ---------------- ADMIN WORKSPACE LIST / CREATE ----------------
 
@@ -3301,6 +5661,7 @@ def admin_deactivate_workspace(workspace_id):
     return redirect(url_for("admin_workspaces"))
 
 
+
 # ---------------- ADMIN SEAT LIST / CREATE ----------------
 
 @app.route(
@@ -3359,13 +5720,59 @@ def admin_seats(workspace_id):
                 workspace_id=workspace_id
             ))
 
+        # ---------------- CURRENT DATE AND TIME ----------------
+
+        today = date.today().isoformat()
+        current_time = datetime.now().strftime("%H:%M")
+
+        # ---------------- LOAD SEATS WITH CALCULATED STATUS ----------------
+
         seats = conn.execute("""
-            SELECT *
-            FROM seats
-            WHERE workspace_id = ?
-            AND is_active = 1
-            ORDER BY seat_number
-        """, (workspace_id,)).fetchall()
+            SELECT
+                s.id,
+                s.workspace_id,
+                s.seat_number,
+                s.is_active,
+
+                CASE
+                    WHEN EXISTS (
+                        SELECT 1
+                        FROM bookings b
+                        WHERE b.seat_id = s.id
+                        AND b.status = 'Booked'
+                        AND (
+                            b.reservation_date > ?
+
+                            OR (
+                                b.reservation_date = ?
+                                AND (
+                                    (b.slot_number = 1 AND ? < '12:00')
+                                    OR
+                                    (b.slot_number = 2 AND ? < '15:00')
+                                    OR
+                                    (b.slot_number = 3 AND ? < '18:00')
+                                )
+                            )
+                        )
+                    )
+                    THEN 'Booked'
+                    ELSE 'Available'
+                END AS status
+
+            FROM seats s
+
+            WHERE s.workspace_id = ?
+            AND s.is_active = 1
+
+            ORDER BY s.seat_number
+        """, (
+            today,
+            today,
+            current_time,
+            current_time,
+            current_time,
+            workspace_id
+        )).fetchall()
 
     except sqlite3.Error:
         logging.exception("Admin seat page error")
@@ -3392,30 +5799,70 @@ def admin_seats(workspace_id):
 def admin_update_seat(seat_id):
 
     conn = connect_db()
+    workspace_id = None
 
     try:
+        today = date.today().isoformat()
+        current_time = datetime.now().strftime("%H:%M")
+
         seat = conn.execute("""
-            SELECT *
-            FROM seats
-            WHERE id = ?
-        """, (seat_id,)).fetchone()
+            SELECT
+                s.*,
+
+                CASE
+                    WHEN EXISTS (
+                        SELECT 1
+                        FROM bookings b
+                        WHERE b.seat_id = s.id
+                        AND b.status = 'Booked'
+                        AND (
+                            b.reservation_date > ?
+
+                            OR (
+                                b.reservation_date = ?
+                                AND (
+                                    (b.slot_number = 1 AND ? < '12:00')
+                                    OR
+                                    (b.slot_number = 2 AND ? < '15:00')
+                                    OR
+                                    (b.slot_number = 3 AND ? < '18:00')
+                                )
+                            )
+                        )
+                    )
+                    THEN 'Booked'
+                    ELSE 'Available'
+                END AS effective_status
+
+            FROM seats s
+            WHERE s.id = ?
+        """, (
+            today,
+            today,
+            current_time,
+            current_time,
+            current_time,
+            seat_id
+        )).fetchone()
 
         if seat is None:
             flash("Seat not found.")
             return redirect(url_for("admin_workspaces"))
 
+        workspace_id = seat["workspace_id"]
+
         if seat["is_active"] != 1:
             flash("Cannot update an inactive seat.")
             return redirect(url_for(
                 "admin_seats",
-                workspace_id=seat["workspace_id"]
+                workspace_id=workspace_id
             ))
 
-        if seat["status"] == "Booked":
-            flash("Cannot update a booked seat.")
+        if seat["effective_status"] == "Booked":
+            flash("Cannot update a currently or upcoming booked seat.")
             return redirect(url_for(
                 "admin_seats",
-                workspace_id=seat["workspace_id"]
+                workspace_id=workspace_id
             ))
 
         seat_number = request.form.get(
@@ -3426,7 +5873,7 @@ def admin_update_seat(seat_id):
             flash("Please enter a seat number.")
             return redirect(url_for(
                 "admin_seats",
-                workspace_id=seat["workspace_id"]
+                workspace_id=workspace_id
             ))
 
         cursor = conn.execute("""
@@ -3434,8 +5881,36 @@ def admin_update_seat(seat_id):
             SET seat_number = ?
             WHERE id = ?
             AND is_active = 1
-            AND status = 'Available'
-        """, (seat_number, seat_id))
+
+            AND NOT EXISTS (
+                SELECT 1
+                FROM bookings b
+                WHERE b.seat_id = seats.id
+                AND b.status = 'Booked'
+                AND (
+                    b.reservation_date > ?
+
+                    OR (
+                        b.reservation_date = ?
+                        AND (
+                            (b.slot_number = 1 AND ? < '12:00')
+                            OR
+                            (b.slot_number = 2 AND ? < '15:00')
+                            OR
+                            (b.slot_number = 3 AND ? < '18:00')
+                        )
+                    )
+                )
+            )
+        """, (
+            seat_number,
+            seat_id,
+            today,
+            today,
+            current_time,
+            current_time,
+            current_time
+        ))
 
         conn.commit()
 
@@ -3456,9 +5931,12 @@ def admin_update_seat(seat_id):
     finally:
         conn.close()
 
+    if workspace_id is None:
+        return redirect(url_for("admin_workspaces"))
+
     return redirect(url_for(
         "admin_seats",
-        workspace_id=seat["workspace_id"]
+        workspace_id=workspace_id
     ))
 
 
@@ -3472,30 +5950,70 @@ def admin_update_seat(seat_id):
 def admin_deactivate_seat(seat_id):
 
     conn = connect_db()
+    workspace_id = None
 
     try:
+        today = date.today().isoformat()
+        current_time = datetime.now().strftime("%H:%M")
+
         seat = conn.execute("""
-            SELECT *
-            FROM seats
-            WHERE id = ?
-        """, (seat_id,)).fetchone()
+            SELECT
+                s.*,
+
+                CASE
+                    WHEN EXISTS (
+                        SELECT 1
+                        FROM bookings b
+                        WHERE b.seat_id = s.id
+                        AND b.status = 'Booked'
+                        AND (
+                            b.reservation_date > ?
+
+                            OR (
+                                b.reservation_date = ?
+                                AND (
+                                    (b.slot_number = 1 AND ? < '12:00')
+                                    OR
+                                    (b.slot_number = 2 AND ? < '15:00')
+                                    OR
+                                    (b.slot_number = 3 AND ? < '18:00')
+                                )
+                            )
+                        )
+                    )
+                    THEN 'Booked'
+                    ELSE 'Available'
+                END AS effective_status
+
+            FROM seats s
+            WHERE s.id = ?
+        """, (
+            today,
+            today,
+            current_time,
+            current_time,
+            current_time,
+            seat_id
+        )).fetchone()
 
         if seat is None:
             flash("Seat not found.")
             return redirect(url_for("admin_workspaces"))
 
+        workspace_id = seat["workspace_id"]
+
         if seat["is_active"] != 1:
             flash("This seat is already inactive.")
             return redirect(url_for(
                 "admin_seats",
-                workspace_id=seat["workspace_id"]
+                workspace_id=workspace_id
             ))
 
-        if seat["status"] == "Booked":
-            flash("Cannot deactivate a booked seat.")
+        if seat["effective_status"] == "Booked":
+            flash("Cannot deactivate a currently or upcoming booked seat.")
             return redirect(url_for(
                 "admin_seats",
-                workspace_id=seat["workspace_id"]
+                workspace_id=workspace_id
             ))
 
         cursor = conn.execute("""
@@ -3503,8 +6021,35 @@ def admin_deactivate_seat(seat_id):
             SET is_active = 0
             WHERE id = ?
             AND is_active = 1
-            AND status = 'Available'
-        """, (seat_id,))
+
+            AND NOT EXISTS (
+                SELECT 1
+                FROM bookings b
+                WHERE b.seat_id = seats.id
+                AND b.status = 'Booked'
+                AND (
+                    b.reservation_date > ?
+
+                    OR (
+                        b.reservation_date = ?
+                        AND (
+                            (b.slot_number = 1 AND ? < '12:00')
+                            OR
+                            (b.slot_number = 2 AND ? < '15:00')
+                            OR
+                            (b.slot_number = 3 AND ? < '18:00')
+                        )
+                    )
+                )
+            )
+        """, (
+            seat_id,
+            today,
+            today,
+            current_time,
+            current_time,
+            current_time
+        ))
 
         conn.commit()
 
@@ -3512,8 +6057,6 @@ def admin_deactivate_seat(seat_id):
             flash("Seat could not be deactivated.")
         else:
             flash("Seat deactivated successfully.")
-
-        workspace_id = seat["workspace_id"]
 
     except sqlite3.Error:
         conn.rollback()

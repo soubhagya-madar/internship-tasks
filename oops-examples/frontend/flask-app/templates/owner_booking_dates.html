@@ -1,0 +1,592 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Manage Booking Dates | Book My Seat</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f6fb;
+            color: #263449;
+        }
+
+        .navbar {
+            background: #142d4e;
+            color: white;
+            padding: 14px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .brand {
+            font-size: 17px;
+            font-weight: bold;
+        }
+
+        .brand span {
+            color: #42c5b5;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .nav-links a:hover {
+            color: #42c5b5;
+        }
+
+        .logout-btn {
+            background: #eaf2f8;
+            color: #142d4e;
+            border: none;
+            padding: 9px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 1150px;
+            margin: 32px auto;
+        }
+
+        .page-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 22px;
+        }
+
+        h1 {
+            color: #142d4e;
+            font-size: 25px;
+            margin-bottom: 7px;
+        }
+
+        .subtitle {
+            color: #718096;
+            font-size: 13px;
+        }
+
+        .back-btn {
+            background: #e4edf5;
+            color: #142d4e;
+            text-decoration: none;
+            padding: 10px 14px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .workspace-info {
+            background: white;
+            padding: 18px 20px;
+            border-radius: 9px;
+            border-left: 4px solid #42c5b5;
+            box-shadow: 0 3px 12px rgba(20, 45, 78, 0.05);
+            margin-bottom: 20px;
+        }
+
+        .workspace-info h3 {
+            color: #142d4e;
+            font-size: 17px;
+            margin-bottom: 6px;
+        }
+
+        .workspace-info p {
+            color: #718096;
+            font-size: 12px;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 310px 1fr;
+            gap: 20px;
+            align-items: start;
+        }
+
+        .panel {
+            background: white;
+            padding: 22px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(20, 45, 78, 0.06);
+        }
+
+        .panel h2 {
+            color: #142d4e;
+            font-size: 17px;
+            margin-bottom: 8px;
+        }
+
+        .panel-description {
+            color: #8794a5;
+            font-size: 12px;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            color: #40516a;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 7px;
+        }
+
+        input[type="date"] {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #d8e0e9;
+            border-radius: 6px;
+            font-size: 13px;
+            margin-bottom: 17px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #42b9aa;
+        }
+
+        .primary-btn {
+            width: 100%;
+            padding: 11px;
+            background: #142d4e;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .primary-btn:hover {
+            background: #42b9aa;
+            color: #142d4e;
+        }
+
+        .note {
+            margin-top: 15px;
+            padding: 12px;
+            background: #f1f7fb;
+            border: 1px solid #dce8f0;
+            border-radius: 6px;
+            color: #64748b;
+            font-size: 11px;
+            line-height: 1.6;
+        }
+
+        .flash {
+            padding: 12px 15px;
+            border-radius: 6px;
+            margin-bottom: 12px;
+            font-size: 12px;
+        }
+
+        .flash.success {
+            background: #e3f5ed;
+            color: #21845b;
+        }
+
+        .flash.error {
+            background: #fdeaea;
+            color: #c34b4b;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 570px;
+        }
+
+        th, td {
+            padding: 13px 10px;
+            text-align: left;
+            border-bottom: 1px solid #edf0f4;
+            font-size: 12px;
+        }
+
+        th {
+            background: #f5f8fb;
+            color: #718096;
+            font-size: 11px;
+        }
+
+        td {
+            color: #40516a;
+        }
+
+        .date-value {
+            color: #142d4e;
+            font-weight: bold;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 5px 9px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: bold;
+        }
+
+        .status-open {
+            background: #e3f5ed;
+            color: #21845b;
+        }
+
+        .status-closed {
+            background: #fdeaea;
+            color: #c34b4b;
+        }
+
+        .count {
+            display: inline-block;
+            background: #edf3f8;
+            color: #142d4e;
+            padding: 5px 9px;
+            border-radius: 15px;
+            font-weight: bold;
+        }
+
+        .action-btn {
+            padding: 7px 10px;
+            border: none;
+            border-radius: 5px;
+            font-size: 11px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close-btn {
+            background: #fff0df;
+            color: #a65c16;
+        }
+
+        .open-btn {
+            background: #e3f5ed;
+            color: #21845b;
+        }
+
+        .action-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 30px 10px;
+            color: #8794a5;
+            font-size: 13px;
+        }
+
+        .footer {
+            text-align: center;
+            color: #8794a5;
+            padding: 25px;
+            font-size: 12px;
+        }
+
+        @media (max-width: 800px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .page-heading {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .navbar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .nav-links {
+                width: 100%;
+                flex-wrap: wrap;
+                justify-content: space-between;
+            }
+
+            .container {
+                width: 94%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <div class="brand">
+        Book <span>My Seat</span>
+    </div>
+
+    <nav class="nav-links">
+
+        <a href="{{ url_for('owner_dashboard') }}">
+            Dashboard
+        </a>
+
+        <a href="{{ url_for('owner_workspaces') }}">
+            My Workspaces
+        </a>
+
+        <span>Welcome, {{ owner_name }}</span>
+
+        <form action="{{ url_for('logout') }}" method="POST">
+            <input type="hidden"
+                   name="csrf_token"
+                   value="{{ csrf_token() }}">
+
+            <button type="submit" class="logout-btn">
+                Logout
+            </button>
+        </form>
+
+    </nav>
+
+</header>
+
+<main class="container">
+
+    <section class="page-heading">
+
+        <div>
+            <h1>Manage Booking Dates</h1>
+            <p class="subtitle">
+                Choose the dates on which customers can book this workspace.
+            </p>
+        </div>
+
+        <a href="{{ url_for('owner_workspaces') }}"
+           class="back-btn">
+            ← Back to My Workspaces
+        </a>
+
+    </section>
+
+    <section class="workspace-info">
+
+        <h3>{{ workspace.workspace_name }}</h3>
+
+        <p>Location: {{ workspace.location }}</p>
+
+    </section>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="flash {{ category }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <section class="content-grid">
+
+        <!-- ADD BOOKING DATE -->
+
+        <div class="panel">
+
+            <h2>Add Booking Date</h2>
+
+            <p class="panel-description">
+                Select a date to make this workspace available
+                for customer bookings.
+            </p>
+
+            <form method="POST">
+
+                <input type="hidden"
+                       name="csrf_token"
+                       value="{{ csrf_token() }}">
+
+                <input type="hidden"
+                       name="action"
+                       value="add">
+
+                <label for="booking_date">
+                    Select Booking Date
+                </label>
+
+                <input type="date"
+                       id="booking_date"
+                       name="booking_date"
+                       min="{{ today }}"
+                       required>
+
+                <button type="submit" class="primary-btn">
+                    + Add Booking Date
+                </button>
+
+            </form>
+
+            <div class="note">
+                <strong>Note:</strong>
+                Customers will be able to select only dates
+                that the Owner has opened for booking.
+                Dates with existing bookings cannot be closed.
+            </div>
+
+        </div>
+
+        <!-- EXISTING BOOKING DATES -->
+
+        <div class="panel">
+
+            <h2>Available Booking Dates</h2>
+
+            <p class="panel-description">
+                View and control the booking availability of your workspace.
+            </p>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Booking Date</th>
+                            <th>Bookings</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for item in booking_dates %}
+
+                        <tr>
+
+                            <td class="date-value">
+                                {{ item.booking_date }}
+                            </td>
+
+                            <td>
+                                <span class="count">
+                                    {{ item.booking_count }}
+                                </span>
+                            </td>
+
+                            <td>
+
+                                {% if item.is_open == 1 %}
+
+                                    <span class="status status-open">
+                                        Open
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="status status-closed">
+                                        Closed
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                            <td>
+
+                                <form method="POST">
+
+                                    <input type="hidden"
+                                           name="csrf_token"
+                                           value="{{ csrf_token() }}">
+
+                                    <input type="hidden"
+                                           name="action"
+                                           value="toggle">
+
+                                    <input type="hidden"
+                                           name="date_id"
+                                           value="{{ item.id }}">
+
+                                    {% if item.is_open == 1 %}
+
+                                        <button type="submit"
+                                                class="action-btn close-btn"
+                                                {% if item.booking_count > 0 %}
+                                                disabled
+                                                title="This date has existing bookings"
+                                                {% endif %}>
+                                            Close Date
+                                        </button>
+
+                                    {% else %}
+
+                                        <button type="submit"
+                                                class="action-btn open-btn">
+                                            Open Date
+                                        </button>
+
+                                    {% endif %}
+
+                                </form>
+
+                            </td>
+
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+                            <td colspan="4" class="empty-state">
+                                No booking dates added yet.
+                                Add your first booking date.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer class="footer">
+    Book My Seat | Workspace Owner Portal
+</footer>
+
+</body>
+</html>

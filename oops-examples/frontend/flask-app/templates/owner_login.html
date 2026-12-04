@@ -1,0 +1,556 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Workspace Owner Login | Book My Seat</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+            background: #eef2f7;
+        }
+
+        .login-container {
+            display: flex;
+            width: 950px;
+            max-width: 100%;
+            min-height: 560px;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 15px 45px rgba(15, 23, 42, 0.15);
+        }
+
+        /* LEFT BRANDING PANEL */
+
+        .login-left {
+            width: 43%;
+            background: linear-gradient(150deg, #142d4e, #0b1f36);
+            color: white;
+            padding: 45px 38px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .brand {
+            font-size: 25px;
+            font-weight: bold;
+            letter-spacing: 0.4px;
+        }
+
+        .brand span {
+            color: #38bdf8;
+        }
+
+        .brand-icon {
+            font-size: 42px;
+            margin-bottom: 25px;
+        }
+
+        .left-content h1 {
+            font-size: 30px;
+            line-height: 1.35;
+            margin-bottom: 18px;
+        }
+
+        .left-content h1 span {
+            color: #38bdf8;
+        }
+
+        .left-content p {
+            color: #cbd5e1;
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .feature-list {
+            list-style: none;
+        }
+
+        .feature-list li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 19px;
+            color: #e2e8f0;
+            font-size: 14px;
+        }
+
+        .feature-icon {
+            width: 29px;
+            height: 29px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(56, 189, 248, 0.15);
+            color: #38bdf8;
+            border-radius: 7px;
+            font-size: 16px;
+        }
+
+        .left-footer {
+            color: #94a3b8;
+            font-size: 12px;
+            line-height: 1.7;
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            padding-top: 18px;
+        }
+
+        /* RIGHT LOGIN PANEL */
+
+        .login-right {
+            width: 57%;
+            padding: 65px 55px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .portal-label {
+            display: inline-block;
+            width: fit-content;
+            padding: 7px 12px;
+            background: #e0f2fe;
+            color: #0369a1;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .login-right h2 {
+            color: #142d4e;
+            font-size: 29px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        /* FLASH MESSAGES */
+
+        .flash-message {
+            padding: 12px 14px;
+            border-radius: 7px;
+            margin-bottom: 18px;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .flash-message.success {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .flash-message.error {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        /* FORM */
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 9px;
+            color: #334155;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #64748b;
+            font-size: 17px;
+            pointer-events: none;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 14px 14px 14px 43px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            font-size: 14px;
+            outline: none;
+            background: #fff;
+            transition: 0.2s;
+        }
+
+        .form-group input:focus {
+            border-color: #0d9488;
+            box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.12);
+        }
+
+        /* SHOW PASSWORD */
+
+        .password-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 11px;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        .password-option input {
+            cursor: pointer;
+            accent-color: #0d9488;
+        }
+
+        .password-option label {
+            margin: 0;
+            font-weight: normal;
+            cursor: pointer;
+        }
+
+        /* LOGIN BUTTON */
+
+        .login-button {
+            width: 100%;
+            padding: 14px;
+            background: #0d9488;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: 0.25s;
+        }
+
+        .login-button:hover {
+            background: #0f766e;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(13, 148, 136, 0.2);
+        }
+
+        .login-button:active {
+            transform: translateY(0);
+        }
+
+        /* BOTTOM LINKS */
+
+        .login-links {
+            text-align: center;
+            margin-top: 27px;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        .login-links a {
+            color: #0d9488;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .login-links a:hover {
+            text-decoration: underline;
+        }
+
+        .security-note {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 7px;
+            color: #94a3b8;
+            font-size: 12px;
+            margin-top: 25px;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media (max-width: 700px) {
+
+            body {
+                padding: 15px;
+            }
+
+            .login-container {
+                flex-direction: column;
+            }
+
+            .login-left,
+            .login-right {
+                width: 100%;
+            }
+
+            .login-left {
+                padding: 30px 25px;
+                gap: 30px;
+            }
+
+            .left-content h1 {
+                font-size: 25px;
+            }
+
+            .feature-list li {
+                margin-bottom: 12px;
+            }
+
+            .left-footer {
+                margin-top: 5px;
+            }
+
+            .login-right {
+                padding: 38px 25px;
+            }
+
+            .login-right h2 {
+                font-size: 25px;
+            }
+        }
+
+        /* KEYBOARD ACCESSIBILITY */
+
+        input:focus-visible,
+        button:focus-visible,
+        a:focus-visible {
+            outline: 3px solid #38bdf8;
+            outline-offset: 3px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="login-container">
+
+        <!-- LEFT BRANDING PANEL -->
+
+        <div class="login-left">
+
+            <div class="brand">
+                Book <span>My</span> Seat
+            </div>
+
+            <div class="left-content">
+
+                <div class="brand-icon">▦</div>
+
+                <h1>
+                    Manage Your
+                    <span>Workspace</span>
+                    Operations
+                </h1>
+
+                <p>
+                    Access your workspace management portal.
+                    Manage assigned locations, booking schedules
+                    and seat availability from one place.
+                </p>
+
+                <ul class="feature-list">
+
+                    <li>
+                        <span class="feature-icon">⌂</span>
+                        Manage Assigned Workspaces
+                    </li>
+
+                    <li>
+                        <span class="feature-icon">◷</span>
+                        Manage Booking Schedules
+                    </li>
+
+                    <li>
+                        <span class="feature-icon">▦</span>
+                        Monitor Seat Availability
+                    </li>
+
+                </ul>
+
+            </div>
+
+            <div class="left-footer">
+                Workspace Operations Portal
+                <br>
+                © 2026 Book My Seat
+            </div>
+
+        </div>
+
+
+        <!-- RIGHT LOGIN PANEL -->
+
+        <div class="login-right">
+
+            <span class="portal-label">
+                WORKSPACE OWNER PORTAL
+            </span>
+
+            <h2>Welcome Back</h2>
+
+            <p class="subtitle">
+                Sign in to access and manage your assigned workspaces.
+            </p>
+
+
+            <!-- FLASH MESSAGES -->
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+
+                {% for category, message in messages %}
+
+                    <div class="flash-message {{ category }}">
+                        {{ message }}
+                    </div>
+
+                {% endfor %}
+
+            {% endwith %}
+
+
+            <!-- OWNER LOGIN FORM -->
+
+            <form action="{{ url_for('owner_login') }}" method="POST">
+
+                <input
+                    type="hidden"
+                    name="csrf_token"
+                    value="{{ csrf_token() }}"
+                >
+
+                <div class="form-group">
+
+                    <label for="email">
+                        Email Address
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <span class="input-icon">✉</span>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="owner@example.com"
+                            autocomplete="username"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="password">
+                        Password
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <span class="input-icon">🔒</span>
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="password-option">
+
+                        <input
+                            type="checkbox"
+                            id="showPassword"
+                            onclick="togglePassword()"
+                        >
+
+                        <label for="showPassword">
+                            Show password
+                        </label>
+
+                    </div>
+
+                </div>
+
+
+                <button type="submit" class="login-button">
+                    Sign In to Owner Portal
+                </button>
+
+            </form>
+
+
+            <!-- LOGIN LINKS -->
+
+            <p class="login-links">
+
+                Not a workspace owner?
+
+                <a href="{{ url_for('admin_login') }}">
+                    Admin Login
+                </a>
+
+            </p>
+
+
+            <div class="security-note">
+                🔒 Secure workspace access
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- SHOW PASSWORD SCRIPT -->
+
+    <script>
+
+        function togglePassword() {
+
+            const password =
+                document.getElementById("password");
+
+            if (password.type === "password") {
+                password.type = "text";
+            } else {
+                password.type = "password";
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>

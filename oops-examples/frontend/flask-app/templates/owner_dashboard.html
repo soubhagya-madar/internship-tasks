@@ -1,0 +1,792 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Owner Dashboard | Book My Seat</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f6fb;
+            color: #263449;
+        }
+
+        /* ---------------- NAVBAR ---------------- */
+
+        .navbar {
+            background: #142d4e;
+            color: white;
+            padding: 12px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .brand {
+            font-size: 15px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .brand span {
+            color: #42c5b5;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: bold;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: #42c5b5;
+        }
+
+        .nav-links a.active {
+            color: #42c5b5;
+        }
+
+        .welcome {
+            font-size: 12px;
+            text-align: right;
+            white-space: nowrap;
+        }
+
+        .welcome small {
+            font-size: 10px;
+            color: #c5d2df;
+        }
+
+        .logout-btn {
+            background: #eaf2f8;
+            color: #142d4e;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: bold;
+            white-space: nowrap;
+            transition: 0.2s;
+        }
+
+        .logout-btn:hover {
+            background: #42c5b5;
+        }
+
+        /* ---------------- MAIN CONTAINER ---------------- */
+
+        .container {
+            width: 90%;
+            max-width: 1250px;
+            margin: 30px auto;
+        }
+
+        .page-heading {
+            margin-bottom: 25px;
+        }
+
+        .page-heading h1 {
+            font-size: 27px;
+            color: #142d4e;
+            margin-bottom: 7px;
+        }
+
+        .page-heading p {
+            color: #718096;
+            font-size: 14px;
+        }
+
+        .section-title {
+            font-size: 19px;
+            color: #142d4e;
+            margin: 30px 0 16px;
+        }
+
+        /* ---------------- STATISTICS ---------------- */
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 17px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 10px;
+            padding: 21px;
+            box-shadow: 0 3px 12px rgba(20, 45, 78, 0.06);
+            border-left: 4px solid #42c5b5;
+        }
+
+        .stat-card h3 {
+            color: #718096;
+            font-size: 13px;
+            font-weight: normal;
+            margin-bottom: 12px;
+        }
+
+        .stat-card .number {
+            font-size: 29px;
+            font-weight: bold;
+            color: #142d4e;
+        }
+
+        .stat-card .description {
+            color: #8a98a9;
+            font-size: 12px;
+            margin-top: 7px;
+        }
+
+        /* ---------------- PERCENTAGE CARDS ---------------- */
+
+        .percentage-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 17px;
+            margin-top: 18px;
+        }
+
+        .percentage-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(20, 45, 78, 0.06);
+        }
+
+        .percentage-heading {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 13px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .percentage-heading span:last-child {
+            color: #168b80;
+        }
+
+        .progress {
+            height: 9px;
+            background: #e8edf3;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #42b9aa;
+            border-radius: 20px;
+        }
+
+        /* ---------------- WORKSPACE MANAGEMENT ---------------- */
+
+        .management-card {
+            background: white;
+            padding: 25px;
+            max-width: 600px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(20, 45, 78, 0.06);
+            border-top: 3px solid #42c5b5;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .management-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 18px rgba(20, 45, 78, 0.10);
+        }
+
+        .management-card h3 {
+            color: #142d4e;
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .management-card p {
+            color: #718096;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .management-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 9px;
+            background: #e2f5f1;
+            color: #168b80;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 23px;
+            margin-bottom: 15px;
+        }
+
+        .manage-action-btn {
+            display: inline-block;
+            margin-top: 18px;
+            padding: 10px 17px;
+            background: #142d4e;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .manage-action-btn:hover {
+            background: #42b9aa;
+            color: #142d4e;
+        }
+
+        /* ---------------- PANEL AND TABLE ---------------- */
+
+        .panel {
+            background: white;
+            border-radius: 10px;
+            padding: 22px;
+            box-shadow: 0 3px 12px rgba(20, 45, 78, 0.06);
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 750px;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 14px 12px;
+            border-bottom: 1px solid #edf0f4;
+            font-size: 13px;
+        }
+
+        th {
+            color: #718096;
+            background: #f7f9fc;
+            font-weight: bold;
+        }
+
+        td {
+            color: #40516a;
+        }
+
+        .reference {
+            color: #168b80;
+            font-weight: bold;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .status-booked {
+            background: #e3f5ed;
+            color: #21845b;
+        }
+
+        .status-cancelled {
+            background: #fdeaea;
+            color: #c34b4b;
+        }
+
+        /* ---------------- BOOKING TREND ---------------- */
+
+        .trend-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 12px;
+            align-items: end;
+            min-height: 190px;
+            padding-top: 15px;
+        }
+
+        .trend-day {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: end;
+            height: 175px;
+        }
+
+        .trend-count {
+            font-size: 12px;
+            font-weight: bold;
+            color: #142d4e;
+            margin-bottom: 7px;
+        }
+
+        .trend-bar-area {
+            height: 115px;
+            width: 100%;
+            display: flex;
+            align-items: end;
+            justify-content: center;
+        }
+
+        .trend-bar {
+            width: 55%;
+            min-height: 3px;
+            background: #42b9aa;
+            border-radius: 5px 5px 0 0;
+        }
+
+        .trend-label {
+            color: #718096;
+            font-size: 11px;
+            margin-top: 9px;
+        }
+
+        /* ---------------- EMPTY MESSAGE AND FOOTER ---------------- */
+
+        .empty-message {
+            text-align: center;
+            color: #8794a5;
+            padding: 25px 10px;
+            font-size: 14px;
+        }
+
+        .footer {
+            text-align: center;
+            color: #8794a5;
+            font-size: 12px;
+            padding: 25px;
+            margin-top: 20px;
+        }
+
+        /* ---------------- RESPONSIVE DESIGN ---------------- */
+
+        @media (max-width: 950px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 650px) {
+            .navbar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .nav-right {
+                width: 100%;
+                flex-wrap: wrap;
+                justify-content: space-between;
+                gap: 15px;
+            }
+
+            .nav-links {
+                gap: 15px;
+            }
+
+            .container {
+                width: 94%;
+            }
+
+            .stats-grid,
+            .percentage-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .trend-grid {
+                gap: 5px;
+            }
+
+            .management-card {
+                max-width: 100%;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .nav-right {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .welcome {
+                text-align: left;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- ---------------- NAVBAR ---------------- -->
+
+    <header class="navbar">
+
+        <div class="brand">
+            Book <span>My Seat</span>
+        </div>
+
+        <div class="nav-right">
+
+            <nav class="nav-links">
+
+                <a href="{{ url_for('owner_dashboard') }}"
+                   class="active">
+                    Dashboard
+                </a>
+
+                <a href="{{ url_for('owner_workspaces') }}">
+                    My Workspaces
+                </a>
+
+            </nav>
+
+            <div class="welcome">
+                Welcome, {{ owner_name }}
+                <br>
+                <small>Workspace Owner</small>
+            </div>
+
+            <form action="{{ url_for('logout') }}" method="POST">
+
+                <input type="hidden"
+                       name="csrf_token"
+                       value="{{ csrf_token() }}">
+
+                <button type="submit" class="logout-btn">
+                    Logout
+                </button>
+
+            </form>
+
+        </div>
+
+    </header>
+
+    <!-- ---------------- DASHBOARD CONTENT ---------------- -->
+
+    <main class="container">
+
+        <section class="page-heading">
+
+            <h1>Owner Dashboard</h1>
+
+            <p>
+                Monitor your assigned workspaces, seat availability
+                and booking activity.
+            </p>
+
+        </section>
+
+        <!-- WORKSPACE OVERVIEW -->
+
+        <h2 class="section-title">Workspace Overview</h2>
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <h3>Assigned Workspaces</h3>
+                <div class="number">{{ total_workspaces }}</div>
+                <div class="description">Active assigned locations</div>
+            </div>
+
+            <div class="stat-card">
+                <h3>Total Active Seats</h3>
+                <div class="number">{{ total_seats }}</div>
+                <div class="description">Across your workspaces</div>
+            </div>
+
+            <div class="stat-card">
+                <h3>Available Seats</h3>
+                <div class="number">{{ available_seats }}</div>
+                <div class="description">Currently available</div>
+            </div>
+
+            <div class="stat-card">
+                <h3>Booked Seats</h3>
+                <div class="number">{{ booked_seats }}</div>
+                <div class="description">Currently booked</div>
+            </div>
+
+        </section>
+
+        <!-- WORKSPACE MANAGEMENT -->
+
+        <h2 class="section-title">Workspace Management</h2>
+
+        <section>
+
+            <div class="management-card">
+
+                <div class="management-icon">
+                    🏢
+                </div>
+
+                <h3>Manage My Workspaces</h3>
+
+                <p>
+                    Manage your assigned workspaces from one place.
+                    Add and update seats, configure booking time slots,
+                    and manage workspace availability.
+                </p>
+
+                <a href="{{ url_for('owner_workspaces') }}"
+                   class="manage-action-btn">
+
+                    Open My Workspaces →
+
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- BOOKING OVERVIEW -->
+
+        <h2 class="section-title">Booking Overview</h2>
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <h3>Total Bookings</h3>
+                <div class="number">{{ total_bookings }}</div>
+                <div class="description">All booking records</div>
+            </div>
+
+            <div class="stat-card">
+                <h3>Active Bookings</h3>
+                <div class="number">{{ active_bookings }}</div>
+                <div class="description">Currently booked</div>
+            </div>
+
+            <div class="stat-card">
+                <h3>Cancelled Bookings</h3>
+                <div class="number">{{ cancelled_bookings }}</div>
+                <div class="description">Cancelled reservations</div>
+            </div>
+
+            <div class="stat-card">
+                <h3>Seat Utilization</h3>
+                <div class="number">{{ booked_seat_percent }}%</div>
+                <div class="description">
+                    Currently booked seat percentage
+                </div>
+            </div>
+
+        </section>
+
+        <!-- SEAT PERCENTAGES -->
+
+        <section class="percentage-grid">
+
+            <div class="percentage-card">
+
+                <div class="percentage-heading">
+                    <span>Available Seat Percentage</span>
+                    <span>{{ seat_availability_percent }}%</span>
+                </div>
+
+                <div class="progress">
+                    <div class="progress-fill"
+                         style="width: {{ seat_availability_percent }}%;">
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="percentage-card">
+
+                <div class="percentage-heading">
+                    <span>Booked Seat Percentage</span>
+                    <span>{{ booked_seat_percent }}%</span>
+                </div>
+
+                <div class="progress">
+                    <div class="progress-fill"
+                         style="width: {{ booked_seat_percent }}%;">
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- RECENT BOOKINGS -->
+
+        <h2 class="section-title">Recent Bookings</h2>
+
+        <section class="panel">
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Booking Reference</th>
+                            <th>Customer</th>
+                            <th>Workspace</th>
+                            <th>Reservation Date</th>
+                            <th>Time Slot</th>
+                            <th>Seats</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for booking in recent_bookings %}
+
+                        <tr>
+
+                            <td class="reference">
+                                {{ booking.booking_reference }}
+                            </td>
+
+                            <td>
+                                {{ booking.user_name }}
+                            </td>
+
+                            <td>
+                                {{ booking.workspace_name }}
+                            </td>
+
+                            <td>
+                                {{ booking.reservation_date }}
+                            </td>
+
+                            <td>
+
+                                {% if booking.slot_number == 1 %}
+                                    9 AM - 12 PM
+
+                                {% elif booking.slot_number == 2 %}
+                                    12 PM - 3 PM
+
+                                {% elif booking.slot_number == 3 %}
+                                    3 PM - 6 PM
+
+                                {% else %}
+                                    -
+                                {% endif %}
+
+                            </td>
+
+                            <td>
+                                {{ booking.seat_numbers or '-' }}
+                            </td>
+
+                            <td>
+
+                                {% if booking.status == 'Cancelled' %}
+
+                                    <span class="status status-cancelled">
+                                        Cancelled
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="status status-booked">
+                                        {{ booking.status }}
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+                            <td colspan="7" class="empty-message">
+                                No bookings found for your assigned workspaces.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- 7-DAY BOOKING TREND -->
+
+        <h2 class="section-title">Last 7 Days Booking Trend</h2>
+
+        <section class="panel">
+
+            <div class="trend-grid">
+
+                {% for day in booking_trend %}
+
+                <div class="trend-day">
+
+                    <div class="trend-count">
+                        {{ day.count }}
+                    </div>
+
+                    <div class="trend-bar-area">
+
+                        <div class="trend-bar"
+                             style="height: {{ day.height }}%;">
+                        </div>
+
+                    </div>
+
+                    <div class="trend-label">
+                        {{ day.label }}
+                    </div>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- ---------------- FOOTER ---------------- -->
+
+    <footer class="footer">
+        Book My Seat | Workspace Owner Portal
+    </footer>
+
+</body>
+</html>

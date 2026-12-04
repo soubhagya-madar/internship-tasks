@@ -1,0 +1,841 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Manage My Workspace Seats | Book My Seat</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        .navbar {
+            background: #142d4e;
+            color: white;
+            padding: 15px 20px;
+        }
+
+        .navbar-inner {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .brand {
+            font-size: 23px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .brand span {
+            color: #60a5fa;
+        }
+
+        .navbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .navbar-actions a,
+        .logout-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            border: none;
+            padding: 10px 14px;
+            border-radius: 7px;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+            white-space: nowrap;
+        }
+
+        .dashboard-link {
+            background: #2563eb;
+        }
+
+        .dashboard-link:hover {
+            background: #1d4ed8;
+        }
+
+        .workspaces-link {
+            background: #315477;
+        }
+
+        .workspaces-link:hover {
+            background: #3d668e;
+        }
+
+        .logout-button {
+            background: #dc2626;
+        }
+
+        .logout-button:hover {
+            background: #b91c1c;
+        }
+
+        .container {
+            max-width: 1040px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .page-title {
+            margin-bottom: 25px;
+        }
+
+        .page-title h1 {
+            color: #17365d;
+            font-size: 27px;
+            margin-bottom: 8px;
+        }
+
+        .page-title p {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #17365d;
+            font-size: 19px;
+            margin-bottom: 8px;
+        }
+
+        .heading-icon {
+            width: 34px;
+            height: 34px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #eff6ff;
+            color: #2563eb;
+            border-radius: 8px;
+            font-size: 17px;
+            flex-shrink: 0;
+        }
+
+        .section-description {
+            color: #64748b;
+            font-size: 13px;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .workspace-info {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+        }
+
+        .workspace-info h2 {
+            font-size: 21px;
+            color: #17365d;
+            margin-bottom: 9px;
+            overflow-wrap: anywhere;
+        }
+
+        .workspace-info p {
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        .workspace-id {
+            color: #1e40af;
+            background: #eff6ff;
+            padding: 10px 14px;
+            border-radius: 7px;
+            font-size: 12px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .statistics {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 21px;
+            border: 1px solid #e2e8f0;
+            border-radius: 11px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+            border-bottom: 3px solid #2563eb;
+        }
+
+        .stat-card:nth-child(2) {
+            border-bottom-color: #16a34a;
+        }
+
+        .stat-card:nth-child(3) {
+            border-bottom-color: #dc2626;
+        }
+
+        .stat-label {
+            color: #64748b;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        .stat-value {
+            color: #17365d;
+            font-size: 27px;
+            font-weight: bold;
+        }
+
+        .add-section {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+        }
+
+        .add-form {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            max-width: 600px;
+        }
+
+        .add-form input {
+            width: 100%;
+            padding: 12px 13px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            font-size: 14px;
+            color: #1e293b;
+        }
+
+        .add-form input:focus,
+        .update-form input:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .add-btn {
+            background: #2563eb;
+            color: white;
+            padding: 13px 20px;
+            white-space: nowrap;
+        }
+
+        .add-btn:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+        }
+
+        .table-section {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+        }
+
+        .table-heading {
+            padding: 23px 25px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .table-heading h2 {
+            color: #17365d;
+            font-size: 19px;
+            margin-bottom: 7px;
+        }
+
+        .table-heading p {
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        thead {
+            background: #f8fafc;
+        }
+
+        th {
+            color: #475569;
+            font-size: 12px;
+            font-weight: bold;
+            text-align: left;
+            padding: 16px 20px;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 17px 20px;
+            border-top: 1px solid #edf0f5;
+            font-size: 13px;
+            color: #405168;
+        }
+
+        tbody tr {
+            transition: 0.2s;
+        }
+
+        tbody tr:hover {
+            background: #f8fafc;
+        }
+
+        .seat-number {
+            color: #17365d;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .available {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .booked {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .other {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .update-form {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            min-width: 190px;
+        }
+
+        .update-form input {
+            width: 100px;
+            padding: 9px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 12px;
+        }
+
+        .update-btn {
+            background: #eff6ff;
+            color: #1d4ed8;
+            padding: 10px 14px;
+            min-height: 38px;
+        }
+
+        .update-btn:hover {
+            background: #dbeafe;
+        }
+
+        .deactivate-btn {
+            background: #fee2e2;
+            color: #b91c1c;
+            padding: 10px 14px;
+            min-height: 38px;
+        }
+
+        .deactivate-btn:hover {
+            background: #b91c1c;
+            color: white;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 45px 20px;
+            background: #f8fafc;
+        }
+
+        .empty-icon {
+            font-size: 30px;
+            color: #2563eb;
+            margin-bottom: 12px;
+        }
+
+        .empty-state h3 {
+            color: #17365d;
+            margin-bottom: 9px;
+            font-size: 17px;
+        }
+
+        .empty-state p {
+            color: #64748b;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .footer {
+            text-align: center;
+            color: #64748b;
+            font-size: 12px;
+            padding: 25px;
+            margin-top: 35px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .flash-messages {
+            margin-bottom: 20px;
+        }
+
+        .flash-message {
+            padding: 12px 15px;
+            border-radius: 7px;
+            margin-bottom: 8px;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .flash-message.success {
+            background: #dcfce7;
+            color: #166534;
+            border: 1px solid #bbf7d0;
+        }
+
+        .flash-message.error {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fecaca;
+        }
+
+        @media (max-width: 700px) {
+            .statistics {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .navbar-inner {
+                flex-wrap: wrap;
+            }
+
+            .navbar-actions {
+                flex-wrap: wrap;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .navbar-inner {
+                gap: 12px;
+            }
+
+            .brand {
+                font-size: 20px;
+            }
+
+            .navbar-actions {
+                width: 100%;
+                justify-content: space-between;
+                gap: 7px;
+            }
+
+            .navbar-actions a,
+            .logout-button {
+                font-size: 11px;
+                padding: 9px 10px;
+            }
+
+            .container {
+                margin-top: 24px;
+                padding: 0 15px;
+            }
+
+            .page-title h1 {
+                font-size: 23px;
+            }
+
+            .workspace-info {
+                align-items: flex-start;
+                flex-direction: column;
+                padding: 19px;
+            }
+
+            .add-section {
+                padding: 19px;
+            }
+
+            .add-form {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .add-form button {
+                width: 100%;
+            }
+
+            .table-heading {
+                padding: 19px;
+            }
+        }
+
+        .navbar-actions a:focus-visible,
+        .logout-button:focus-visible,
+        .add-form input:focus-visible,
+        .add-btn:focus-visible,
+        .update-form input:focus-visible,
+        .update-btn:focus-visible,
+        .deactivate-btn:focus-visible {
+            outline: 3px solid #60a5fa;
+            outline-offset: 3px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+
+        <div class="navbar-inner">
+
+            <div class="brand">
+                Book <span>My</span> Seat
+            </div>
+
+            <div class="navbar-actions">
+
+                <a class="dashboard-link"
+                   href="{{ url_for('owner_dashboard') }}">
+                    ← Owner Dashboard
+                </a>
+
+                <a class="workspaces-link"
+                   href="{{ url_for('owner_workspaces') }}">
+                    My Workspaces
+                </a>
+
+                <form action="{{ url_for('logout') }}" method="POST">
+
+                    <input type="hidden"
+                           name="csrf_token"
+                           value="{{ csrf_token() }}">
+
+                    <button type="submit" class="logout-button">
+                        ↪ Logout
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+    <main class="container">
+
+        <!-- Flash Messages -->
+        <div class="flash-messages">
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% for category, message in messages %}
+
+                    <div class="flash-message {{ category }}">
+                        {{ message }}
+                    </div>
+
+                {% endfor %}
+            {% endwith %}
+
+        </div>
+
+        <!-- Page Heading -->
+        <div class="page-title">
+
+            <h1>Manage My Workspace Seats</h1>
+
+            <p>
+                Manage and monitor seats in your assigned workspace.
+            </p>
+
+        </div>
+
+        <!-- Workspace Information -->
+        <section class="workspace-info">
+
+            <div>
+
+                <h2>{{ workspace.workspace_name }}</h2>
+
+                <p>📍 {{ workspace.location }}</p>
+
+            </div>
+
+            <div class="workspace-id">
+                Workspace ID: {{ workspace.id }}
+            </div>
+
+        </section>
+
+        <!-- Statistics -->
+        <section class="statistics">
+
+            <div class="stat-card">
+
+                <p class="stat-label">Total Seats</p>
+
+                <h2 class="stat-value">
+                    {{ seats|length }}
+                </h2>
+
+            </div>
+
+            <div class="stat-card">
+
+                <p class="stat-label">Available Seats</p>
+
+                <h2 class="stat-value">
+                    {{ seats|selectattr('status', 'equalto', 'Available')|list|length }}
+                </h2>
+
+            </div>
+
+            <div class="stat-card">
+
+                <p class="stat-label">Booked Seats</p>
+
+                <h2 class="stat-value">
+                    {{ seats|selectattr('status', 'equalto', 'Booked')|list|length }}
+                </h2>
+
+            </div>
+
+        </section>
+
+        <!-- Add New Seat -->
+        <section class="add-section">
+
+            <h2 class="section-heading">
+                <span class="heading-icon">＋</span>
+                Add New Seat
+            </h2>
+
+            <p class="section-description">
+                Enter a seat number to add it to this workspace.
+            </p>
+
+            <form class="add-form"
+                  method="POST"
+                  action="{{ url_for('owner_seats', workspace_id=workspace.id) }}">
+
+                <input type="hidden"
+                       name="csrf_token"
+                       value="{{ csrf_token() }}">
+
+                <input type="text"
+                       name="seat_number"
+                       placeholder="Example: A6"
+                       maxlength="20"
+                       required>
+
+                <button type="submit" class="add-btn">
+                    + Add Seat
+                </button>
+
+            </form>
+
+        </section>
+
+        <!-- Existing Seats Table -->
+        <section class="table-section">
+
+            <div class="table-heading">
+
+                <h2>Seat Management</h2>
+
+                <p>View, update and deactivate seats in this workspace.</p>
+
+            </div>
+
+            {% if seats %}
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>Seat Number</th>
+                                <th>Status</th>
+                                <th>Update Seat</th>
+                                <th>Action</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            {% for seat in seats %}
+
+                                <tr>
+
+                                    <td class="seat-number">
+                                        {{ seat.seat_number }}
+                                    </td>
+
+                                    <td>
+
+                                        {% if seat.status == 'Available' %}
+
+                                            <span class="status available">
+                                                Available
+                                            </span>
+
+                                        {% elif seat.status == 'Booked' %}
+
+                                            <span class="status booked">
+                                                Booked
+                                            </span>
+
+                                        {% else %}
+
+                                            <span class="status other">
+                                                {{ seat.status }}
+                                            </span>
+
+                                        {% endif %}
+
+                                    </td>
+
+                                    <td>
+
+                                        <form class="update-form"
+                                              method="POST"
+                                              action="{{ url_for('owner_update_seat', seat_id=seat.id) }}">
+
+                                            <input type="hidden"
+                                                   name="csrf_token"
+                                                   value="{{ csrf_token() }}">
+
+                                            <input type="text"
+                                                   name="seat_number"
+                                                   value="{{ seat.seat_number }}"
+                                                   maxlength="20"
+                                                   required
+                                                   {% if seat.status == 'Booked' %}disabled{% endif %}>
+
+                                            <button type="submit"
+                                                    class="update-btn"
+                                                    {% if seat.status == 'Booked' %}disabled{% endif %}>
+                                                Update
+                                            </button>
+
+                                        </form>
+
+                                    </td>
+
+                                    <td>
+
+                                        <form method="POST"
+                                              action="{{ url_for('owner_deactivate_seat', seat_id=seat.id) }}"
+                                              onsubmit="return confirm('Are you sure you want to deactivate this seat?');">
+
+                                            <input type="hidden"
+                                                   name="csrf_token"
+                                                   value="{{ csrf_token() }}">
+
+                                            <button type="submit"
+                                                    class="deactivate-btn"
+                                                    {% if seat.status == 'Booked' %}disabled{% endif %}>
+                                                Deactivate
+                                            </button>
+
+                                        </form>
+
+                                    </td>
+
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            {% else %}
+
+                <div class="empty-state">
+
+                    <div class="empty-icon">▦</div>
+
+                    <h3>No Seats Found</h3>
+
+                    <p>
+                        There are currently no active seats in this workspace.
+                        Add a new seat to get started.
+                    </p>
+
+                </div>
+
+            {% endif %}
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        © 2026 Book My Seat. All rights reserved.
+    </footer>
+
+</body>
+</html>

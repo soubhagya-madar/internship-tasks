@@ -1,0 +1,929 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Manage Time Slots | Book My Seat</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f6fb;
+            color: #263449;
+        }
+
+        .navbar {
+            background: #142d4e;
+            color: white;
+            padding: 17px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .brand {
+            font-size: 21px;
+            font-weight: bold;
+        }
+
+        .brand span {
+            color: #42c5b5;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .nav-links a:hover {
+            color: #42c5b5;
+        }
+
+        .logout-btn {
+            background: #eaf2f8;
+            color: #142d4e;
+            border: none;
+            padding: 9px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1150px;
+            margin: 32px auto;
+        }
+
+        .heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .heading h1 {
+            color: #142d4e;
+            font-size: 26px;
+            margin-bottom: 8px;
+        }
+
+        .heading p {
+            color: #718096;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .back-btn {
+            display: inline-block;
+            background: #e4edf5;
+            color: #142d4e;
+            padding: 10px 15px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .back-btn:hover {
+            background: #d5e3ef;
+        }
+
+        .workspace-info {
+            background: white;
+            border-left: 4px solid #42c5b5;
+            border-radius: 8px;
+            padding: 17px 20px;
+            margin-bottom: 22px;
+            box-shadow: 0 3px 13px rgba(20, 45, 78, 0.05);
+        }
+
+        .workspace-info h2 {
+            color: #142d4e;
+            font-size: 17px;
+            margin-bottom: 6px;
+        }
+
+        .workspace-info p {
+            color: #718096;
+            font-size: 13px;
+        }
+
+        .flash-message {
+            padding: 13px 16px;
+            margin-bottom: 18px;
+            border-radius: 7px;
+            font-size: 13px;
+        }
+
+        .flash-message.success {
+            background: #e3f5ed;
+            color: #21845b;
+        }
+
+        .flash-message.error {
+            background: #fdeaea;
+            color: #bd3b3b;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 22px;
+            align-items: start;
+        }
+
+        .panel {
+            background: white;
+            border-radius: 10px;
+            padding: 23px;
+            box-shadow: 0 3px 13px rgba(20, 45, 78, 0.06);
+        }
+
+        .panel h2 {
+            color: #142d4e;
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .panel-subtitle {
+            color: #718096;
+            font-size: 12px;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: bold;
+            color: #35465e;
+            margin-bottom: 7px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 11px 12px;
+            border: 1px solid #dce4ed;
+            border-radius: 6px;
+            font-size: 13px;
+            outline: none;
+            background: white;
+        }
+
+        .form-group input:focus {
+            border-color: #42b9aa;
+            box-shadow: 0 0 0 2px rgba(66, 197, 181, 0.12);
+        }
+
+        .add-btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            background: #142d4e;
+            color: white;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .add-btn:hover {
+            background: #42b9aa;
+            color: #142d4e;
+        }
+
+        .time-slots-panel {
+            overflow: hidden;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 570px;
+        }
+
+        th {
+            background: #f3f7fa;
+            color: #53657b;
+            font-size: 11px;
+            text-align: left;
+            padding: 13px 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        td {
+            padding: 15px 10px;
+            border-bottom: 1px solid #edf0f4;
+            font-size: 12px;
+            color: #35465e;
+            vertical-align: middle;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .slot-name {
+            font-weight: bold;
+            color: #142d4e;
+            font-size: 13px;
+        }
+
+        .time-value {
+            color: #53657b;
+            white-space: nowrap;
+        }
+
+        .booking-count {
+            background: #eaf2f8;
+            color: #142d4e;
+            padding: 5px 9px;
+            border-radius: 15px;
+            font-size: 11px;
+            font-weight: bold;
+            display: inline-block;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 5px 9px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: bold;
+        }
+
+        .status.active {
+            background: #e3f5ed;
+            color: #21845b;
+        }
+
+        .status.inactive {
+            background: #fdeaea;
+            color: #bd3b3b;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+        }
+
+        .action-btn {
+            border: none;
+            padding: 7px 9px;
+            border-radius: 5px;
+            font-size: 11px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .edit-btn {
+            background: #e5effb;
+            color: #245b91;
+        }
+
+        .toggle-btn {
+            background: #fff1df;
+            color: #a66b16;
+        }
+
+        .edit-btn:hover {
+            background: #cfe2f6;
+        }
+
+        .toggle-btn:hover {
+            background: #ffe3bd;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 35px 15px;
+            color: #718096;
+            font-size: 13px;
+        }
+
+        .empty-state strong {
+            display: block;
+            color: #142d4e;
+            font-size: 15px;
+            margin-bottom: 8px;
+        }
+
+        .info-note {
+            background: #f0f6fb;
+            border: 1px solid #dce9f3;
+            color: #53657b;
+            padding: 13px;
+            border-radius: 7px;
+            font-size: 11px;
+            line-height: 1.6;
+            margin-top: 20px;
+        }
+
+        .footer {
+            text-align: center;
+            color: #8794a5;
+            padding: 25px;
+            font-size: 12px;
+        }
+
+        /* EDIT MODAL */
+
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(12, 27, 45, 0.55);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            width: 100%;
+            max-width: 430px;
+            border-radius: 11px;
+            padding: 25px;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal-content h2 {
+            color: #142d4e;
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+
+        .modal-content p {
+            color: #718096;
+            font-size: 12px;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 18px;
+        }
+
+        .cancel-btn {
+            flex: 1;
+            background: #eaf0f5;
+            color: #35465e;
+            border: none;
+            border-radius: 6px;
+            padding: 11px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .save-btn {
+            flex: 1;
+            background: #142d4e;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 11px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        @media (max-width: 900px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .navbar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .nav-links {
+                width: 100%;
+                justify-content: space-between;
+                flex-wrap: wrap;
+            }
+
+            .container {
+                width: 94%;
+            }
+
+            .heading {
+                flex-direction: column;
+            }
+
+            .panel {
+                padding: 17px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <header class="navbar">
+
+        <div class="brand">
+            Book <span>My Seat</span>
+        </div>
+
+        <nav class="nav-links">
+
+            <a href="{{ url_for('owner_dashboard') }}">
+                Dashboard
+            </a>
+
+            <a href="{{ url_for('owner_workspaces') }}">
+                My Workspaces
+            </a>
+
+            <span>Welcome, {{ owner_name }}</span>
+
+            <form action="{{ url_for('logout') }}" method="POST">
+
+                <input type="hidden"
+                       name="csrf_token"
+                       value="{{ csrf_token() }}">
+
+                <button type="submit" class="logout-btn">
+                    Logout
+                </button>
+
+            </form>
+
+        </nav>
+
+    </header>
+
+
+    <main class="container">
+
+        <!-- PAGE HEADING -->
+
+        <section class="heading">
+
+            <div>
+                <h1>Manage Time Slots</h1>
+
+                <p>
+                    Create and manage booking time slots for your workspace.
+                </p>
+            </div>
+
+            <a href="{{ url_for('owner_workspaces') }}"
+               class="back-btn">
+                ← Back to My Workspaces
+            </a>
+
+        </section>
+
+
+        <!-- WORKSPACE DETAILS -->
+
+        <section class="workspace-info">
+
+            <h2>{{ workspace.workspace_name }}</h2>
+
+            <p>
+                <strong>Location:</strong> {{ workspace.location }}
+            </p>
+
+        </section>
+
+
+        <!-- FLASH MESSAGES -->
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+
+            {% if messages %}
+
+                {% for category, message in messages %}
+
+                    <div class="flash-message {{ category }}">
+                        {{ message }}
+                    </div>
+
+                {% endfor %}
+
+            {% endif %}
+
+        {% endwith %}
+
+
+        <section class="content-grid">
+
+            <!-- ADD TIME SLOT FORM -->
+
+            <div class="panel">
+
+                <h2>Add New Time Slot</h2>
+
+                <p class="panel-subtitle">
+                    Define a new booking period for this workspace.
+                </p>
+
+                <form method="POST"
+                      action="{{ url_for('owner_time_slots', workspace_id=workspace.id) }}">
+
+                    <input type="hidden"
+                           name="csrf_token"
+                           value="{{ csrf_token() }}">
+
+                    <input type="hidden"
+                           name="action"
+                           value="add">
+
+                    <div class="form-group">
+
+                        <label for="slot_name">
+                            Slot Name
+                        </label>
+
+                        <input type="text"
+                               id="slot_name"
+                               name="slot_name"
+                               placeholder="Example: Morning Session"
+                               maxlength="50"
+                               required>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="start_time">
+                            Start Time
+                        </label>
+
+                        <input type="time"
+                               id="start_time"
+                               name="start_time"
+                               required>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="end_time">
+                            End Time
+                        </label>
+
+                        <input type="time"
+                               id="end_time"
+                               name="end_time"
+                               required>
+
+                    </div>
+
+
+                    <button type="submit" class="add-btn">
+                        + Add Time Slot
+                    </button>
+
+                </form>
+
+
+                <div class="info-note">
+                    <strong>Note:</strong>
+                    Time slots belonging to the same workspace cannot overlap.
+                    Existing booking history is protected.
+                </div>
+
+            </div>
+
+
+            <!-- EXISTING TIME SLOTS -->
+
+            <div class="panel time-slots-panel">
+
+                <h2>Existing Time Slots</h2>
+
+                <p class="panel-subtitle">
+                    View, edit and control the availability of your time slots.
+                </p>
+
+
+                {% if time_slots %}
+
+                    <div class="table-wrapper">
+
+                        <table>
+
+                            <thead>
+
+                                <tr>
+                                    <th>Slot Details</th>
+                                    <th>Time</th>
+                                    <th>Bookings</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody>
+
+                                {% for slot in time_slots %}
+
+                                    <tr>
+
+                                        <td>
+                                            <span class="slot-name">
+                                                {{ slot.slot_name }}
+                                            </span>
+                                        </td>
+
+                                        <td class="time-value">
+                                            {{ slot.start_time }} – {{ slot.end_time }}
+                                        </td>
+
+                                        <td>
+                                            <span class="booking-count">
+                                                {{ slot.booking_count }}
+                                            </span>
+                                        </td>
+
+                                        <td>
+
+                                            {% if slot.is_active == 1 %}
+
+                                                <span class="status active">
+                                                    Active
+                                                </span>
+
+                                            {% else %}
+
+                                                <span class="status inactive">
+                                                    Inactive
+                                                </span>
+
+                                            {% endif %}
+
+                                        </td>
+
+                                        <td>
+
+                                            <div class="action-buttons">
+
+                                                {% if slot.booking_count == 0 %}
+
+                                                    <button type="button"
+                                                            class="action-btn edit-btn"
+                                                            onclick="openEditModal(
+                                                                '{{ slot.id }}',
+                                                                '{{ slot.slot_name|e }}',
+                                                                '{{ slot.start_time }}',
+                                                                '{{ slot.end_time }}'
+                                                            )">
+                                                        Edit
+                                                    </button>
+
+                                                {% endif %}
+
+
+                                                <form method="POST"
+                                                      action="{{ url_for('owner_time_slots', workspace_id=workspace.id) }}"
+                                                      onsubmit="return confirm('Are you sure you want to change this slot status?');">
+
+                                                    <input type="hidden"
+                                                           name="csrf_token"
+                                                           value="{{ csrf_token() }}">
+
+                                                    <input type="hidden"
+                                                           name="action"
+                                                           value="toggle">
+
+                                                    <input type="hidden"
+                                                           name="slot_id"
+                                                           value="{{ slot.id }}">
+
+                                                    {% if slot.is_active == 1 %}
+
+                                                        <button type="submit"
+                                                                class="action-btn toggle-btn">
+                                                            Deactivate
+                                                        </button>
+
+                                                    {% else %}
+
+                                                        <button type="submit"
+                                                                class="action-btn toggle-btn">
+                                                            Activate
+                                                        </button>
+
+                                                    {% endif %}
+
+                                                </form>
+
+                                            </div>
+
+                                        </td>
+
+                                    </tr>
+
+                                {% endfor %}
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                {% else %}
+
+                    <div class="empty-state">
+
+                        <strong>No Time Slots Available</strong>
+
+                        Create your first time slot using the form.
+
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- EDIT TIME SLOT MODAL -->
+
+    <div class="modal" id="editModal">
+
+        <div class="modal-content">
+
+            <h2>Edit Time Slot</h2>
+
+            <p>
+                Update the slot details. Slots with booking history cannot be edited.
+            </p>
+
+            <form method="POST"
+                  action="{{ url_for('owner_time_slots', workspace_id=workspace.id) }}">
+
+                <input type="hidden"
+                       name="csrf_token"
+                       value="{{ csrf_token() }}">
+
+                <input type="hidden"
+                       name="action"
+                       value="update">
+
+                <input type="hidden"
+                       name="slot_id"
+                       id="edit_slot_id">
+
+
+                <div class="form-group">
+
+                    <label for="edit_slot_name">
+                        Slot Name
+                    </label>
+
+                    <input type="text"
+                           id="edit_slot_name"
+                           name="slot_name"
+                           maxlength="50"
+                           required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="edit_start_time">
+                        Start Time
+                    </label>
+
+                    <input type="time"
+                           id="edit_start_time"
+                           name="start_time"
+                           required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="edit_end_time">
+                        End Time
+                    </label>
+
+                    <input type="time"
+                           id="edit_end_time"
+                           name="end_time"
+                           required>
+
+                </div>
+
+
+                <div class="modal-actions">
+
+                    <button type="button"
+                            class="cancel-btn"
+                            onclick="closeEditModal()">
+                        Cancel
+                    </button>
+
+                    <button type="submit" class="save-btn">
+                        Save Changes
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <footer class="footer">
+        Book My Seat | Workspace Owner Portal
+    </footer>
+
+
+    <script>
+
+        function openEditModal(id, name, start, end) {
+
+            document.getElementById("edit_slot_id").value = id;
+
+            document.getElementById("edit_slot_name").value = name;
+
+            document.getElementById("edit_start_time").value = start;
+
+            document.getElementById("edit_end_time").value = end;
+
+            document.getElementById("editModal").classList.add("show");
+
+        }
+
+
+        function closeEditModal() {
+
+            document.getElementById("editModal").classList.remove("show");
+
+        }
+
+
+        document.getElementById("editModal").addEventListener(
+            "click",
+            function(event) {
+
+                if (event.target === this) {
+                    closeEditModal();
+                }
+
+            }
+        );
+
+    </script>
+
+</body>
+
+</html>
