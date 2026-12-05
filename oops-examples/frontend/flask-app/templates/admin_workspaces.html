@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -268,6 +269,27 @@
             overflow-wrap: anywhere;
         }
 
+        /* Workspace Owner Status */
+        .owner-status {
+            margin: 12px 0 0 46px;
+            padding: 9px 12px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: bold;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        .owner-assigned {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .owner-available {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
         /* Workspace details */
         .workspace-content {
             padding: 20px;
@@ -300,11 +322,12 @@
 
         /* Card actions */
         .card-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 12px;
-}
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
         .action-button {
             display: inline-flex;
             align-items: center;
@@ -456,6 +479,10 @@
             .add-button {
                 width: 100%;
             }
+
+            .owner-status {
+                margin-left: 0;
+            }
         }
 
         @media (max-width: 350px) {
@@ -463,16 +490,17 @@
                 flex-wrap: wrap;
             }
         }
+
         /* Keyboard Focus */
-.navbar-actions a:focus-visible,
-.logout-button:focus-visible,
-.form-group input:focus-visible,
-.add-button:focus-visible,
-.workspace-content input:focus-visible,
-.action-button:focus-visible {
-    outline: 3px solid #60a5fa;
-    outline-offset: 3px;
-}
+        .navbar-actions a:focus-visible,
+        .logout-button:focus-visible,
+        .form-group input:focus-visible,
+        .add-button:focus-visible,
+        .workspace-content input:focus-visible,
+        .action-button:focus-visible {
+            outline: 3px solid #60a5fa;
+            outline-offset: 3px;
+        }
     </style>
 </head>
 
@@ -518,7 +546,10 @@
 
             <h1>Manage Workspaces</h1>
 
-            <p>Add new workspaces, update details and manage workspace seats.</p>
+            <p>
+                Add new workspaces, update details, manage workspace seats
+                and view owner assignments.
+            </p>
 
         </div>
 
@@ -604,6 +635,22 @@
                                 <p class="workspace-location">
                                     📍 {{ workspace.location }}
                                 </p>
+
+                                <!-- Owner Assignment Status -->
+                                {% if workspace.assigned_owner %}
+
+                                    <div class="owner-status owner-assigned">
+                                        Assigned Owner:
+                                        {{ workspace.assigned_owner }}
+                                    </div>
+
+                                {% else %}
+
+                                    <div class="owner-status owner-available">
+                                        Available - No Owner Assigned
+                                    </div>
+
+                                {% endif %}
 
                             </div>
 

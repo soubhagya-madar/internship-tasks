@@ -1,0 +1,421 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>User Login | Book My Seat</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+
+            background:
+                linear-gradient(
+                    rgba(241, 245, 249, 0.25),
+                    rgba(241, 245, 249, 0.25)
+                ),
+                url("{{ url_for('static', filename='images/workspace-bg.png.png') }}");
+
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
+
+        /* Login Container */
+        .login-container {
+            display: flex;
+            width: 850px;
+            max-width: 100%;
+            min-height: 480px;
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 15px 45px rgba(15, 23, 42, 0.25);
+        }
+
+        /* Left Branding Section */
+        .login-left {
+            width: 45%;
+            background: linear-gradient(145deg, #17365d, #102b4c);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .brand-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+            line-height: 1;
+        }
+
+        .login-left h1 {
+            font-size: 32px;
+            margin-bottom: 0;
+            letter-spacing: 0.5px;
+        }
+
+        .login-left h1 span {
+            color: #60a5fa;
+        }
+
+        .brand-line {
+            width: 65px;
+            height: 4px;
+            background: #60a5fa;
+            border-radius: 5px;
+            margin-top: 22px;
+        }
+
+        /* Right Section */
+        .login-right {
+            width: 55%;
+            padding: 55px 45px;
+        }
+
+        .login-right h2 {
+            color: #17365d;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #64748b;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        /* Form */
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #334155;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        /* Input with Icons */
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #64748b;
+            font-size: 17px;
+            pointer-events: none;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 13px 13px 13px 42px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+            background: #ffffff;
+            transition: 0.2s;
+        }
+
+        .form-group input:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+        }
+
+        /* Show Password */
+        .password-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 10px;
+            font-size: 13px;
+            color: #64748b;
+        }
+
+        .password-option input {
+            width: auto;
+            cursor: pointer;
+        }
+
+        .password-option label {
+            margin-bottom: 0;
+            font-weight: normal;
+            cursor: pointer;
+        }
+
+        /* Login Button */
+        .login-button {
+            width: 100%;
+            padding: 14px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            margin-top: 5px;
+        }
+
+        .login-button:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(37, 99, 235, 0.25);
+        }
+
+        .login-button:active {
+            transform: translateY(0);
+        }
+
+        /* Register Link */
+        .register-link {
+            text-align: center;
+            margin-top: 25px;
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .register-link a {
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .register-link a:hover {
+            text-decoration: underline;
+        }
+
+        /* Flash Messages */
+        .flash-message {
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 18px;
+            font-size: 14px;
+        }
+
+        .flash-message.success {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .flash-message.error {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 650px) {
+
+            body {
+                background-attachment: scroll;
+            }
+
+            .login-container {
+                flex-direction: column;
+            }
+
+            .login-left,
+            .login-right {
+                width: 100%;
+            }
+
+            .login-left {
+                padding: 30px;
+            }
+
+            .login-left h1 {
+                font-size: 26px;
+            }
+
+            .brand-icon {
+                font-size: 38px;
+                margin-bottom: 12px;
+            }
+
+            .brand-line {
+                margin-top: 15px;
+            }
+
+            .login-right {
+                padding: 35px 25px;
+            }
+        }
+
+        /* Keyboard Focus */
+        .form-group input:focus-visible,
+        .password-option input:focus-visible,
+        .login-button:focus-visible,
+        .register-link a:focus-visible {
+            outline: 3px solid #60a5fa;
+            outline-offset: 3px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-container">
+
+        <!-- Left Side -->
+        <div class="login-left">
+
+            <div class="brand-icon">♧</div>
+
+            <h1>Book <span>My</span> Seat</h1>
+
+            <div class="brand-line"></div>
+
+        </div>
+
+        <!-- Right Side -->
+        <div class="login-right">
+
+            <h2>Welcome Back!</h2>
+
+            <p class="subtitle">
+                Login to your account to book your workspace.
+            </p>
+
+            <!-- Flash Messages -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="flash-message {{ category }}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <!-- User Login Form -->
+            <form action="{{ url_for('user_login') }}" method="POST">
+
+                <input
+                    type="hidden"
+                    name="csrf_token"
+                    value="{{ csrf_token() }}"
+                >
+
+                <div class="form-group">
+
+                    <label for="email">Email Address</label>
+
+                    <div class="input-wrapper">
+
+                        <span class="input-icon">✉</span>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="example@gmail.com"
+                            autocomplete="email"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="password">Password</label>
+
+                    <div class="input-wrapper">
+
+                        <span class="input-icon">🔒</span>
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="password-option">
+
+                        <input
+                            type="checkbox"
+                            id="showPassword"
+                            onclick="togglePassword()"
+                        >
+
+                        <label for="showPassword">
+                            Show password
+                        </label>
+
+                    </div>
+
+                </div>
+
+                <button type="submit" class="login-button">
+                    Login
+                </button>
+
+            </form>
+
+            <!-- Register Link -->
+            <p class="register-link">
+
+                Don't have an account?
+
+                <a href="{{ url_for('register') }}">
+                    Create an account
+                </a>
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- Show Password Script -->
+    <script>
+
+        function togglePassword() {
+
+            const password =
+                document.getElementById("password");
+
+            if (password.type === "password") {
+                password.type = "text";
+            } else {
+                password.type = "password";
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>

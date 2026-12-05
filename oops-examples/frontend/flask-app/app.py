@@ -148,6 +148,25 @@ def create_table():
             )
         """)
 
+        # ---------------- OPERATOR APPLICATIONS ----------------
+
+        cursor.execute("""
+            CREATE TABLE IF NOT EXISTS owner_applications (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                name TEXT NOT NULL,
+                email TEXT NOT NULL UNIQUE,
+                phone TEXT NOT NULL,
+                password TEXT NOT NULL,
+                status TEXT NOT NULL DEFAULT 'Pending',
+                reviewed_by INTEGER,
+                reviewed_at TEXT,
+                created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+                FOREIGN KEY (reviewed_by) REFERENCES users(id)
+            )
+        """)
+
+
         # ---------------- SEATS ----------------
 
         cursor.execute("""
@@ -306,6 +325,12 @@ def create_table():
                   OR slot_end_time IS NULL
               )
         """)
+        # ---------------- ONE OWNER PER WORKSPACE ----------------
+
+        cursor.execute("""
+    CREATE UNIQUE INDEX IF NOT EXISTS unique_workspace_owner
+    ON workspace_owners(workspace_id)
+""")
 
         # ---------------- UNIQUE WORKSPACE SEAT ----------------
 
@@ -661,6 +686,95 @@ def owner_login():
         return redirect(url_for("owner_dashboard"))
 
     return render_template("owner_login.html")
+
+# ---------------- OPERATOR REGISTRATION ----------------
+
+@app.route("/operator-register", methods=["GET", "POST"])
+def operator_register():
+
+    if request.method == "POST":
+
+        name = request.form.get("name", "").strip()
+        email = request.form.get("email", "").strip().lower()
+        phone = request.form.get("phone", "").strip()
+        password = request.form.get("password", "")
+        confirm_password = request.form.get("confirm_password", "")
+
+        # ---------------- VALIDATION ----------------
+
+        if not all([name, email, phone, password, confirm_password]):
+            flash("Please fill in all fields.", "error")
+            return render_template("operator_register.html")
+
+        if password != confirm_password:
+            flash("Passwords do not match.", "error")
+            return render_template("operator_register.html")
+
+        if len(password) < 6:
+            flash("Password must contain at least 6 characters.", "error")
+            return render_template("operator_register.html")
+
+        # ---------------- SAVE APPLICATION ----------------
+
+        conn = connect_db()
+
+        try:
+
+            existing_user = conn.execute("""
+                SELECT id
+                FROM users
+                WHERE LOWER(email) = ?
+            """, (email,)).fetchone()
+
+            existing_application = conn.execute("""
+                SELECT id
+                FROM owner_applications
+                WHERE LOWER(email) = ?
+            """, (email,)).fetchone()
+
+            if existing_user or existing_application:
+                flash("This email is already registered or an application already exists.", "error")
+                return render_template("operator_register.html")
+
+            hashed_password = generate_password_hash(password)
+
+            conn.execute("""
+                INSERT INTO owner_applications (
+                    name,
+                    email,
+                    phone,
+                    password,
+                    status
+                )
+                VALUES (?, ?, ?, ?, 'Pending')
+            """, (
+                name,
+                email,
+                phone,
+                hashed_password
+            ))
+
+            conn.commit()
+
+            flash(
+                "Registration submitted successfully. Please wait for Admin approval.",
+                "success"
+            )
+
+            return redirect(url_for("owner_login"))
+
+        except sqlite3.Error:
+
+            conn.rollback()
+            logging.exception("Operator registration database error")
+
+            flash("Unable to submit registration. Please try again.", "error")
+
+        finally:
+            conn.close()
+
+    return render_template("operator_register.html")
+
 
 
 # ---------------- OWNER DASHBOARD ----------------
@@ -5261,133 +5375,227 @@ def toggle_user_status(user_id):
         url_for("view_user", user_id=user_id)
     )
 
+# ---------------- ADMIN REVIEW OPERATOR APPLICATIONS ----------------
+
+@app.route("/admin/operator-applications", methods=["GET", "POST"])
+@admin_required
+def admin_operator_applications():
+
+    conn = connect_db()
+
+    try:
+
+        if request.method == "POST":
+
+            application_id = request.form.get("application_id", "").strip()
+            action = request.form.get("action", "").strip()
+
+            if not application_id.isdigit():
+                flash("Invalid application.", "error")
+                return redirect(url_for("admin_operator_applications"))
+
+            application_id = int(application_id)
+
+            application = conn.execute("""
+                SELECT *
+                FROM owner_applications
+                WHERE id = ?
+                AND status = 'Pending'
+            """, (application_id,)).fetchone()
+
+            if not application:
+                flash("Pending application not found.", "error")
+                return redirect(url_for("admin_operator_applications"))
+
+            # ---------------- REJECT APPLICATION ----------------
+
+            if action == "reject":
+
+                conn.execute("""
+                    UPDATE owner_applications
+                    SET status = 'Rejected',
+                        reviewed_by = ?,
+                        reviewed_at = CURRENT_TIMESTAMP
+                    WHERE id = ?
+                    AND status = 'Pending'
+                """, (session["user_id"], application_id))
+
+                conn.commit()
+
+                flash("Operator application rejected.", "success")
+
+                return redirect(url_for("admin_operator_applications"))
+
+            # ---------------- APPROVE APPLICATION ----------------
+
+            elif action == "approve":
+
+                workspace_id = request.form.get("workspace_id", "").strip()
+
+                if not workspace_id.isdigit():
+                    flash("Please select a valid workspace.", "error")
+                    return redirect(url_for("admin_operator_applications"))
+
+                workspace_id = int(workspace_id)
+
+                existing_user = conn.execute("""
+                    SELECT id
+                    FROM users
+                    WHERE LOWER(email) = LOWER(?)
+                """, (application["email"],)).fetchone()
+
+                if existing_user:
+                    flash(
+                        "This operator email is already registered. "
+                        "Please check the existing owner account.",
+                        "error"
+                    )
+                    return redirect(url_for("admin_operator_applications"))
+
+                # Check workspace availability
+
+                available_workspace = conn.execute("""
+                    SELECT w.id
+                    FROM workspaces w
+                    WHERE w.id = ?
+                    AND w.is_active = 1
+                    AND NOT EXISTS (
+                        SELECT 1
+                        FROM workspace_owners wo
+                        WHERE wo.workspace_id = w.id
+                    )
+                """, (workspace_id,)).fetchone()
+
+                if not available_workspace:
+                    flash(
+                        "This workspace is already assigned or inactive. "
+                        "Please select another workspace.",
+                        "error"
+                    )
+                    return redirect(url_for("admin_operator_applications"))
+
+                try:
+
+                    # Create approved owner account
+
+                    cursor = conn.execute("""
+                        INSERT INTO users (
+                            name,
+                            email,
+                            password,
+                            role,
+                            is_active
+                        )
+                        VALUES (?, ?, ?, 'owner', 1)
+                    """, (
+                        application["name"],
+                        application["email"],
+                        application["password"]
+                    ))
+
+                    owner_id = cursor.lastrowid
+
+                    # Assign selected workspace
+
+                    conn.execute("""
+                        INSERT INTO workspace_owners (
+                            owner_id,
+                            workspace_id
+                        )
+                        VALUES (?, ?)
+                    """, (owner_id, workspace_id))
+
+                    # Update application status
+
+                    conn.execute("""
+                        UPDATE owner_applications
+                        SET status = 'Approved',
+                            reviewed_by = ?,
+                            reviewed_at = CURRENT_TIMESTAMP
+                        WHERE id = ?
+                        AND status = 'Pending'
+                    """, (session["user_id"], application_id))
+
+                    conn.commit()
+
+                    flash(
+                        "Operator approved and workspace assigned successfully.",
+                        "success"
+                    )
+
+                except sqlite3.Error:
+
+                    conn.rollback()
+                    logging.exception("Operator approval error")
+
+                    flash(
+                        "Unable to approve operator. Please try again.",
+                        "error"
+                    )
+
+                return redirect(url_for("admin_operator_applications"))
+
+            else:
+
+                flash("Invalid application action.", "error")
+                return redirect(url_for("admin_operator_applications"))
+
+        # ---------------- GET PENDING APPLICATIONS ----------------
+
+        applications = conn.execute("""
+            SELECT *
+            FROM owner_applications
+            WHERE status = 'Pending'
+            ORDER BY created_at ASC
+        """).fetchall()
+
+        # ---------------- GET AVAILABLE WORKSPACES ----------------
+
+        available_workspaces = conn.execute("""
+            SELECT
+                w.id,
+                w.workspace_name,
+                w.location
+            FROM workspaces w
+            WHERE w.is_active = 1
+            AND NOT EXISTS (
+                SELECT 1
+                FROM workspace_owners wo
+                WHERE wo.workspace_id = w.id
+            )
+            ORDER BY w.workspace_name ASC
+        """).fetchall()
+
+    except sqlite3.Error:
+
+        conn.rollback()
+        logging.exception("Admin operator applications error")
+
+        flash("Unable to load operator applications.", "error")
+
+        return redirect(url_for("admin_dashboard"))
+
+    finally:
+        conn.close()
+
+    return render_template(
+        "admin_operator_applications.html",
+        applications=applications,
+        available_workspaces=available_workspaces
+    )
+
+
+
+
 # ---------------- ADMIN MANAGE WORKSPACE OWNERS ----------------
 
-@app.route("/admin/owners", methods=["GET", "POST"])
+@app.route("/admin/owners", methods=["GET"])
 @admin_required
 def admin_owners():
 
     conn = connect_db()
 
     try:
-
-        # ---------------- CREATE WORKSPACE OWNER ----------------
-
-        if request.method == "POST":
-
-            name = request.form.get("name", "").strip()
-            email = request.form.get("email", "").strip().lower()
-            password = request.form.get("password", "")
-
-            workspace_ids = request.form.getlist("workspace_ids")
-
-            if not name or not email or not password:
-                flash("Please fill all owner details.", "error")
-                return redirect(url_for("admin_owners"))
-
-            if not re.match(r"^[^@\s]+@[^@\s]+\.[^@\s]+$", email):
-                flash("Please enter a valid email address.", "error")
-                return redirect(url_for("admin_owners"))
-
-            if len(password) < 6:
-                flash(
-                    "Password must contain at least 6 characters.",
-                    "error"
-                )
-                return redirect(url_for("admin_owners"))
-
-            if not workspace_ids:
-                flash(
-                    "Please assign at least one workspace.",
-                    "error"
-                )
-                return redirect(url_for("admin_owners"))
-
-            # Convert workspace IDs into unique integers
-            try:
-                selected_ids = sorted(set(
-                    int(workspace_id)
-                    for workspace_id in workspace_ids
-                ))
-            except ValueError:
-                flash("Invalid workspace selection.", "error")
-                return redirect(url_for("admin_owners"))
-
-            # Check whether email already exists
-            existing_owner = conn.execute("""
-                SELECT id
-                FROM users
-                WHERE LOWER(email) = LOWER(?)
-            """, (email,)).fetchone()
-
-            if existing_owner:
-                flash(
-                    "This email address is already registered.",
-                    "error"
-                )
-                return redirect(url_for("admin_owners"))
-
-            # Check that every selected workspace exists and is active
-            placeholders = ",".join("?" for _ in selected_ids)
-
-            valid_workspaces = conn.execute(f"""
-                SELECT id
-                FROM workspaces
-                WHERE is_active = 1
-                AND id IN ({placeholders})
-            """, selected_ids).fetchall()
-
-            if len(valid_workspaces) != len(selected_ids):
-                flash(
-                    "One or more selected workspaces are invalid or inactive.",
-                    "error"
-                )
-                return redirect(url_for("admin_owners"))
-
-            hashed_password = generate_password_hash(password)
-
-            try:
-
-                # Create owner account
-                cursor = conn.execute("""
-                    INSERT INTO users
-                    (name, email, password, role, is_active)
-                    VALUES (?, ?, ?, 'owner', 1)
-                """, (
-                    name,
-                    email,
-                    hashed_password
-                ))
-
-                owner_id = cursor.lastrowid
-
-                # Assign multiple workspaces to the owner
-                for workspace_id in selected_ids:
-
-                    conn.execute("""
-                        INSERT INTO workspace_owners
-                        (owner_id, workspace_id)
-                        VALUES (?, ?)
-                    """, (
-                        owner_id,
-                        workspace_id
-                    ))
-
-                conn.commit()
-
-                flash(
-                    "Workspace Owner created and workspaces assigned successfully.",
-                    "success"
-                )
-
-            except sqlite3.IntegrityError:
-                conn.rollback()
-                flash(
-                    "Unable to create owner. Please check the email and assignments.",
-                    "error"
-                )
-
-            return redirect(url_for("admin_owners"))
 
         # ---------------- DISPLAY EXISTING OWNERS ----------------
 
@@ -5401,39 +5609,40 @@ def admin_owners():
                     w.workspace_name || ' (' || w.location || ')',
                     ', '
                 ) AS assigned_workspaces
-
             FROM users u
-
             LEFT JOIN workspace_owners wo
                 ON u.id = wo.owner_id
-
             LEFT JOIN workspaces w
                 ON wo.workspace_id = w.id
-
             WHERE u.role = 'owner'
-
-            GROUP BY
-                u.id,
-                u.name,
-                u.email,
-                u.is_active
-
+            GROUP BY u.id, u.name, u.email, u.is_active
             ORDER BY u.id DESC
         """).fetchall()
 
-        # Only active workspaces can be assigned
+        # ---------------- DISPLAY ALL ACTIVE WORKSPACES ----------------
+
         workspaces = conn.execute("""
-            SELECT id, workspace_name, location
-            FROM workspaces
-            WHERE is_active = 1
-            ORDER BY workspace_name ASC
+            SELECT
+                w.id,
+                w.workspace_name,
+                w.location,
+                GROUP_CONCAT(u.name, ', ') AS assigned_owner
+            FROM workspaces w
+            LEFT JOIN workspace_owners wo
+                ON w.id = wo.workspace_id
+            LEFT JOIN users u
+                ON wo.owner_id = u.id
+            WHERE w.is_active = 1
+            GROUP BY
+                w.id,
+                w.workspace_name,
+                w.location
+            ORDER BY w.workspace_name ASC
         """).fetchall()
 
     except sqlite3.Error:
 
-        conn.rollback()
         logging.exception("Admin owner management error")
-
         flash("Unable to manage workspace owners.", "error")
 
         return redirect(url_for("admin_dashboard"))
@@ -5446,6 +5655,8 @@ def admin_owners():
         owners=owners,
         workspaces=workspaces
     )
+
+
 
 
 
@@ -5497,11 +5708,17 @@ def admin_workspaces():
             return redirect(url_for("admin_workspaces"))
 
         workspace_list = conn.execute("""
-            SELECT *
-            FROM workspaces
-            WHERE is_active = 1
-            ORDER BY id DESC
-        """).fetchall()
+    SELECT
+        w.*,
+        u.name AS assigned_owner
+    FROM workspaces w
+    LEFT JOIN workspace_owners wo
+        ON w.id = wo.workspace_id
+    LEFT JOIN users u
+        ON wo.owner_id = u.id
+    WHERE w.is_active = 1
+    ORDER BY w.id DESC
+""").fetchall()
 
     except sqlite3.Error:
         conn.rollback()

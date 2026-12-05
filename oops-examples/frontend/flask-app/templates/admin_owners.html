@@ -82,6 +82,7 @@
 
         .page-header p {
             color: #64748b;
+            line-height: 1.6;
         }
 
         .section-card {
@@ -101,67 +102,7 @@
             color: #64748b;
             font-size: 14px;
             margin-bottom: 22px;
-        }
-
-        .form-group {
-            margin-bottom: 18px;
-        }
-
-        .form-group label {
-            display: block;
-            margin-bottom: 8px;
-            font-weight: bold;
-            font-size: 14px;
-        }
-
-        .form-group input {
-            width: 100%;
-            padding: 11px 13px;
-            border: 1px solid #cbd5e1;
-            border-radius: 6px;
-            font-size: 15px;
-        }
-
-        .workspace-list {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-            gap: 12px;
-        }
-
-        .workspace-option {
-            display: flex;
-            align-items: flex-start;
-            gap: 10px;
-            padding: 13px;
-            border: 1px solid #e2e8f0;
-            border-radius: 6px;
-            background: #f8fafc;
-            cursor: pointer;
-        }
-
-        .workspace-option input {
-            margin-top: 3px;
-            width: auto;
-        }
-
-        .workspace-option span {
-            font-size: 14px;
-            line-height: 1.5;
-        }
-
-        .submit-btn {
-            background: #2563eb;
-            color: white;
-            border: none;
-            padding: 12px 22px;
-            border-radius: 6px;
-            cursor: pointer;
-            font-weight: bold;
-            font-size: 14px;
-        }
-
-        .submit-btn:hover {
-            background: #1d4ed8;
+            line-height: 1.6;
         }
 
         .table-wrapper {
@@ -264,13 +205,15 @@
             .section-card {
                 padding: 15px;
             }
+
+            .page-header h1 {
+                font-size: 23px;
+            }
         }
 
         .nav-actions a:focus-visible,
         .logout-btn:focus-visible,
-        .back-link:focus-visible,
-        input:focus-visible,
-        .submit-btn:focus-visible {
+        .back-link:focus-visible {
             outline: 3px solid #60a5fa;
             outline-offset: 3px;
         }
@@ -278,6 +221,8 @@
 </head>
 
 <body>
+
+    <!-- NAVBAR -->
 
     <nav class="navbar">
 
@@ -291,9 +236,11 @@
 
             <form method="POST" action="{{ url_for('logout') }}">
 
-                <input type="hidden"
-                       name="csrf_token"
-                       value="{{ csrf_token() }}">
+                <input
+                    type="hidden"
+                    name="csrf_token"
+                    value="{{ csrf_token() }}"
+                >
 
                 <button type="submit" class="logout-btn">
                     Logout
@@ -305,22 +252,30 @@
 
     </nav>
 
+
     <div class="container">
+
+        <!-- BACK LINK -->
 
         <a href="{{ url_for('admin_dashboard') }}"
            class="back-link">
             ← Back to Dashboard
         </a>
 
+
+        <!-- PAGE HEADER -->
+
         <div class="page-header">
 
             <h1>Manage Workspace Owners</h1>
 
             <p>
-                Create workspace owners and assign workspaces to them.
+                View approved workspace owners and their assigned workspaces.
+                Each workspace can have only one owner.
             </p>
 
         </div>
+
 
         <!-- FLASH MESSAGES -->
 
@@ -337,130 +292,17 @@
         {% endwith %}
 
 
-        <!-- CREATE OWNER FORM -->
-
-        <div class="section-card">
-
-            <h2>Create Workspace Owner</h2>
-
-            <p class="section-description">
-                Enter owner details and select one or more workspaces.
-            </p>
-
-            <form method="POST"
-                  action="{{ url_for('admin_owners') }}">
-
-                <input type="hidden"
-                       name="csrf_token"
-                       value="{{ csrf_token() }}">
-
-                <div class="form-group">
-
-                    <label for="name">Owner Name</label>
-
-                    <input
-                        type="text"
-                        id="name"
-                        name="name"
-                        placeholder="Enter owner name"
-                        required
-                    >
-
-                </div>
-
-                <div class="form-group">
-
-                    <label for="email">Email Address</label>
-
-                    <input
-                        type="email"
-                        id="email"
-                        name="email"
-                        placeholder="Enter email address"
-                        required
-                    >
-
-                </div>
-
-                <div class="form-group">
-
-                    <label for="password">Password</label>
-
-                    <input
-                        type="password"
-                        id="password"
-                        name="password"
-                        placeholder="Minimum 6 characters"
-                        minlength="6"
-                        required
-                    >
-
-                </div>
-
-                <div class="form-group">
-
-                    <label>Assign Workspaces</label>
-
-                    <p class="section-description">
-                        Select the workspaces this owner will manage.
-                    </p>
-
-                    <div class="workspace-list">
-
-                        {% for workspace in workspaces %}
-
-                            <label class="workspace-option">
-
-                                <input
-                                    type="checkbox"
-                                    name="workspace_ids"
-                                    value="{{ workspace.id }}"
-                                >
-
-                                <span>
-                                    <strong>
-                                        {{ workspace.workspace_name }}
-                                    </strong>
-                                    <br>
-                                    {{ workspace.location }}
-                                </span>
-
-                            </label>
-
-                        {% else %}
-
-                            <p class="empty-message">
-                                No active workspaces available.
-                                Please add a workspace first.
-                            </p>
-
-                        {% endfor %}
-
-                    </div>
-
-                </div>
-
-                <button
-                    type="submit"
-                    class="submit-btn"
-                    {% if not workspaces %}disabled{% endif %}
-                >
-                    Create Owner
-                </button>
-
-            </form>
-
-        </div>
-
-
-        <!-- EXISTING OWNERS -->
+        <!-- EXISTING WORKSPACE OWNERS -->
 
         <div class="section-card">
 
             <h2>Existing Workspace Owners</h2>
 
             <p class="section-description">
-                View owners and their assigned workspaces.
+                View all active and inactive workspace owners.
+                New owners must register through Operator Registration.
+                Admin verifies their applications and assigns an available
+                workspace after approval.
             </p>
 
             <div class="table-wrapper">
@@ -536,6 +378,9 @@
         </div>
 
     </div>
+
+
+    <!-- FOOTER -->
 
     <footer>
         © 2026 Book My Seat. All rights reserved.
