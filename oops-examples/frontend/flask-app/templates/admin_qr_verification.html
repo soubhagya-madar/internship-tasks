@@ -1,148 +1,728 @@
-
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>QR Booking Verification</title>
+
+    <title>QR Booking Verification | Book My Seat</title>
+
+    <script src="https://unpkg.com/html5-qrcode"></script>
 
     <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
         body {
             font-family: Arial, sans-serif;
-            background: #f4f6f9;
-            margin: 0;
-            padding: 40px 20px;
+            background: #f1f5f9;
+            color: #334155;
+            padding: 30px 20px;
         }
 
-        .container {
-            max-width: 550px;
-            margin: 50px auto;
-            background: white;
-            padding: 30px;
-            border-radius: 10px;
-            box-shadow: 0 3px 12px rgba(0,0,0,0.1);
-        }
-
-        h2 {
-            color: #142d4e;
-            text-align: center;
-        }
-
-        p {
-            color: #555;
-            text-align: center;
-        }
-
-        button {
+        .page-container {
             width: 100%;
-            padding: 13px;
-            margin-top: 18px;
-            background: #142d4e;
-            color: white;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            font-size: 16px;
+            max-width: 1200px;
+            margin: 0 auto;
         }
 
-        button:hover {
-            background: #1d426d;
+        /* HEADER */
+
+        .welcome {
+            width: 100%;
+            background: linear-gradient(135deg, #142d4e, #1d426d);
+            color: white;
+            padding: 25px 30px;
+            border-radius: 14px;
+            box-shadow: 0 5px 15px rgba(20, 45, 78, 0.15);
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .brand {
+            font-size: 21px;
+            font-weight: bold;
+        }
+
+        .brand span {
+            color: #42c5b5;
+        }
+
+        .logout-btn {
+            background: #dc3545;
+            color: white;
+            border: 1px solid #dc3545;
+            padding: 9px 17px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .logout-btn:hover {
+            background: #b02a37;
+            border-color: #b02a37;
+        }
+
+        .header-divider {
+            border: none;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            margin: 20px 0;
+        }
+
+        .page-heading {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .heading-icon {
+            font-size: 32px;
+        }
+
+        .heading-label {
+            color: #42c5b5;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1.5px;
+            margin-bottom: 7px;
+        }
+
+        .page-heading h1 {
+            font-size: 27px;
+            margin-bottom: 8px;
+        }
+
+        .page-heading p {
+            color: #dbeafe;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* BACK BUTTON */
+
+        .back-section {
+            margin: 22px 0;
+        }
+
+        .back-btn {
+            display: inline-block;
+            background: white;
+            color: #1d426d;
+            text-decoration: none;
+            padding: 11px 18px;
+            border-radius: 7px;
+            border: 1px solid #dbe3ec;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .back-btn:hover {
+            background: #eaf2fb;
+        }
+
+        /* MAIN CONTENT CARD */
+
+        .scanner-card {
+            width: 100%;
+            background: white;
+            padding: 40px;
+            border-radius: 14px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+        }
+
+        .intro-section {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .intro-section h2 {
+            color: #142d4e;
+            font-size: 26px;
+            margin-bottom: 12px;
+        }
+
+        .intro-section p {
+            color: #64748b;
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        /* INDIVIDUAL VERIFICATION CARDS */
+
+        .verification-section {
+            width: 100%;
+            max-width: 1050px;
+            min-height: 380px;
+            margin: 0 auto 35px;
+            padding: 35px;
+            background: #f8fafc;
+            border: 1px solid #dbe3ec;
+            border-radius: 14px;
+            box-shadow: 0 3px 10px rgba(20, 45, 78, 0.05);
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 15px;
+        }
+
+        .section-icon {
+            width: 52px;
+            height: 52px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #e0f2fe;
+            border-radius: 10px;
+            font-size: 25px;
+            flex-shrink: 0;
+        }
+
+        .section-heading h3 {
+            color: #142d4e;
+            font-size: 22px;
+        }
+
+        .section-description {
+            color: #64748b;
+            font-size: 15px;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        /* CAMERA AREA */
+
+        #qr-reader {
+            width: 100% !important;
+            max-width: 850px;
+            min-height: 400px;
+            margin: 20px auto;
+            overflow: hidden;
+            background: #eaf0f6;
+            border: 2px dashed #b8c8d8;
+            border-radius: 12px;
+            padding: 15px;
+        }
+
+        #qr-reader video {
+            width: 100% !important;
+            max-width: 800px !important;
+            min-height: 350px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        /* CAMERA BUTTONS */
+
+        .scanner-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 18px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+
+        .start-btn,
+        .stop-btn,
+        .manual-btn {
+            min-width: 220px;
+            min-height: 55px;
+            padding: 15px 28px;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .start-btn {
+            background: #0d9488;
+        }
+
+        .start-btn:hover {
+            background: #0f766e;
+        }
+
+        .stop-btn {
+            background: #dc3545;
+        }
+
+        .stop-btn:hover {
+            background: #b02a37;
+        }
+
+        #qr-message {
+            margin-top: 18px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: bold;
+            color: #2563a6;
+            min-height: 20px;
+        }
+
+        /* MANUAL VERIFICATION CARD */
+
+        .manual-verification {
+            background: #f8fafc;
+            min-height: 300px;
+        }
+
+        .manual-verification input {
+            width: 100%;
+            min-height: 55px;
+            padding: 15px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            margin-bottom: 18px;
+            font-size: 16px;
+            outline: none;
+            background: white;
+        }
+
+        .manual-verification input:focus {
+            border-color: #0d9488;
+            box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.1);
+        }
+
+        .example-text {
+            color: #94a3b8;
+            font-size: 13px;
+            margin-top: -8px;
+            margin-bottom: 18px;
+        }
+
+        .manual-btn {
+            min-width: 240px;
+            background: #0d9488;
+        }
+
+        .manual-btn:hover {
+            background: #0f766e;
+        }
+
+        /* FOOTER */
+
+        .footer {
+            text-align: center;
+            color: #94a3b8;
+            font-size: 13px;
+            margin-top: 25px;
+            padding: 15px;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media (max-width: 600px) {
+
+            body {
+                padding: 15px 10px;
+            }
+
+            .welcome {
+                padding: 20px;
+            }
+
+            .brand {
+                font-size: 17px;
+            }
+
+            .page-heading h1 {
+                font-size: 22px;
+            }
+
+            .scanner-card {
+                padding: 22px 12px;
+            }
+
+            .intro-section h2 {
+                font-size: 22px;
+            }
+
+            .verification-section {
+                padding: 20px;
+                min-height: auto;
+            }
+
+            .section-heading h3 {
+                font-size: 19px;
+            }
+
+            #qr-reader {
+                min-height: 280px;
+                padding: 8px;
+            }
+
+            #qr-reader video {
+                min-height: 240px;
+            }
+
+            .scanner-buttons {
+                flex-direction: column;
+            }
+
+            .start-btn,
+            .stop-btn,
+            .manual-btn {
+                width: 100%;
+            }
+
+            .top-bar {
+                align-items: flex-start;
+            }
         }
     </style>
 </head>
 
 <body>
 
-    <div class="container">
+    <div class="page-container">
 
-        <h2>QR Booking Verification</h2>
+        <!-- HEADER -->
 
-        <p>Scan the customer's booking QR code to verify the booking and check in.</p>
+        <div class="welcome">
 
-        <hr style="margin:25px 0;">
+            <div class="top-bar">
 
-        <h3 style="text-align:center; color:#142d4e;">
-            Scan Customer QR Code
-        </h3>
+                <div class="brand">
+                    Book <span>My</span> Seat - Admin
+                </div>
 
-        <div id="qr-reader" style="width:100%;"></div>
+                <form method="POST" action="{{ url_for('logout') }}">
 
-        <button type="button" onclick="startQRScanner()">
-            Start Camera Scanner
-        </button>
+                    <input type="hidden"
+                           name="csrf_token"
+                           value="{{ csrf_token() }}">
 
-        <button type="button"
-                onclick="stopQRScanner()"
-                style="background:#dc3545;">
-            Stop Camera
-        </button>
+                    <button type="submit" class="logout-btn">
+                        ↪ Logout
+                    </button>
 
-        <p id="qr-message"></p>
+                </form>
+
+            </div>
+
+            <hr class="header-divider">
+
+            <div class="page-heading">
+
+                <div class="heading-icon">📷</div>
+
+                <div>
+
+                    <div class="heading-label">
+                        ADMINISTRATION
+                    </div>
+
+                    <h1>QR Booking Verification</h1>
+
+                    <p>
+                        Verify and manage customer reservations
+                        through QR code scanning or booking reference.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- BACK BUTTON -->
+
+        <div class="back-section">
+
+            <a href="{{ url_for('admin_dashboard') }}"
+               class="back-btn">
+                ← Back to Admin Dashboard
+            </a>
+
+        </div>
+
+        <!-- MAIN CONTENT -->
+
+        <div class="scanner-card">
+
+            <div class="intro-section">
+
+                <h2>Booking Verification</h2>
+
+                <p>
+                    Verify customer reservations quickly and securely
+                    using a QR code or booking reference.
+                </p>
+
+            </div>
+
+            <!-- QR SCANNER CARD -->
+
+            <div class="verification-section">
+
+                <div class="section-heading">
+
+                    <div class="section-icon">📷</div>
+
+                    <h3>QR Code Scanner</h3>
+
+                </div>
+
+                <p class="section-description">
+                    Scan the customer's booking QR code to retrieve
+                    reservation details. Scanning automatically opens
+                    booking verification.
+                </p>
+
+                <div id="qr-reader"></div>
+
+                <div class="scanner-buttons">
+
+                    <button type="button"
+                            class="start-btn"
+                            onclick="startQRScanner()">
+                        Start Camera Scanner
+                    </button>
+
+                    <button type="button"
+                            class="stop-btn"
+                            onclick="stopQRScanner()">
+                        Stop Camera
+                    </button>
+
+                </div>
+
+                <p id="qr-message">
+                    Camera is not started.
+                </p>
+
+            </div>
+
+            <!-- MANUAL VERIFICATION CARD -->
+
+            <div class="verification-section manual-verification">
+
+                <div class="section-heading">
+
+                    <div class="section-icon">🔎</div>
+
+                    <h3>Manual Booking Verification</h3>
+
+                </div>
+
+                <p class="section-description">
+                    Enter the customer's booking reference to retrieve
+                    reservation details when QR scanning is unavailable.
+                </p>
+
+                <form onsubmit="manualVerifyBooking(event)">
+
+                    <input
+                        type="text"
+                        id="booking-reference"
+                        placeholder="Enter booking reference"
+                        autocomplete="off"
+                        required
+                    >
+
+                    <p class="example-text">
+                        Example: WSP-20261207-40C208
+                    </p>
+
+                    <button type="submit" class="manual-btn">
+                        Verify Booking
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+        <!-- FOOTER -->
+
+        <div class="footer">
+            © 2026 Book My Seat. All rights reserved.
+        </div>
 
     </div>
-
-    <script src="https://unpkg.com/html5-qrcode"></script>
 
     <script>
 
         let qrScanner = null;
+        let isRedirecting = false;
 
-        // START QR SCANNER
+        // START QR CAMERA SCANNER
 
-        function startQRScanner() {
+        async function startQRScanner() {
 
-            qrScanner = new Html5Qrcode("qr-reader");
+            if (qrScanner && qrScanner.isScanning) {
+                document.getElementById("qr-message").innerText =
+                    "Camera is already running.";
+                return;
+            }
 
-            qrScanner.start(
-                { facingMode: "user" },
-                { fps: 10, qrbox: 250 },
+            if (typeof Html5Qrcode === "undefined") {
+                document.getElementById("qr-message").innerText =
+                    "QR scanner library could not be loaded. Check your internet connection.";
+                return;
+            }
 
-                function(decodedText) {
+            isRedirecting = false;
 
-                    let bookingReference = decodedText;
+            qrScanner = new Html5Qrcode(
+                "qr-reader",
+                {
+                    formatsToSupport: [
+                        Html5QrcodeSupportedFormats.QR_CODE
+                    ],
+                    verbose: false
+                }
+            );
 
-                    try {
-                        const scannedURL = new URL(decodedText);
+            document.getElementById("qr-message").innerText =
+                "Connecting to camera...";
 
-                        bookingReference =
-                            scannedURL.pathname.split("/").pop();
+            try {
 
-                    } catch (error) {
-                        // Use scanned text directly.
+                await qrScanner.start(
+
+                    { facingMode: "environment" },
+
+                    {
+                        fps: 20,
+                        qrbox: {
+                            width: 250,
+                            height: 250
+                        },
+                        aspectRatio: 1.777778,
+                        disableFlip: false,
+                        experimentalFeatures: {
+                            useBarCodeDetectorIfSupported: true
+                        }
+                    },
+
+                    function(decodedText) {
+
+                        if (isRedirecting) {
+                            return;
+                        }
+
+                        isRedirecting = true;
+
+                        let bookingReference = decodedText.trim();
+
+                        // Extract reference from QR URL.
+
+                        try {
+
+                            const scannedURL = new URL(decodedText);
+
+                            bookingReference =
+                                scannedURL.pathname.split("/").pop();
+
+                        } catch (error) {
+
+                            // QR contains a direct booking reference.
+
+                        }
+
+                        // Fill manual input before redirecting.
+
+                        document.getElementById("booking-reference").value =
+                            bookingReference;
+
+                        document.getElementById("qr-message").innerText =
+                            "QR code scanned successfully! Verifying booking...";
+
+                        // Stop camera and then open booking details.
+
+                        stopQRScanner().then(function() {
+
+                            window.location.href =
+                                "/verify-booking/" +
+                                encodeURIComponent(bookingReference);
+
+                        });
+
                     }
 
-                    document.getElementById(
-                        "qr-message"
-                    ).innerText =
-                        "QR code scanned successfully! Opening booking details...";
+                );
 
-                    stopQRScanner();
+                document.getElementById("qr-message").innerText =
+                    "Camera started. Point it towards the booking QR code.";
 
-                    window.location.href =
-                        "/verify-booking/" + encodeURIComponent(bookingReference);
-                }
+            } catch (error) {
 
-            ).catch(function(error) {
+                isRedirecting = false;
 
-                document.getElementById(
-                    "qr-message"
-                ).innerText =
-                    "Unable to start camera. Please allow camera access.";
+                document.getElementById("qr-message").innerText =
+                    "Unable to start camera. Please check camera permissions.";
 
-            });
+                console.log(error);
+
+            }
+
         }
 
 
-        // STOP QR SCANNER
+        // STOP QR CAMERA SCANNER
 
-        function stopQRScanner() {
+        async function stopQRScanner() {
 
             if (qrScanner && qrScanner.isScanning) {
 
-                qrScanner.stop().catch(function(error) {
-                    console.log(error);
-                });
+                try {
+
+                    await qrScanner.stop();
+
+                } catch (error) {
+
+                    console.log("Camera stop error:", error);
+
+                }
+
             }
+
+            document.getElementById("qr-message").innerText =
+                "Camera stopped.";
+
+        }
+
+
+        // MANUAL BOOKING REFERENCE VERIFICATION
+
+        async function manualVerifyBooking(event) {
+
+            event.preventDefault();
+
+            const reference = document
+                .getElementById("booking-reference")
+                .value.trim();
+
+            if (!reference) {
+
+                alert("Please enter a booking reference.");
+
+                return;
+            }
+
+            await stopQRScanner();
+
+            window.location.href =
+                "/verify-booking/" +
+                encodeURIComponent(reference);
+
         }
 
     </script>

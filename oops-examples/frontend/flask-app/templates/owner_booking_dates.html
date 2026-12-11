@@ -120,13 +120,7 @@
         .workspace-info p {
             color: #718096;
             font-size: 12px;
-        }
-
-        .content-grid {
-            display: grid;
-            grid-template-columns: 310px 1fr;
-            gap: 20px;
-            align-items: start;
+            margin-top: 5px;
         }
 
         .panel {
@@ -149,6 +143,10 @@
             margin-bottom: 20px;
         }
 
+        .location-panel {
+            margin-bottom: 20px;
+        }
+
         label {
             display: block;
             color: #40516a;
@@ -157,18 +155,35 @@
             margin-bottom: 7px;
         }
 
+        select,
         input[type="date"] {
             width: 100%;
             padding: 11px;
             border: 1px solid #d8e0e9;
             border-radius: 6px;
             font-size: 13px;
-            margin-bottom: 17px;
+            background: white;
         }
 
+        select:focus,
         input:focus {
             outline: none;
             border-color: #42b9aa;
+        }
+
+        input[type="date"] {
+            margin-bottom: 17px;
+        }
+
+        .location-select {
+            max-width: 450px;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 310px 1fr;
+            gap: 20px;
+            align-items: start;
         }
 
         .primary-btn {
@@ -385,7 +400,7 @@
         <div>
             <h1>Manage Booking Dates</h1>
             <p class="subtitle">
-                Choose the dates on which customers can book this workspace.
+                Choose the dates on which customers can book each workspace location.
             </p>
         </div>
 
@@ -396,13 +411,64 @@
 
     </section>
 
+    <!-- WORKSPACE INFORMATION -->
+
     <section class="workspace-info">
 
         <h3>{{ workspace.workspace_name }}</h3>
 
-        <p>Location: {{ workspace.location }}</p>
+        <p>
+            Selected Location: <strong>{{ branch.location }}</strong>
+        </p>
+
+        {% if branch.address %}
+            <p>Address: {{ branch.address }}</p>
+        {% endif %}
+
+        {% if branch.city %}
+            <p>City: {{ branch.city }}</p>
+        {% endif %}
 
     </section>
+
+    <!-- LOCATION SELECTION -->
+
+    <section class="panel location-panel">
+
+        <h2>Select Workspace Location</h2>
+
+        <p class="panel-description">
+            Select a location to manage its booking dates independently.
+        </p>
+
+        <form method="GET"
+              action="{{ url_for('owner_booking_dates', workspace_id=workspace.id) }}">
+
+            <label for="branch_id">
+                Choose Location
+            </label>
+
+            <select id="branch_id"
+                    name="branch_id"
+                    class="location-select"
+                    onchange="this.form.submit()">
+
+                {% for item in branches %}
+
+                    <option value="{{ item.id }}"
+                        {% if item.id == branch.id %}selected{% endif %}>
+                        {{ item.location }}
+                    </option>
+
+                {% endfor %}
+
+            </select>
+
+        </form>
+
+    </section>
+
+    <!-- FLASH MESSAGES -->
 
     {% with messages = get_flashed_messages(with_categories=true) %}
         {% if messages %}
@@ -423,8 +489,8 @@
             <h2>Add Booking Date</h2>
 
             <p class="panel-description">
-                Select a date to make this workspace available
-                for customer bookings.
+                Select a date to make {{ branch.location }}
+                available for customer bookings.
             </p>
 
             <form method="POST">
@@ -432,6 +498,10 @@
                 <input type="hidden"
                        name="csrf_token"
                        value="{{ csrf_token() }}">
+
+                <input type="hidden"
+                       name="branch_id"
+                       value="{{ branch.id }}">
 
                 <input type="hidden"
                        name="action"
@@ -455,9 +525,9 @@
 
             <div class="note">
                 <strong>Note:</strong>
-                Customers will be able to select only dates
-                that the Owner has opened for booking.
-                Dates with existing bookings cannot be closed.
+                Customers can select only dates opened by the
+                owner for this location. Dates with existing
+                bookings cannot be closed.
             </div>
 
         </div>
@@ -469,7 +539,8 @@
             <h2>Available Booking Dates</h2>
 
             <p class="panel-description">
-                View and control the booking availability of your workspace.
+                View and control booking availability for
+                {{ branch.location }}.
             </p>
 
             <div class="table-wrapper">
@@ -528,6 +599,10 @@
                                            value="{{ csrf_token() }}">
 
                                     <input type="hidden"
+                                           name="branch_id"
+                                           value="{{ branch.id }}">
+
+                                    <input type="hidden"
                                            name="action"
                                            value="toggle">
 
@@ -565,7 +640,7 @@
 
                         <tr>
                             <td colspan="4" class="empty-state">
-                                No booking dates added yet.
+                                No booking dates added for this location yet.
                                 Add your first booking date.
                             </td>
                         </tr>

@@ -1,0 +1,285 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Locations | Book My Seat</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f6fb;
+            color: #263449;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 850px;
+            margin: 35px auto;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 22px;
+            border-radius: 10px;
+            box-shadow: 0 3px 13px rgba(20,45,78,.06);
+        }
+
+        h1, h2 {
+            color: #142d4e;
+            margin-bottom: 15px;
+        }
+
+        p {
+            color: #718096;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        label {
+            display: block;
+            margin: 15px 0 7px;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccd5e0;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #2874a6;
+            box-shadow: 0 0 0 3px rgba(40,116,166,.1);
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 12px 20px;
+            background: #142d4e;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #168b80;
+        }
+
+        .branch {
+            padding: 16px;
+            border: 1px solid #e1e8ef;
+            border-radius: 7px;
+            margin-top: 12px;
+        }
+
+        .branch strong {
+            color: #142d4e;
+            font-size: 15px;
+        }
+
+        .status {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: bold;
+            padding: 6px 11px;
+            border-radius: 20px;
+            margin-top: 5px;
+        }
+
+        .approved {
+            background: #e3f5ed;
+            color: #21845b;
+        }
+
+        .pending {
+            background: #fff3d9;
+            color: #b7791f;
+        }
+
+        .rejected {
+            background: #fde8e8;
+            color: #c0392b;
+        }
+
+        .rejection-reason {
+            margin-top: 14px;
+            padding: 13px;
+            background: #fff1f1;
+            border-left: 4px solid #c0392b;
+            border-radius: 5px;
+        }
+
+        .rejection-reason strong {
+            color: #a52d23;
+            font-size: 13px;
+        }
+
+        .rejection-reason p {
+            margin: 7px 0 0;
+            color: #526174;
+            font-size: 13px;
+            overflow-wrap: anywhere;
+        }
+
+        .message {
+            padding: 12px;
+            margin-bottom: 12px;
+            border-radius: 6px;
+            background: #e3f5ed;
+            color: #21845b;
+            font-size: 13px;
+        }
+
+        a {
+            color: #2874a6;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 500px) {
+            .container {
+                width: 94%;
+                margin: 20px auto;
+            }
+
+            .card {
+                padding: 18px;
+            }
+
+            h1 {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <p>
+        <a href="{{ url_for('owner_workspaces') }}">
+            ← Back to My Workspaces
+        </a>
+    </p>
+
+    <!-- Add New Location -->
+    <section class="card">
+
+        <h1>Manage Locations</h1>
+        <h2>{{ workspace.workspace_name }}</h2>
+
+        <p>Add more locations for this workspace.</p>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="message">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST">
+
+            <input type="hidden"
+                   name="csrf_token"
+                   value="{{ csrf_token() }}">
+
+            <label>Location Name *</label>
+
+            <input type="text"
+                   name="location"
+                   placeholder="Example: Mysore Branch"
+                   maxlength="200"
+                   required>
+
+            <label>City *</label>
+
+            <input type="text"
+                   name="city"
+                   placeholder="Example: Mysore"
+                   maxlength="100"
+                   required>
+
+            <label>Full Address</label>
+
+            <input type="text"
+                   name="address"
+                   placeholder="Enter complete address"
+                   maxlength="300">
+
+            <button type="submit">
+                Submit New Location
+            </button>
+
+        </form>
+
+    </section>
+
+    <!-- Existing Workspace Locations -->
+    <section class="card">
+
+        <h2>Workspace Locations</h2>
+
+        {% for branch in branches %}
+
+            <div class="branch">
+
+                <strong>{{ branch.location }}</strong>
+
+                <p>City: {{ branch.city or 'Not specified' }}</p>
+
+                <p>Address: {{ branch.address or 'Not specified' }}</p>
+
+                <span class="status
+                    {% if branch.status == 'Approved' %}approved
+                    {% elif branch.status == 'Pending' %}pending
+                    {% else %}rejected{% endif %}">
+
+                    {{ branch.status }}
+
+                </span>
+
+                <!-- Display Admin Rejection Reason -->
+                {% if branch.status == 'Rejected' and branch.rejection_reason %}
+
+                    <div class="rejection-reason">
+
+                        <strong>Reason for Rejection</strong>
+
+                        <p>{{ branch.rejection_reason }}</p>
+
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+        {% else %}
+
+            <p>No locations added yet.</p>
+
+        {% endfor %}
+
+    </section>
+
+</div>
+
+</body>
+</html>

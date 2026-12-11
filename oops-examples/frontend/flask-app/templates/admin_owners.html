@@ -19,95 +19,250 @@
             font-family: Arial, sans-serif;
             background: #f1f5f9;
             color: #1e293b;
+            min-height: 100vh;
         }
 
-        .navbar {
-            background: #1e3a8a;
+        .container {
+            max-width: 1150px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        /* NAVY BLUE HEADER CARD */
+        .welcome {
+            background: linear-gradient(135deg, #142d4e, #1d426d);
             color: white;
-            padding: 17px 5%;
+            padding: 22px 28px;
+            border-radius: 13px;
+            box-shadow: 0 5px 15px rgba(20, 45, 78, 0.15);
+            margin-bottom: 18px;
+        }
+
+        .navbar-inner {
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 15px;
         }
 
         .brand {
             font-size: 23px;
             font-weight: bold;
+            white-space: nowrap;
         }
 
-        .nav-actions {
-            display: flex;
-            align-items: center;
-            gap: 20px;
-        }
-
-        .nav-actions a {
-            color: white;
-            text-decoration: none;
-            font-weight: bold;
+        .brand span {
+            color: #42c5b5;
         }
 
         .logout-btn {
-            background: white;
-            color: #1e3a8a;
-            border: none;
-            padding: 9px 16px;
-            border-radius: 5px;
+            background: #dc3545;
+            color: white;
+            border: 1px solid #dc3545;
+            padding: 9px 17px;
+            border-radius: 7px;
             cursor: pointer;
+            font-size: 14px;
             font-weight: bold;
+            transition: 0.2s;
         }
 
-        .container {
-            max-width: 1150px;
-            margin: 35px auto;
-            padding: 0 20px;
+        .logout-btn:hover {
+            background: #b02a37;
+            border-color: #b02a37;
         }
 
-        .back-link {
-            display: inline-block;
-            margin-bottom: 20px;
-            color: #2563eb;
-            text-decoration: none;
+        .header-divider {
+            border: none;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            margin: 19px 0;
+        }
+
+        .page-heading {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .page-icon {
+            width: 48px;
+            height: 48px;
+            background: rgba(66, 197, 181, 0.17);
+            border: 1px solid rgba(66, 197, 181, 0.3);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+
+        .page-label {
+            color: #42c5b5;
+            font-size: 11px;
             font-weight: bold;
+            letter-spacing: 1.5px;
+            margin-bottom: 5px;
         }
 
-        .page-header {
-            margin-bottom: 25px;
+        .page-heading h1 {
+            font-size: 25px;
+            margin-bottom: 6px;
         }
 
-        .page-header h1 {
-            font-size: 28px;
-            margin-bottom: 8px;
-        }
-
-        .page-header p {
-            color: #64748b;
+        .page-heading p {
+            color: #d5e1ef;
+            font-size: 13px;
             line-height: 1.6;
         }
 
-        .section-card {
+        /* BACK BUTTON */
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
             background: white;
-            padding: 25px;
-            border-radius: 10px;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+            color: #17365d;
+            text-decoration: none;
+            padding: 10px 16px;
+            border: 1px solid #dbe3ed;
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 22px;
+            transition: 0.2s;
+        }
+
+        .back-button:hover {
+            background: #eaf2fb;
+            border-color: #2563a6;
+        }
+
+        /* FLASH MESSAGES */
+        .flash-message {
+            padding: 13px 16px;
+            border-radius: 8px;
+            margin-bottom: 18px;
+            font-size: 13px;
+            font-weight: bold;
+            line-height: 1.5;
+        }
+
+        .flash-message.success {
+            background: #dcfce7;
+            color: #166534;
+            border: 1px solid #bbf7d0;
+        }
+
+        .flash-message.error {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fecaca;
+        }
+
+        /* SUMMARY CARDS */
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
             margin-bottom: 25px;
         }
 
-        .section-card h2 {
-            font-size: 21px;
+        .summary-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 11px;
+            padding: 21px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.035);
+        }
+
+        .summary-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            flex-shrink: 0;
+        }
+
+        .owner-icon {
+            background: #dbeafe;
+            color: #2563eb;
+        }
+
+        .workspace-icon {
+            background: #ccfbf1;
+            color: #0f766e;
+        }
+
+        .summary-info p {
+            color: #64748b;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 6px;
+        }
+
+        .summary-info h2 {
+            color: #17365d;
+            font-size: 25px;
+        }
+
+        /* SECTION CARD */
+        .section-card {
+            background: white;
+            padding: 25px;
+            border-radius: 11px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
             margin-bottom: 8px;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #17365d;
+            font-size: 20px;
+        }
+
+        .section-icon {
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #eff6ff;
+            color: #2563eb;
+            border-radius: 8px;
+            font-size: 18px;
         }
 
         .section-description {
             color: #64748b;
-            font-size: 14px;
+            font-size: 13px;
             margin-bottom: 22px;
-            line-height: 1.6;
+            line-height: 1.7;
         }
 
+        /* TABLE */
         .table-wrapper {
             width: 100%;
             overflow-x: auto;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
         }
 
         table {
@@ -116,104 +271,181 @@
             min-width: 750px;
         }
 
-        th, td {
-            padding: 15px 12px;
+        th,
+        td {
+            padding: 15px 14px;
             text-align: left;
             border-bottom: 1px solid #e2e8f0;
-            vertical-align: top;
+            vertical-align: middle;
         }
 
         th {
-            background: #f8fafc;
-            color: #475569;
-            font-size: 13px;
+            background: #142d4e;
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+            white-space: nowrap;
         }
 
         td {
-            font-size: 14px;
+            color: #475569;
+            font-size: 13px;
+            line-height: 1.6;
         }
 
+        tbody tr {
+            transition: background 0.2s;
+        }
+
+        tbody tr:hover {
+            background: #f8fafc;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .owner-id {
+            color: #64748b;
+            font-weight: bold;
+        }
+
+        .owner-name {
+            color: #17365d;
+            font-weight: bold;
+        }
+
+        .owner-email {
+            overflow-wrap: anywhere;
+        }
+
+        .assigned-workspaces {
+            color: #334155;
+            line-height: 1.7;
+            overflow-wrap: anywhere;
+        }
+
+        /* STATUS */
         .status {
-            display: inline-block;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
             padding: 6px 11px;
             border-radius: 20px;
-            font-size: 12px;
+            font-size: 11px;
             font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: currentColor;
         }
 
         .active {
             background: #dcfce7;
-            color: #166534;
+            color: #15803d;
         }
 
         .inactive {
             background: #fee2e2;
-            color: #991b1b;
+            color: #b91c1c;
         }
 
+        /* EMPTY STATE */
         .empty-message {
             text-align: center;
-            padding: 25px;
+            padding: 45px 20px;
             color: #64748b;
         }
 
-        .flash-message {
-            padding: 12px 15px;
-            border-radius: 6px;
-            margin-bottom: 18px;
-            font-size: 14px;
+        .empty-icon {
+            width: 55px;
+            height: 55px;
+            margin: 0 auto 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #eff6ff;
+            color: #2563eb;
+            border-radius: 50%;
+            font-size: 25px;
         }
 
-        .flash-message.success {
-            background: #dcfce7;
-            color: #166534;
+        .empty-message h3 {
+            color: #17365d;
+            font-size: 17px;
+            margin-bottom: 8px;
         }
 
-        .flash-message.error {
-            background: #fee2e2;
-            color: #991b1b;
-        }
-
-        footer {
-            text-align: center;
-            padding: 25px;
-            color: #64748b;
+        .empty-message p {
             font-size: 13px;
+            line-height: 1.6;
         }
 
-        @media (max-width: 600px) {
-            .navbar {
-                padding: 15px 4%;
+        /* FOOTER */
+        .footer {
+            text-align: center;
+            padding: 25px 15px;
+            color: #64748b;
+            font-size: 12px;
+            margin-top: 35px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 650px) {
+            .container {
+                margin-top: 20px;
+                padding: 0 14px;
+            }
+
+            .welcome {
+                padding: 18px;
             }
 
             .brand {
-                font-size: 18px;
+                font-size: 19px;
             }
 
-            .nav-actions {
-                gap: 10px;
+            .logout-btn {
+                padding: 8px 11px;
+                font-size: 12px;
             }
 
-            .nav-actions a {
-                font-size: 13px;
+            .page-heading h1 {
+                font-size: 21px;
             }
 
-            .container {
-                margin-top: 25px;
+            .page-heading p {
+                font-size: 12px;
+            }
+
+            .summary-grid {
+                grid-template-columns: 1fr;
+                gap: 12px;
             }
 
             .section-card {
-                padding: 15px;
+                padding: 17px;
             }
 
-            .page-header h1 {
-                font-size: 23px;
+            .section-title {
+                font-size: 18px;
             }
         }
 
-        .nav-actions a:focus-visible,
-        .logout-btn:focus-visible,
-        .back-link:focus-visible {
+        @media (max-width: 380px) {
+            .brand {
+                font-size: 18px;
+            }
+        }
+
+        /* KEYBOARD FOCUS */
+        .back-button:focus-visible,
+        .logout-btn:focus-visible {
             outline: 3px solid #60a5fa;
             outline-offset: 3px;
         }
@@ -222,63 +454,60 @@
 
 <body>
 
-    <!-- NAVBAR -->
+    <main class="container">
 
-    <nav class="navbar">
+        <!-- NAVY BLUE HEADER CARD -->
+        <header class="welcome">
 
-        <div class="brand">Book My Seat</div>
+            <div class="navbar-inner">
 
-        <div class="nav-actions">
+                <div class="brand">
+                    Book <span>My</span> Seat - Admin
+                </div>
 
-            <a href="{{ url_for('admin_dashboard') }}">
-                Admin Dashboard
-            </a>
+                <form method="POST" action="{{ url_for('logout') }}">
 
-            <form method="POST" action="{{ url_for('logout') }}">
+                    <input
+                        type="hidden"
+                        name="csrf_token"
+                        value="{{ csrf_token() }}"
+                    >
 
-                <input
-                    type="hidden"
-                    name="csrf_token"
-                    value="{{ csrf_token() }}"
-                >
+                    <button type="submit" class="logout-btn">
+                        ↪ Logout
+                    </button>
 
-                <button type="submit" class="logout-btn">
-                    Logout
-                </button>
+                </form>
 
-            </form>
+            </div>
 
-        </div>
+            <hr class="header-divider">
 
-    </nav>
+            <div class="page-heading">
 
+                <div class="page-icon">♙</div>
 
-    <div class="container">
+                <div>
+                    <div class="page-label">ADMINISTRATION</div>
 
-        <!-- BACK LINK -->
+                    <h1>Manage Workspace Owners</h1>
 
-        <a href="{{ url_for('admin_dashboard') }}"
-           class="back-link">
-            ← Back to Dashboard
+                    <p>
+                        View approved workspace owners, check their assigned workspaces
+                        and monitor their account status.
+                    </p>
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- BACK BUTTON -->
+        <a href="{{ url_for('admin_dashboard') }}" class="back-button">
+            ← Back to Admin Dashboard
         </a>
 
-
-        <!-- PAGE HEADER -->
-
-        <div class="page-header">
-
-            <h1>Manage Workspace Owners</h1>
-
-            <p>
-                View approved workspace owners and their assigned workspaces.
-                Each workspace can have only one owner.
-            </p>
-
-        </div>
-
-
         <!-- FLASH MESSAGES -->
-
         {% with messages = get_flashed_messages(with_categories=true) %}
 
             {% for category, message in messages %}
@@ -291,18 +520,54 @@
 
         {% endwith %}
 
+        <!-- SUMMARY CARDS -->
+        <div class="summary-grid">
+
+            <div class="summary-card">
+
+                <div class="summary-icon owner-icon">
+                    ♙
+                </div>
+
+                <div class="summary-info">
+                    <p>Total Workspace Owners</p>
+                    <h2>{{ owners|length }}</h2>
+                </div>
+
+            </div>
+
+            <div class="summary-card">
+
+                <div class="summary-icon workspace-icon">
+                    ▦
+                </div>
+
+                <div class="summary-info">
+                    <p>Owner Management</p>
+                    <h2>Owners</h2>
+                </div>
+
+            </div>
+
+        </div>
 
         <!-- EXISTING WORKSPACE OWNERS -->
+        <section class="section-card">
 
-        <div class="section-card">
+            <div class="section-header">
 
-            <h2>Existing Workspace Owners</h2>
+                <h2 class="section-title">
+                    <span class="section-icon">♙</span>
+                    Existing Workspace Owners
+                </h2>
+
+            </div>
 
             <p class="section-description">
                 View all active and inactive workspace owners.
                 New owners must register through Operator Registration.
                 Admin verifies their applications and assigns an available
-                workspace after approval.
+                workspace after approval. Each workspace can have only one owner.
             </p>
 
             <div class="table-wrapper">
@@ -310,15 +575,13 @@
                 <table>
 
                     <thead>
-
                         <tr>
                             <th>ID</th>
                             <th>Owner Name</th>
-                            <th>Email</th>
+                            <th>Email Address</th>
                             <th>Assigned Workspaces</th>
-                            <th>Status</th>
+                            <th>Account Status</th>
                         </tr>
-
                     </thead>
 
                     <tbody>
@@ -327,13 +590,19 @@
 
                             <tr>
 
-                                <td>{{ owner.id }}</td>
+                                <td class="owner-id">
+                                    #{{ owner.id }}
+                                </td>
 
-                                <td>{{ owner.name }}</td>
+                                <td class="owner-name">
+                                    {{ owner.name }}
+                                </td>
 
-                                <td>{{ owner.email }}</td>
+                                <td class="owner-email">
+                                    {{ owner.email }}
+                                </td>
 
-                                <td>
+                                <td class="assigned-workspaces">
                                     {{ owner.assigned_workspaces or 'No workspaces assigned' }}
                                 </td>
 
@@ -342,12 +611,14 @@
                                     {% if owner.is_active == 1 %}
 
                                         <span class="status active">
+                                            <span class="status-dot"></span>
                                             Active
                                         </span>
 
                                     {% else %}
 
                                         <span class="status inactive">
+                                            <span class="status-dot"></span>
                                             Inactive
                                         </span>
 
@@ -360,11 +631,22 @@
                         {% else %}
 
                             <tr>
+                                <td colspan="5">
 
-                                <td colspan="5" class="empty-message">
-                                    No workspace owners found.
+                                    <div class="empty-message">
+
+                                        <div class="empty-icon">♙</div>
+
+                                        <h3>No Workspace Owners Found</h3>
+
+                                        <p>
+                                            No approved workspace owners are currently available.
+                                            Approved owners will appear here after admin assignment.
+                                        </p>
+
+                                    </div>
+
                                 </td>
-
                             </tr>
 
                         {% endfor %}
@@ -375,14 +657,12 @@
 
             </div>
 
-        </div>
+        </section>
 
-    </div>
-
+    </main>
 
     <!-- FOOTER -->
-
-    <footer>
+    <footer class="footer">
         © 2026 Book My Seat. All rights reserved.
     </footer>
 

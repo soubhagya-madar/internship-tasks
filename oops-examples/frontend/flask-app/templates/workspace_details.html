@@ -6,7 +6,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Workspace Details | Book My Seat</title>
+    <title>{{ workspace['workspace_name'] }} | Book My Seat</title>
 
     <style>
         * {
@@ -19,8 +19,8 @@
             font-family: Arial, sans-serif;
             background: #f5f7fb;
             color: #172b4d;
-            min-height: 100vh;
             line-height: 1.6;
+            min-height: 100vh;
         }
 
         /* NAVIGATION */
@@ -28,18 +28,20 @@
         .navbar {
             background: #142d4e;
             color: white;
-            padding: 13px 20px;
-            box-shadow: 0 3px 12px rgba(15, 23, 42, 0.10);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 3px 15px rgba(15, 23, 42, 0.12);
         }
 
         .navbar-inner {
-            max-width: 767px;
-            width: 100%;
-            margin: 0 auto;
+            max-width: 1200px;
+            margin: auto;
+            padding: 16px 25px;
             display: flex;
-            justify-content: space-between;
             align-items: center;
-            gap: 15px;
+            justify-content: space-between;
+            gap: 20px;
         }
 
         .brand {
@@ -56,7 +58,7 @@
         .nav-actions {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 12px;
         }
 
         .nav-actions form {
@@ -66,16 +68,14 @@
         .nav-actions a,
         .logout {
             display: inline-block;
-            color: white;
             text-decoration: none;
-            padding: 9px 13px;
+            border: none;
             border-radius: 7px;
+            padding: 10px 16px;
             font-size: 13px;
             font-weight: bold;
-            border: none;
             cursor: pointer;
-            transition: background 0.2s;
-            white-space: nowrap;
+            color: white;
         }
 
         .nav-actions a {
@@ -97,28 +97,101 @@
         /* MAIN CONTAINER */
 
         .main-container {
-            max-width: 807px;
-            width: 100%;
-            margin: 32px auto 35px;
-            padding: 0 20px;
+            max-width: 1200px;
+            margin: 35px auto;
+            padding: 0 25px;
         }
 
-        /* PAGE HEADING */
+        /* HERO SECTION */
 
-        .page-heading {
-            margin-bottom: 23px;
+        .hero {
+            min-height: 245px;
+            padding: 40px 45px;
+            border-radius: 16px;
+            color: white;
+            background:
+                linear-gradient(
+                    100deg,
+                    rgba(15, 39, 70, 0.96),
+                    rgba(25, 75, 125, 0.82)
+                ),
+                url("https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1600&q=85")
+                center/cover;
+            display: flex;
+            align-items: center;
+            margin-bottom: 35px;
         }
 
-        .page-heading h1 {
-            color: #17365d;
-            font-size: 25px;
-            margin-bottom: 7px;
+        .hero-content {
+            max-width: 700px;
         }
 
-        .page-heading p {
-            color: #64748b;
+        .hero-label {
+            display: inline-block;
+            color: #bfdbfe;
+            background: rgba(255,255,255,0.12);
+            padding: 7px 13px;
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+
+        .hero h1 {
+            font-size: 34px;
+            line-height: 1.3;
+            margin-bottom: 12px;
+            overflow-wrap: anywhere;
+        }
+
+        .hero h1 span {
+            color: #60a5fa;
+        }
+
+        .hero p {
+            color: #e2e8f0;
+            font-size: 14px;
+            max-width: 620px;
+        }
+
+        /* BREADCRUMB */
+
+        .breadcrumb {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            align-items: center;
+            margin-bottom: 25px;
             font-size: 13px;
-            line-height: 1.7;
+            color: #64748b;
+        }
+
+        .breadcrumb a {
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        /* SECTION HEADER */
+
+        .section-header {
+            margin-bottom: 22px;
+        }
+
+        .section-header h2 {
+            color: #17365d;
+            font-size: 27px;
+            margin-bottom: 5px;
+        }
+
+        .section-header p {
+            color: #64748b;
+            font-size: 14px;
         }
 
         /* WORKSPACE CARD */
@@ -128,140 +201,131 @@
             border: 1px solid #e5eaf2;
             border-radius: 13px;
             overflow: hidden;
-            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.055);
+            box-shadow: 0 4px 15px rgba(15, 23, 42, 0.045);
         }
 
-        /* WORKSPACE BANNER */
+        /* WORKSPACE HEADER */
 
-        .workspace-banner {
+        .workspace-header {
             background: linear-gradient(120deg, #17365d, #2563a6);
             color: white;
-            padding: 30px 26px;
-            min-height: 180px;
+            padding: 32px;
             position: relative;
             overflow: hidden;
         }
 
-        .workspace-banner::before {
+        .workspace-header::before {
             content: "";
             position: absolute;
-            width: 180px;
-            height: 180px;
-            border: 2px solid rgba(255, 255, 255, 0.12);
+            width: 190px;
+            height: 190px;
+            border: 2px solid rgba(255,255,255,0.12);
             border-radius: 50%;
             right: -45px;
-            top: -75px;
+            top: -85px;
         }
 
-        .workspace-banner::after {
+        .workspace-header::after {
             content: "";
             position: absolute;
-            width: 110px;
-            height: 110px;
-            border: 2px solid rgba(255, 255, 255, 0.10);
+            width: 120px;
+            height: 120px;
+            border: 2px solid rgba(255,255,255,0.10);
             border-radius: 50%;
-            right: 100px;
-            bottom: -75px;
+            right: 130px;
+            bottom: -90px;
         }
 
-        .banner-content {
+        .workspace-header-content {
             position: relative;
             z-index: 2;
-            padding-right: 90px;
         }
 
-        .hero-label {
-            display: block;
+        .workspace-label {
+            display: inline-block;
+            background: rgba(255,255,255,0.13);
             color: #bfdbfe;
+            padding: 6px 12px;
+            border-radius: 20px;
             font-size: 10px;
             font-weight: bold;
-            letter-spacing: 1.2px;
-            margin-bottom: 10px;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
         }
 
-        .workspace-banner h2 {
-            font-size: 23px;
-            line-height: 1.4;
-            margin-bottom: 5px;
+        .workspace-header h2 {
+            font-size: 27px;
+            margin-bottom: 7px;
             overflow-wrap: anywhere;
         }
 
-        .banner-location {
+        .workspace-location {
             color: #e2e8f0;
-            font-size: 12px;
-            margin-bottom: 13px;
+            font-size: 14px;
             overflow-wrap: anywhere;
         }
 
         .status {
             display: inline-block;
+            margin-top: 14px;
             background: #dcfce7;
             color: #15803d;
-            padding: 6px 12px;
+            padding: 6px 13px;
             border-radius: 20px;
-            font-size: 10px;
+            font-size: 11px;
             font-weight: bold;
         }
 
-        /* BUILDING ICON */
-
-        .building-icon {
-            position: absolute;
-            right: 30px;
-            top: 35px;
-            width: 55px;
-            height: 55px;
-            stroke: #bfdbfe;
-            stroke-width: 1.5;
-            fill: none;
-            stroke-linecap: round;
-            stroke-linejoin: round;
-            z-index: 2;
-        }
-
-        /* DETAILS SECTION */
+        /* DETAILS CONTENT */
 
         .details-section {
-            padding: 26px;
+            padding: 30px;
         }
 
-        .section-heading {
+        .section-title {
             color: #17365d;
-            font-size: 18px;
-            margin-bottom: 19px;
+            font-size: 20px;
+            margin-bottom: 7px;
         }
+
+        .section-description {
+            color: #64748b;
+            font-size: 13px;
+            margin-bottom: 22px;
+        }
+
+        /* INFORMATION CARDS */
 
         .details-grid {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 14px;
+            gap: 18px;
         }
 
         .detail-item {
             background: #f8fafc;
-            border: 1px solid #e2e8f0;
-            border-radius: 9px;
-            padding: 17px;
-            transition: 0.2s;
+            border: 1px solid #e5eaf2;
+            border-radius: 10px;
+            padding: 20px;
             min-width: 0;
+            transition: 0.2s;
         }
 
         .detail-item:hover {
-            background: #f5f9ff;
             border-color: #bfdbfe;
+            background: #f5f9ff;
         }
 
         .detail-label {
             color: #64748b;
-            font-size: 11px;
-            margin-bottom: 8px;
+            font-size: 12px;
+            margin-bottom: 7px;
         }
 
         .detail-value {
             color: #17365d;
-            font-size: 14px;
+            font-size: 16px;
             font-weight: bold;
-            line-height: 1.5;
             overflow-wrap: anywhere;
         }
 
@@ -274,38 +338,38 @@
         .info-box {
             display: flex;
             align-items: flex-start;
-            gap: 12px;
-            background: #eff6ff;
-            border: 1px solid #dbeafe;
+            gap: 14px;
+            background: #eaf2ff;
+            border: 1px solid #d7e6ff;
             border-left: 4px solid #2563eb;
-            border-radius: 9px;
-            padding: 18px;
-            margin-top: 23px;
+            border-radius: 10px;
+            padding: 22px;
+            margin-top: 28px;
         }
 
         .info-icon {
-            width: 27px;
-            height: 27px;
-            min-width: 27px;
+            width: 34px;
+            height: 34px;
+            min-width: 34px;
             background: #dbeafe;
             color: #1d4ed8;
             border-radius: 50%;
             display: flex;
-            align-items: center;
             justify-content: center;
+            align-items: center;
             font-weight: bold;
-            font-size: 14px;
+            font-size: 16px;
         }
 
         .info-content h3 {
             color: #17365d;
-            font-size: 14px;
-            margin-bottom: 7px;
+            font-size: 16px;
+            margin-bottom: 6px;
         }
 
         .info-content p {
-            color: #475569;
-            font-size: 12px;
+            color: #52657e;
+            font-size: 13px;
             line-height: 1.7;
         }
 
@@ -314,20 +378,20 @@
         .actions {
             display: flex;
             align-items: center;
-            gap: 11px;
             flex-wrap: wrap;
-            margin-top: 24px;
+            gap: 12px;
+            margin-top: 28px;
         }
 
         .button {
             display: inline-flex;
             justify-content: center;
             align-items: center;
-            gap: 7px;
-            padding: 12px 19px;
-            border-radius: 7px;
+            gap: 8px;
+            padding: 13px 21px;
+            border-radius: 8px;
             text-decoration: none;
-            font-size: 12px;
+            font-size: 13px;
             font-weight: bold;
             transition: 0.2s;
         }
@@ -354,90 +418,112 @@
         /* FOOTER */
 
         .footer {
+            background: #142d4e;
+            color: #cbd5e1;
             text-align: center;
-            padding: 23px;
-            color: #94a3b8;
+            padding: 24px 15px;
+            margin-top: 50px;
             font-size: 12px;
-            margin-top: 35px;
-            border-top: 1px solid #e5eaf2;
+        }
+
+        .footer strong {
+            color: white;
         }
 
         /* ACCESSIBILITY */
 
-        .nav-actions a:focus-visible,
-        .button:focus-visible,
-        .logout:focus-visible {
+        a:focus-visible,
+        button:focus-visible {
             outline: 3px solid #60a5fa;
             outline-offset: 3px;
         }
 
-        /* RESPONSIVE DESIGN */
+        /* TABLET */
+
+        @media (max-width: 900px) {
+            .main-container {
+                padding: 0 20px;
+            }
+
+            .hero {
+                padding: 35px;
+            }
+
+            .hero h1 {
+                font-size: 30px;
+            }
+        }
+
+        /* MOBILE */
 
         @media (max-width: 600px) {
 
-            .navbar {
-                padding: 13px 15px;
-            }
-
             .navbar-inner {
+                padding: 14px 16px;
                 flex-wrap: wrap;
-                gap: 10px;
+                gap: 12px;
             }
 
             .brand {
-                font-size: 19px;
+                font-size: 20px;
             }
 
             .nav-actions {
-                gap: 6px;
+                gap: 7px;
             }
 
             .nav-actions a,
             .logout {
-                padding: 8px 9px;
+                padding: 9px 11px;
                 font-size: 11px;
             }
 
             .main-container {
-                margin-top: 23px;
+                margin-top: 22px;
                 padding: 0 15px;
             }
 
-            .page-heading h1 {
-                font-size: 22px;
+            .hero {
+                min-height: 220px;
+                padding: 27px 21px;
+                margin-bottom: 27px;
             }
 
-            .workspace-banner {
-                padding: 25px 19px;
-                min-height: 165px;
+            .hero h1 {
+                font-size: 26px;
             }
 
-            .workspace-banner h2 {
-                font-size: 20px;
+            .hero p {
+                font-size: 13px;
             }
 
-            .banner-content {
-                padding-right: 60px;
+            .section-header h2 {
+                font-size: 23px;
             }
 
-            .building-icon {
-                right: 14px;
-                top: 28px;
-                width: 40px;
-                height: 40px;
+            .workspace-header {
+                padding: 25px 20px;
+            }
+
+            .workspace-header h2 {
+                font-size: 23px;
             }
 
             .details-section {
-                padding: 19px;
+                padding: 20px;
             }
 
             .details-grid {
                 grid-template-columns: 1fr;
-                gap: 11px;
+                gap: 12px;
             }
 
             .detail-item {
-                padding: 15px;
+                padding: 17px;
+            }
+
+            .info-box {
+                padding: 16px;
             }
 
             .actions {
@@ -447,10 +533,29 @@
 
             .button {
                 width: 100%;
+                padding: 13px;
             }
 
-            .info-box {
-                padding: 15px;
+            .footer {
+                margin-top: 35px;
+            }
+        }
+
+        /* SMALL MOBILE */
+
+        @media (max-width: 360px) {
+            .nav-actions a,
+            .logout {
+                padding: 8px;
+                font-size: 10px;
+            }
+
+            .hero h1 {
+                font-size: 23px;
+            }
+
+            .workspace-header h2 {
+                font-size: 20px;
             }
         }
     </style>
@@ -498,56 +603,86 @@
 
     <main class="main-container">
 
-        <!-- PAGE HEADING -->
+        <!-- HERO SECTION -->
 
-        <div class="page-heading">
+        <section class="hero">
 
-            <h1>Explore Your Workspace</h1>
+            <div class="hero-content">
+
+                <span class="hero-label">
+                    WORKSPACE BOOKING PLATFORM
+                </span>
+
+                <h1>
+                    Explore Your
+                    <span>Workspace.</span>
+                </h1>
+
+                <p>
+                    Review your selected workspace and branch location.
+                    Explore the available seating options and continue
+                    to make your reservation.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- BREADCRUMB -->
+
+        <div class="breadcrumb">
+
+            <a href="{{ url_for('workspaces') }}">
+                Workspaces
+            </a>
+
+            <span>›</span>
+
+            <span>Workspace Details</span>
+
+        </div>
+
+        <!-- SECTION HEADER -->
+
+        <div class="section-header">
+
+            <h2>Workspace Overview</h2>
 
             <p>
-                Discover workspace details, review its location
-                and explore seating options for your reservation.
+                Review the details of your selected workspace and location.
             </p>
 
         </div>
 
         <!-- WORKSPACE CARD -->
 
-        <div class="workspace-card">
+        <article class="workspace-card">
 
-            <!-- WORKSPACE BANNER -->
+            <!-- WORKSPACE HEADER -->
 
-            <div class="workspace-banner">
+            <div class="workspace-header">
 
-                <svg
-                    class="building-icon"
-                    viewBox="0 0 24 24"
-                    xmlns="http://www.w3.org/2000/svg"
-                    aria-hidden="true"
-                >
+                <div class="workspace-header-content">
 
-                    <rect x="4" y="2" width="16" height="20" rx="1"/>
-                    <path d="M8 6h2"/>
-                    <path d="M14 6h2"/>
-                    <path d="M8 10h2"/>
-                    <path d="M14 10h2"/>
-                    <path d="M8 14h2"/>
-                    <path d="M14 14h2"/>
-                    <path d="M10 22v-4h4v4"/>
-
-                </svg>
-
-                <div class="banner-content">
-
-                    <span class="hero-label">
-                        WORKSPACE OVERVIEW
+                    <span class="workspace-label">
+                        WORKSPACE DETAILS
                     </span>
 
-                    <h2>{{ workspace['workspace_name'] }}</h2>
+                    <h2>
+                        {{ workspace['workspace_name'] }}
+                    </h2>
 
-                    <p class="banner-location">
-                        📍 {{ workspace['location'] }}
+                    <p class="workspace-location">
+                        📍 {{ branch['city'] or branch['location'] }}
                     </p>
+
+                    {% if branch['address'] %}
+
+                        <p class="workspace-location">
+                            {{ branch['address'] }}
+                        </p>
+
+                    {% endif %}
 
                     <span class="status">
                         ● Active Workspace
@@ -557,13 +692,17 @@
 
             </div>
 
-            <!-- WORKSPACE INFORMATION -->
+            <!-- DETAILS SECTION -->
 
             <section class="details-section">
 
-                <h3 class="section-heading">
+                <h3 class="section-title">
                     About This Workspace
                 </h3>
+
+                <p class="section-description">
+                    Here is the information about your selected workspace.
+                </p>
 
                 <div class="details-grid">
 
@@ -594,11 +733,11 @@
                     <div class="detail-item">
 
                         <p class="detail-label">
-                            Location
+                            Branch Location
                         </p>
 
                         <h4 class="detail-value">
-                            {{ workspace['location'] }}
+                            {{ branch['city'] or branch['location'] }}
                         </h4>
 
                     </div>
@@ -632,10 +771,10 @@
                         </h3>
 
                         <p>
-                            Explore the available seats, select your
-                            preferred reservation date and time slot,
-                            and choose up to 5 seats to complete your
-                            booking.
+                            Explore the available seats at this location.
+                            Select your preferred booking date and time slot,
+                            choose up to 5 available seats and complete
+                            your reservation.
                         </p>
 
                     </div>
@@ -648,9 +787,14 @@
 
                     <a
                         class="button primary-button"
-                        href="{{ url_for('display_seats', workspace_id=workspace['id']) }}"
+                        href="{{ url_for(
+                            'display_seats',
+                            workspace_id=workspace['id'],
+                            branch_id=branch['id']
+                        ) }}"
                     >
                         View Available Seats →
+
                     </a>
 
                     <a
@@ -658,22 +802,25 @@
                         href="{{ url_for('workspaces') }}"
                     >
                         ← Back to Workspaces
+
                     </a>
 
                 </div>
 
             </section>
 
-        </div>
+        </article>
 
     </main>
 
     <!-- FOOTER -->
 
     <footer class="footer">
-        © 2026 Book My Seat. All rights reserved.
+
+        © 2026 <strong>Book My Seat</strong>.
+        All rights reserved.
+
     </footer>
 
 </body>
-
 </html>

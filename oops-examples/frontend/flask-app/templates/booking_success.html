@@ -5,6 +5,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Booking Confirmed | Book My Seat</title>
 
     <style>
@@ -21,24 +22,28 @@
             min-height: 100vh;
         }
 
+        /* NAVBAR */
+
         .navbar {
+            width: 100%;
             background: #142d4e;
             color: white;
-            padding: 15px 20px;
+            padding: 16px 5%;
+            box-shadow: 0 3px 12px rgba(15, 23, 42, 0.12);
         }
 
         .navbar-inner {
-            max-width: 950px;
+            max-width: 1100px;
             margin: 0 auto;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 15px;
         }
 
         .brand {
             font-size: 23px;
             font-weight: bold;
+            letter-spacing: 0.2px;
         }
 
         .brand span {
@@ -48,37 +53,53 @@
         .navbar a {
             color: white;
             text-decoration: none;
+            background: #2563eb;
+            padding: 11px 20px;
+            border-radius: 7px;
             font-size: 13px;
             font-weight: bold;
-            background: #2563eb;
-            padding: 10px 17px;
-            border-radius: 7px;
+            transition: 0.2s;
         }
 
+        .navbar a:hover {
+            background: #1d4ed8;
+        }
+
+        /* MAIN PAGE */
+
         .main-container {
-            max-width: 850px;
             width: 100%;
-            margin: 35px auto;
+            max-width: 1000px;
+            margin: 40px auto;
             padding: 0 20px;
         }
 
+        /* MAIN WHITE CARD */
+
         .confirmation-card {
-            background: white;
-            border-radius: 12px;
-            padding: 35px;
-            box-shadow: 0 5px 20px rgba(15, 23, 42, 0.06);
+            display: block;
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 38px;
+            box-shadow: 0 8px 30px rgba(15, 23, 42, 0.09);
         }
 
-        /* Success Header */
+        /* SUCCESS HEADER */
 
         .success-header {
             text-align: center;
-            margin-bottom: 25px;
+            padding: 10px 10px 28px;
+            border-bottom: 1px solid #e2e8f0;
+            margin-bottom: 26px;
         }
 
         .success-icon {
-            width: 75px;
-            height: 75px;
+            width: 78px;
+            height: 78px;
             background: #dcfce7;
             color: #15803d;
             border: 5px solid #bbf7d0;
@@ -86,80 +107,129 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            font-size: 40px;
+            font-size: 42px;
             font-weight: bold;
-            margin: 0 auto 15px;
+            margin: 0 auto 17px;
         }
 
         .success-header h1 {
             color: #17365d;
-            font-size: 26px;
-            margin-bottom: 10px;
+            font-size: 28px;
+            margin-bottom: 11px;
         }
 
         .success-header p {
             color: #64748b;
             font-size: 14px;
-            line-height: 1.6;
+            line-height: 1.7;
         }
 
-        /* Reference */
+        .success-label {
+            display: inline-block;
+            margin-top: 16px;
+            background: #dcfce7;
+            color: #15803d;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        /* BOOKING REFERENCE */
 
         .reference-box {
-            background: linear-gradient(135deg, #eff6ff, #dbeafe);
+            background: #eff6ff;
             border: 1px solid #bfdbfe;
-            border-radius: 12px;
-            padding: 23px;
+            border-radius: 13px;
+            padding: 26px;
             text-align: center;
-            margin-bottom: 22px;
+            margin-bottom: 25px;
         }
 
         .reference-label {
             color: #475569;
             font-size: 12px;
             font-weight: bold;
-            letter-spacing: 1px;
-            margin-bottom: 12px;
+            letter-spacing: 1.3px;
+            margin-bottom: 13px;
         }
 
         .reference-value {
             color: #17365d;
-            font-size: 25px;
+            font-size: 26px;
             font-weight: bold;
             overflow-wrap: anywhere;
+            line-height: 1.5;
         }
 
         .copy-button {
-            margin-top: 15px;
-            padding: 10px 18px;
+            margin-top: 16px;
+            padding: 11px 20px;
             border: 1px solid #2563eb;
-            border-radius: 7px;
+            border-radius: 8px;
             color: #2563eb;
             background: white;
             cursor: pointer;
             font-size: 13px;
             font-weight: bold;
+            transition: 0.2s;
         }
 
         .copy-button:hover {
-            background: #dbeafe;
+            background: #2563eb;
+            color: white;
         }
 
-        /* Details */
+        /* QR CODE */
+
+        .qr-section {
+            margin-top: 27px;
+            padding-top: 23px;
+            border-top: 1px solid #bfdbfe;
+        }
+
+        .qr-section h3 {
+            color: #17365d;
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .qr-section p {
+            color: #64748b;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-top: 10px;
+        }
+
+        .qr-image {
+            display: block;
+            width: 180px;
+            height: 180px;
+            object-fit: contain;
+            background: white;
+            padding: 10px;
+            border-radius: 12px;
+            border: 1px solid #dbeafe;
+            margin: 15px auto 0;
+        }
+
+        /* DETAIL SECTIONS */
 
         .details-section {
+            display: block;
+            width: 100%;
             background: #f8fafc;
             border: 1px solid #e2e8f0;
-            border-radius: 12px;
-            padding: 23px;
-            margin-bottom: 20px;
+            border-radius: 13px;
+            padding: 24px;
+            margin-bottom: 21px;
         }
 
         .section-heading {
             color: #17365d;
-            font-size: 18px;
-            margin-bottom: 12px;
-            padding-bottom: 12px;
+            font-size: 19px;
+            margin-bottom: 14px;
+            padding-bottom: 14px;
             border-bottom: 1px solid #e2e8f0;
         }
 
@@ -167,15 +237,16 @@
             display: flex;
             justify-content: space-between;
             align-items: flex-start;
-            gap: 15px;
-            padding: 13px 0;
+            gap: 20px;
+            padding: 14px 0;
             border-bottom: 1px solid #e9eef5;
             font-size: 14px;
-            line-height: 1.5;
+            line-height: 1.6;
         }
 
         .detail-row:last-child {
             border-bottom: none;
+            padding-bottom: 2px;
         }
 
         .detail-label {
@@ -191,24 +262,28 @@
         }
 
         .status {
+            display: inline-block;
             background: #dcfce7;
             color: #15803d;
-            padding: 6px 13px;
+            padding: 7px 14px;
             border-radius: 20px;
             font-size: 12px;
             font-weight: bold;
         }
 
-        /* Seats */
+        /* SEAT DETAILS */
 
         .seat-list {
             display: flex;
             flex-wrap: wrap;
             gap: 12px;
-            margin-top: 16px;
+            margin-top: 18px;
         }
 
         .seat-item {
+            display: flex;
+            align-items: center;
+            gap: 9px;
             background: white;
             border: 1px solid #bbf7d0;
             border-radius: 9px;
@@ -218,21 +293,26 @@
             font-size: 14px;
         }
 
-        /* Buttons */
+        .seat-icon {
+            color: #16a34a;
+            font-size: 17px;
+        }
+
+        /* ACTION BUTTONS */
 
         .button-container {
             display: flex;
             justify-content: center;
             flex-wrap: wrap;
-            gap: 14px;
-            margin-top: 28px;
+            gap: 15px;
+            margin-top: 30px;
         }
 
         .btn {
             display: inline-block;
             text-decoration: none;
-            padding: 13px 22px;
-            border-radius: 7px;
+            padding: 14px 25px;
+            border-radius: 8px;
             font-size: 13px;
             font-weight: bold;
             text-align: center;
@@ -246,6 +326,7 @@
 
         .primary-btn:hover {
             background: #1d4ed8;
+            transform: translateY(-1px);
         }
 
         .secondary-btn {
@@ -257,11 +338,14 @@
             background: #cbd5e1;
         }
 
+        /* FOOTER */
+
         .footer-note {
             text-align: center;
             color: #94a3b8;
             font-size: 12px;
-            margin-top: 22px;
+            margin-top: 27px;
+            line-height: 1.7;
         }
 
         button:focus-visible,
@@ -270,7 +354,7 @@
             outline-offset: 3px;
         }
 
-        /* Responsive */
+        /* RESPONSIVE DESIGN */
 
         @media (max-width: 600px) {
 
@@ -282,17 +366,32 @@
                 font-size: 20px;
             }
 
+            .navbar a {
+                padding: 9px 14px;
+            }
+
             .main-container {
-                margin: 24px auto;
-                padding: 0 13px;
+                margin: 22px auto;
+                padding: 0 12px;
             }
 
             .confirmation-card {
-                padding: 23px 16px;
+                padding: 23px 15px;
+                border-radius: 12px;
             }
 
             .success-header h1 {
                 font-size: 23px;
+            }
+
+            .success-icon {
+                width: 70px;
+                height: 70px;
+                font-size: 36px;
+            }
+
+            .reference-box {
+                padding: 21px 13px;
             }
 
             .reference-value {
@@ -300,12 +399,24 @@
             }
 
             .details-section {
-                padding: 18px 14px;
+                padding: 19px 14px;
+            }
+
+            .section-heading {
+                font-size: 17px;
             }
 
             .detail-row {
                 font-size: 13px;
                 gap: 10px;
+            }
+
+            .detail-label {
+                max-width: 42%;
+            }
+
+            .detail-value {
+                max-width: 58%;
             }
 
             .button-container {
@@ -315,31 +426,44 @@
             .btn {
                 width: 100%;
             }
+
+            .qr-image {
+                width: 160px;
+                height: 160px;
+            }
         }
+
     </style>
 </head>
 
 <body>
 
-    <!-- Navbar -->
+    <!-- NAVBAR -->
 
     <nav class="navbar">
+
         <div class="navbar-inner">
 
             <div class="brand">
                 Book <span>My</span> Seat
             </div>
 
-            <a href="{{ url_for('workspaces') }}">Home</a>
+            <a href="{{ url_for('workspaces') }}">
+                Home
+            </a>
 
         </div>
+
     </nav>
+
+
+    <!-- MAIN CONTENT -->
 
     <main class="main-container">
 
         <div class="confirmation-card">
 
-            <!-- Success Message -->
+            <!-- SUCCESS MESSAGE -->
 
             <div class="success-header">
 
@@ -349,11 +473,17 @@
 
                 <p>
                     Your workspace reservation has been completed successfully.
+                    Your booking details are shown below.
                 </p>
+
+                <span class="success-label">
+                    ✓ Reservation Successful
+                </span>
 
             </div>
 
-            <!-- Booking Reference -->
+
+            <!-- BOOKING REFERENCE AND QR -->
 
             <div class="reference-box">
 
@@ -365,25 +495,38 @@
                     {{ booking["booking_reference"] }}
                 </div>
 
-                <button type="button"
-                        class="copy-button"
-                        onclick="copyReference()">
+                <button
+                    type="button"
+                    class="copy-button"
+                    onclick="copyReference()">
+
                     Copy Reference ID
+
                 </button>
-                <div style="margin-top: 20px; text-align: center;">
-    <h3>Booking QR Code</h3>
 
-    <img src="{{ url_for('static', filename=qr_filename) }}"
-     alt="Booking QR Code"
-     width="180"
-     height="180">
 
-    <p>Scan this QR code to view your booking reference.</p>
-</div>
+                <!-- QR CODE -->
+
+                <div class="qr-section">
+
+                    <h3>Booking QR Code</h3>
+
+                    <p>
+                        Keep this QR code ready for booking verification.
+                    </p>
+
+                    <img
+                        src="{{ url_for('static', filename=qr_filename) }}"
+                        alt="Booking QR Code"
+                        class="qr-image"
+                    >
+
+                </div>
 
             </div>
 
-            <!-- Booking Details -->
+
+            <!-- BOOKING DETAILS -->
 
             <section class="details-section">
 
@@ -392,56 +535,132 @@
                 </h2>
 
                 <div class="detail-row">
-                    <span class="detail-label">Workspace</span>
+
+                    <span class="detail-label">
+                        Workspace
+                    </span>
+
                     <span class="detail-value">
                         {{ booking["workspace_name"] }}
                     </span>
+
                 </div>
 
+
                 <div class="detail-row">
-                    <span class="detail-label">Location</span>
-                    <span class="detail-value">
-                        {{ booking["location"] }}
+
+                    <span class="detail-label">
+                        Branch Location
                     </span>
+
+                    <span class="detail-value">
+
+                        {% if booking["branch_city"] and booking["branch_city"] != booking["branch_location"] %}
+
+                            {{ booking["branch_location"] }},
+                            {{ booking["branch_city"] }}
+
+                        {% else %}
+
+                            {{ booking["branch_city"] or booking["branch_location"] }}
+
+                        {% endif %}
+
+                    </span>
+
                 </div>
 
+
+                {% if booking["branch_address"] %}
+
+                    <div class="detail-row">
+
+                        <span class="detail-label">
+                            Full Address
+                        </span>
+
+                        <span class="detail-value">
+                            {{ booking["branch_address"] }}
+                        </span>
+
+                    </div>
+
+                {% endif %}
+
+
                 <div class="detail-row">
-                    <span class="detail-label">Reservation Date</span>
+
+                    <span class="detail-label">
+                        Reservation Date
+                    </span>
+
                     <span class="detail-value">
                         {{ booking["reservation_date"] }}
                     </span>
+
                 </div>
 
+
+                <!-- DYNAMIC TIME SLOT -->
+
                 <div class="detail-row">
-                    <span class="detail-label">Time Slot</span>
-                    <span class="detail-value">
-                        {% for slot in slot_options %}
-                            {% if slot.number == booking["slot_number"] %}
-                                {{ slot.label }}
-                            {% endif %}
-                        {% endfor %}
+
+                    <span class="detail-label">
+                        Time Slot
                     </span>
+
+                    <span class="detail-value">
+
+                        {% if booking["slot_name"] %}
+
+                            {{ booking["slot_name"] }}
+                            ({{ booking["slot_start_time"] }} -
+                            {{ booking["slot_end_time"] }})
+
+                        {% else %}
+
+                            Time slot details unavailable
+
+                        {% endif %}
+
+                    </span>
+
                 </div>
 
+
                 <div class="detail-row">
-                    <span class="detail-label">Total Seats</span>
+
+                    <span class="detail-label">
+                        Total Seats
+                    </span>
+
                     <span class="detail-value">
                         {{ bookings|length }}
                     </span>
+
                 </div>
 
+
                 <div class="detail-row">
-                    <span class="detail-label">Booking Status</span>
+
+                    <span class="detail-label">
+                        Booking Status
+                    </span>
+
                     <span class="detail-value">
+
                         <span class="status">
                             {{ booking["booking_status"] }}
                         </span>
+
                     </span>
+
                 </div>
 
             </section>
 
-            <!-- Selected Seats -->
+
+            <!-- SELECTED SEATS -->
 
             <section class="details-section">
 
@@ -454,7 +673,11 @@
                     {% for item in bookings %}
 
                         <div class="seat-item">
+
+                            <span class="seat-icon">✓</span>
+
                             Seat {{ item["seat_number"] }}
+
                         </div>
 
                     {% endfor %}
@@ -463,7 +686,8 @@
 
             </section>
 
-            <!-- Customer Details -->
+
+            <!-- CONTACT DETAILS -->
 
             <section class="details-section">
 
@@ -472,53 +696,88 @@
                 </h2>
 
                 <div class="detail-row">
-                    <span class="detail-label">Name</span>
+
+                    <span class="detail-label">
+                        Name
+                    </span>
+
                     <span class="detail-value">
                         {{ booking["contact_name"] }}
                     </span>
+
                 </div>
 
+
                 <div class="detail-row">
-                    <span class="detail-label">Phone</span>
+
+                    <span class="detail-label">
+                        Phone
+                    </span>
+
                     <span class="detail-value">
                         {{ booking["contact_phone"] }}
                     </span>
+
                 </div>
 
+
                 <div class="detail-row">
-                    <span class="detail-label">Email</span>
+
+                    <span class="detail-label">
+                        Email
+                    </span>
+
                     <span class="detail-value">
                         {{ booking["contact_email"] }}
                     </span>
+
                 </div>
 
             </section>
 
-            <!-- Navigation -->
+
+            <!-- NAVIGATION BUTTONS -->
 
             <div class="button-container">
 
-                <a href="{{ url_for('my_bookings') }}"
-                   class="btn primary-btn">
+                <a
+                    href="{{ url_for('my_bookings') }}"
+                    class="btn primary-btn">
+
                     View My Bookings →
+
                 </a>
 
-                <a href="{{ url_for('workspaces') }}"
-                   class="btn secondary-btn">
+
+                <a
+                    href="{{ url_for('workspaces') }}"
+                    class="btn secondary-btn">
+
                     Back to Workspaces
+
                 </a>
 
             </div>
 
+
+            <!-- FOOTER -->
+
             <p class="footer-note">
+
                 Thank you for choosing Book My Seat!
+
+                <br>
+
+                We look forward to welcoming you.
+
             </p>
 
         </div>
 
     </main>
 
-    <!-- Copy Reference ID -->
+
+    <!-- COPY BOOKING REFERENCE -->
 
     <script>
 
@@ -555,10 +814,13 @@
                 document.body.removeChild(tempInput);
 
                 button.textContent = copied ? "Copied!" : "Copy failed";
+
             }
+
         }
 
     </script>
 
 </body>
+
 </html>

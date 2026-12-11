@@ -5,7 +5,6 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Manage Workspaces | Book My Seat</title>
 
     <style>
@@ -21,16 +20,23 @@
             color: #1e293b;
         }
 
-        /* Navbar */
-        .navbar {
-            background: #142d4e;
+        .main-container {
+            max-width: 1050px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        /* Admin Header */
+        .welcome {
+            background: linear-gradient(135deg, #142d4e, #1d426d);
             color: white;
-            padding: 15px 20px;
+            padding: 22px 28px;
+            border-radius: 13px;
+            box-shadow: 0 5px 15px rgba(20, 45, 78, 0.15);
+            margin-bottom: 18px;
         }
 
         .navbar-inner {
-            max-width: 1005px;
-            margin: 0 auto;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -44,29 +50,7 @@
         }
 
         .brand span {
-            color: #60a5fa;
-        }
-
-        .navbar-actions {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .navbar-actions a {
-            color: white;
-            text-decoration: none;
-            background: #2563eb;
-            padding: 10px 15px;
-            border-radius: 7px;
-            font-size: 13px;
-            font-weight: bold;
-            white-space: nowrap;
-            transition: 0.2s;
-        }
-
-        .navbar-actions a:hover {
-            background: #1d4ed8;
+            color: #42c5b5;
         }
 
         .navbar-actions form {
@@ -74,44 +58,64 @@
         }
 
         .logout-button {
-            background: #dc2626;
+            background: #dc3545;
             color: white;
-            border: none;
-            padding: 10px 15px;
+            border: 1px solid #dc3545;
+            padding: 9px 17px;
             border-radius: 7px;
-            font-size: 13px;
-            font-weight: bold;
             cursor: pointer;
-            white-space: nowrap;
+            font-size: 14px;
+            font-weight: bold;
             transition: 0.2s;
         }
 
         .logout-button:hover {
-            background: #b91c1c;
+            background: #b02a37;
+            border-color: #b02a37;
         }
 
-        /* Main container */
-        .main-container {
-            max-width: 1050px;
-            margin: 35px auto;
-            padding: 0 20px;
+        .header-divider {
+            border: 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            margin: 19px 0;
         }
 
-        /* Page heading */
-        .page-heading {
-            margin-bottom: 25px;
+        .page-label {
+            color: #42c5b5;
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 1.5px;
+            margin-bottom: 5px;
         }
 
         .page-heading h1 {
-            color: #17365d;
-            font-size: 27px;
-            margin-bottom: 9px;
+            font-size: 25px;
+            margin-bottom: 6px;
+            color: white;
         }
 
         .page-heading p {
-            color: #64748b;
-            font-size: 14px;
+            color: #d5e1ef;
+            font-size: 13px;
             line-height: 1.6;
+        }
+
+        .back-button {
+            display: inline-flex;
+            background: white;
+            color: #17365d;
+            text-decoration: none;
+            padding: 10px 16px;
+            border: 1px solid #dbe3ed;
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 22px;
+            transition: 0.2s;
+        }
+
+        .back-button:hover {
+            background: #eff6ff;
         }
 
         /* Section heading */
@@ -215,7 +219,6 @@
             gap: 20px;
         }
 
-        /* Workspace card */
         .workspace-card {
             background: white;
             border: 1px solid #e2e8f0;
@@ -262,11 +265,79 @@
             overflow-wrap: anywhere;
         }
 
+        /* Branch locations */
         .workspace-location {
-            color: #64748b;
+            color: #475569;
             font-size: 13px;
             padding-left: 46px;
+            margin-top: 12px;
+        }
+
+        .branch-list {
+            margin: 10px 0 0 46px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .branch-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 7px;
+            font-size: 12px;
+        }
+
+        .branch-name {
+            color: #334155;
+            line-height: 1.5;
             overflow-wrap: anywhere;
+        }
+
+        .primary-label {
+            color: #2563eb;
+            font-size: 11px;
+            font-weight: bold;
+            margin-left: 4px;
+        }
+
+        .branch-status {
+            font-weight: bold;
+            font-size: 11px;
+            padding: 5px 8px;
+            border-radius: 20px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .branch-status.approved {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .branch-status.pending {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .branch-status.rejected {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .branch-status.default-status {
+            background: #e2e8f0;
+            color: #475569;
+        }
+
+        .no-branches {
+            color: #64748b;
+            font-size: 12px;
+            margin: 10px 0 0 46px;
         }
 
         /* Workspace Owner Status */
@@ -427,40 +498,41 @@
             border-top: 1px solid #e2e8f0;
         }
 
+        /* Keyboard Focus */
+        .logout-button:focus-visible,
+        .back-button:focus-visible,
+        .form-group input:focus-visible,
+        .add-button:focus-visible,
+        .workspace-content input:focus-visible,
+        .action-button:focus-visible {
+            outline: 3px solid #60a5fa;
+            outline-offset: 3px;
+        }
+
         /* Responsive */
         @media (max-width: 700px) {
-            .workspace-list {
-                grid-template-columns: 1fr;
-            }
-
+            .workspace-list,
             .form-grid {
                 grid-template-columns: 1fr;
             }
         }
 
         @media (max-width: 500px) {
-            .navbar-inner {
-                flex-wrap: wrap;
+            .main-container {
+                margin-top: 24px;
+            }
+
+            .welcome {
+                padding: 19px;
             }
 
             .brand {
                 font-size: 20px;
             }
 
-            .navbar-actions {
-                width: 100%;
-                justify-content: space-between;
-                gap: 8px;
-            }
-
-            .navbar-actions a,
             .logout-button {
-                font-size: 11px;
-                padding: 9px 10px;
-            }
-
-            .main-container {
-                margin-top: 24px;
+                font-size: 12px;
+                padding: 9px 11px;
             }
 
             .page-heading h1 {
@@ -480,78 +552,67 @@
                 width: 100%;
             }
 
-            .owner-status {
+            .owner-status,
+            .branch-list,
+            .no-branches {
                 margin-left: 0;
             }
-        }
 
-        @media (max-width: 350px) {
-            .navbar-actions {
-                flex-wrap: wrap;
+            .branch-item {
+                align-items: flex-start;
             }
-        }
-
-        /* Keyboard Focus */
-        .navbar-actions a:focus-visible,
-        .logout-button:focus-visible,
-        .form-group input:focus-visible,
-        .add-button:focus-visible,
-        .workspace-content input:focus-visible,
-        .action-button:focus-visible {
-            outline: 3px solid #60a5fa;
-            outline-offset: 3px;
         }
     </style>
 </head>
 
 <body>
 
-    <!-- Navigation -->
-    <nav class="navbar">
-
-        <div class="navbar-inner">
-
-            <div class="brand">
-                Book <span>My</span> Seat
-            </div>
-
-            <div class="navbar-actions">
-
-                <a href="{{ url_for('admin_dashboard') }}">
-                    ← Admin Dashboard
-                </a>
-
-                <form action="{{ url_for('logout') }}" method="POST">
-
-                    <input type="hidden"
-                           name="csrf_token"
-                           value="{{ csrf_token() }}">
-
-                    <button type="submit" class="logout-button">
-                        ↪ Logout
-                    </button>
-
-                </form>
-
-            </div>
-
-        </div>
-
-    </nav>
-
     <main class="main-container">
 
-        <!-- Page Heading -->
-        <div class="page-heading">
+        <!-- Admin Header -->
+        <header class="welcome">
 
-            <h1>Manage Workspaces</h1>
+            <div class="navbar-inner">
 
-            <p>
-                Add new workspaces, update details, manage workspace seats
-                and view owner assignments.
-            </p>
+                <div class="brand">
+                    Book <span>My</span> Seat - Admin
+                </div>
 
-        </div>
+                <div class="navbar-actions">
+                    <form action="{{ url_for('logout') }}" method="POST">
+                        <input type="hidden"
+                               name="csrf_token"
+                               value="{{ csrf_token() }}">
+
+                        <button type="submit" class="logout-button">
+                            ↪ Logout
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+
+            <hr class="header-divider">
+
+            <div class="page-heading">
+
+                <div class="page-label">ADMINISTRATION</div>
+
+                <h1>▦ Manage Workspaces</h1>
+
+                <p>
+                    Add new workspaces, view all branch locations, update details,
+                    manage workspace seats and view owner assignments.
+                </p>
+
+            </div>
+
+        </header>
+
+        <!-- Back Button -->
+        <a href="{{ url_for('admin_dashboard') }}" class="back-button">
+            ← Back to Admin Dashboard
+        </a>
 
         <!-- Add New Workspace -->
         <section class="add-section">
@@ -632,9 +693,61 @@
 
                                 </div>
 
+                                <!-- All Branch Locations -->
                                 <p class="workspace-location">
-                                    📍 {{ workspace.location }}
+                                    📍 Branch Locations
                                 </p>
+
+                                {% if workspace.branches %}
+
+                                    <div class="branch-list">
+
+                                        {% for branch in workspace.branches %}
+
+                                            <div class="branch-item">
+
+                                                <span class="branch-name">
+
+                                                    {{ branch.location }}
+
+                                                    {% if branch.city and branch.city != branch.location %}
+                                                        , {{ branch.city }}
+                                                    {% endif %}
+
+                                                    {% if branch.is_primary %}
+                                                        <span class="primary-label">
+                                                            (Primary)
+                                                        </span>
+                                                    {% endif %}
+
+                                                </span>
+
+                                                <span class="branch-status
+                                                    {% if branch.status == 'Approved' %}
+                                                        approved
+                                                    {% elif branch.status == 'Pending' %}
+                                                        pending
+                                                    {% elif branch.status == 'Rejected' %}
+                                                        rejected
+                                                    {% else %}
+                                                        default-status
+                                                    {% endif %}">
+                                                    {{ branch.status }}
+                                                </span>
+
+                                            </div>
+
+                                        {% endfor %}
+
+                                    </div>
+
+                                {% else %}
+
+                                    <p class="no-branches">
+                                        No locations added.
+                                    </p>
+
+                                {% endif %}
 
                                 <!-- Owner Assignment Status -->
                                 {% if workspace.assigned_owner %}
@@ -673,7 +786,7 @@
                                            maxlength="100"
                                            required>
 
-                                    <label>Location</label>
+                                    <label>Primary Location</label>
 
                                     <input type="text"
                                            name="location"

@@ -17,20 +17,22 @@
             font-family: Arial, sans-serif;
             background: #f1f5f9;
             color: #1e293b;
+            line-height: 1.5;
         }
 
         /* Navbar */
         .navbar {
-            background: #17365d;
+            background: #142d4e;
             color: white;
-            padding: 15px 0;
+            padding: 16px 0;
+            box-shadow: 0 3px 12px rgba(15, 23, 42, 0.12);
         }
 
         .navbar-inner {
-            max-width: 1450px;
+            max-width: 1500px;
             width: 94%;
             margin: auto;
-            padding: 0 32px;
+            padding: 0 24px;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -38,59 +40,66 @@
 
         .brand {
             font-size: 23px;
-            font-weight: bold;
+            font-weight: 700;
+            letter-spacing: 0.3px;
         }
 
         .brand span {
-            color: #60a5fa;
+            color: #38bdf8;
         }
 
         .navbar a {
             background: #2563eb;
             color: white;
             text-decoration: none;
-            font-size: 12px;
+            font-size: 13px;
             font-weight: 600;
-            padding: 9px 17px;
-            border-radius: 6px;
+            padding: 10px 20px;
+            border-radius: 7px;
+            transition: 0.2s;
         }
 
         .navbar a:hover {
             background: #1d4ed8;
+            transform: translateY(-1px);
         }
 
         /* Main Container */
         .container {
             max-width: 1500px;
             width: 94%;
-            margin: 35px auto;
+            margin: 32px auto;
             padding: 32px;
             background: white;
+            border: 1px solid #e2e8f0;
             border-radius: 14px;
-            box-shadow: 0 5px 25px rgba(0,0,0,0.06);
+            box-shadow: 0 5px 25px rgba(15, 23, 42, 0.05);
         }
 
         /* Page Heading */
         .page-header {
             margin-bottom: 28px;
+            padding-bottom: 22px;
+            border-bottom: 1px solid #e2e8f0;
         }
 
         .page-title {
             display: flex;
             align-items: center;
-            gap: 11px;
-            margin-bottom: 9px;
+            gap: 12px;
+            margin-bottom: 8px;
         }
 
         .page-title h1 {
-            color: #17365d;
-            font-size: 29px;
+            color: #142d4e;
+            font-size: 28px;
+            font-weight: 700;
         }
 
         .heading-icon {
-            width: 28px;
-            height: 28px;
-            stroke: #17365d;
+            width: 29px;
+            height: 29px;
+            stroke: #0d9488;
             stroke-width: 1.8;
             fill: none;
             stroke-linecap: round;
@@ -105,49 +114,52 @@
 
         /* Flash Message */
         .message {
-            background: #dcfce7;
+            background: #ecfdf5;
             color: #166534;
             border: 1px solid #bbf7d0;
+            border-left: 4px solid #16a34a;
             padding: 14px 17px;
             border-radius: 8px;
             margin-bottom: 20px;
             font-size: 14px;
         }
 
-        /* Toolbar */
+        /* Search and Filter */
         .booking-toolbar {
             display: flex;
             justify-content: space-between;
             align-items: center;
             gap: 15px;
-            margin-bottom: 18px;
+            margin-bottom: 20px;
             flex-wrap: wrap;
         }
 
         .booking-search {
             flex: 1;
-            max-width: 430px;
+            max-width: 450px;
         }
 
         .booking-search input,
         .status-filter select {
             width: 100%;
-            padding: 12px 14px;
+            padding: 12px 15px;
             border: 1px solid #cbd5e1;
-            border-radius: 7px;
+            border-radius: 8px;
             font-size: 14px;
             outline: none;
-            background: white;
+            background: #fff;
+            color: #334155;
+            transition: 0.2s;
         }
 
         .booking-search input:focus,
         .status-filter select:focus {
-            border-color: #2563eb;
-            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+            border-color: #0d9488;
+            box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.12);
         }
 
         .status-filter select {
-            min-width: 175px;
+            min-width: 185px;
             cursor: pointer;
         }
 
@@ -155,8 +167,9 @@
         .table-wrapper {
             width: 100%;
             overflow-x: auto;
-            border: 1px solid #e2e8f0;
+            border: 1px solid #dbe3ec;
             border-radius: 10px;
+            background: white;
         }
 
         table {
@@ -166,17 +179,19 @@
         }
 
         th {
-            background: #17365d;
+            background: #142d4e;
             color: white;
-            padding: 16px 13px;
+            padding: 16px 14px;
             font-size: 12px;
+            font-weight: 600;
             text-align: left;
             white-space: nowrap;
+            letter-spacing: 0.2px;
         }
 
         td {
-            padding: 16px 13px;
-            border-bottom: 1px solid #e2e8f0;
+            padding: 15px 14px;
+            border-bottom: 1px solid #e8edf3;
             font-size: 13px;
             color: #475569;
             vertical-align: middle;
@@ -187,7 +202,7 @@
         }
 
         tbody tr:hover td {
-            background: #eaf1f8;
+            background: #eff6ff;
         }
 
         tbody tr:last-child td {
@@ -196,8 +211,8 @@
 
         .booking-id,
         .workspace-name {
-            color: #17365d;
-            font-weight: bold;
+            color: #142d4e;
+            font-weight: 700;
             white-space: nowrap;
         }
 
@@ -280,13 +295,14 @@
             display: inline-block;
             border: none;
             padding: 9px 12px;
-            border-radius: 6px;
+            border-radius: 7px;
             font-size: 12px;
             font-weight: 600;
             white-space: nowrap;
             cursor: pointer;
             text-decoration: none;
             margin: 3px;
+            transition: 0.2s;
         }
 
         .view-details-btn {
@@ -299,12 +315,12 @@
         }
 
         .download-btn {
-            background: #17365d;
+            background: #142d4e;
             color: white;
         }
 
         .download-btn:hover {
-            background: #245080;
+            background: #24476e;
         }
 
         .cancel-btn {
@@ -317,12 +333,12 @@
         }
 
         .check-in-btn {
-            background: #16a34a;
+            background: #0d9488;
             color: white;
         }
 
         .check-in-btn:hover {
-            background: #15803d;
+            background: #0f766e;
         }
 
         .check-out-btn {
@@ -340,7 +356,6 @@
             white-space: nowrap;
         }
 
-        /* Expired Reservation */
         .expired-label {
             display: inline-block;
             background: #fee2e2;
@@ -360,57 +375,59 @@
         /* Empty Bookings */
         .empty {
             text-align: center;
-            padding: 60px 20px;
+            padding: 65px 20px;
             background: #f8fafc;
             border: 1px dashed #cbd5e1;
-            border-radius: 10px;
+            border-radius: 12px;
         }
 
         .empty-icon svg {
-            width: 45px;
-            height: 45px;
-            stroke: #17365d;
+            width: 48px;
+            height: 48px;
+            stroke: #0d9488;
             stroke-width: 1.8;
             fill: none;
-            margin-bottom: 15px;
+            margin-bottom: 16px;
         }
 
         .empty h2 {
-            color: #17365d;
+            color: #142d4e;
             margin-bottom: 10px;
-            font-size: 22px;
+            font-size: 23px;
         }
 
         .empty p {
             color: #64748b;
             font-size: 14px;
-            margin-bottom: 20px;
-            line-height: 1.6;
+            margin-bottom: 22px;
+            line-height: 1.7;
         }
 
         .book-now,
         .back-link {
             display: inline-block;
             text-decoration: none;
-            border-radius: 6px;
+            border-radius: 7px;
             font-size: 14px;
             font-weight: 600;
+            transition: 0.2s;
         }
 
         .book-now {
-            background: #17365d;
+            background: #142d4e;
             color: white;
-            padding: 12px 20px;
+            padding: 12px 22px;
         }
 
         .book-now:hover {
-            background: #245080;
+            background: #24476e;
+            transform: translateY(-1px);
         }
 
         .back-link {
             margin-top: 25px;
             background: #e2e8f0;
-            color: #17365d;
+            color: #142d4e;
             padding: 12px 19px;
         }
 
@@ -431,7 +448,7 @@
             position: fixed;
             z-index: 1000;
             inset: 0;
-            background: rgba(15, 23, 42, 0.65);
+            background: rgba(15, 23, 42, 0.68);
             justify-content: center;
             align-items: center;
             padding: 20px;
@@ -448,15 +465,16 @@
             padding: 30px;
             border-radius: 14px;
             text-align: center;
-            box-shadow: 0 10px 35px rgba(0,0,0,0.2);
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.22);
             animation: popup 0.2s ease;
         }
 
         @keyframes popup {
             from {
-                transform: scale(0.9);
+                transform: scale(0.94);
                 opacity: 0;
             }
+
             to {
                 transform: scale(1);
                 opacity: 1;
@@ -464,7 +482,7 @@
         }
 
         .modal-content h2 {
-            color: #17365d;
+            color: #142d4e;
             font-size: 21px;
             margin-bottom: 12px;
         }
@@ -486,6 +504,7 @@
             justify-content: center;
             align-items: center;
             font-size: 30px;
+            font-weight: bold;
             margin: 0 auto 18px;
         }
 
@@ -499,10 +518,11 @@
         .no-btn {
             padding: 11px 25px;
             border: none;
-            border-radius: 6px;
+            border-radius: 7px;
             cursor: pointer;
             font-size: 14px;
             font-weight: bold;
+            transition: 0.2s;
         }
 
         .yes-btn {
@@ -510,14 +530,22 @@
             color: white;
         }
 
+        .yes-btn:hover {
+            background: #b02a37;
+        }
+
         .no-btn {
             background: #e2e8f0;
-            color: #17365d;
+            color: #142d4e;
+        }
+
+        .no-btn:hover {
+            background: #cbd5e1;
         }
 
         /* Booking Details Popup */
         .details-modal-content {
-            max-width: 540px;
+            max-width: 560px;
             text-align: left;
             max-height: 85vh;
             overflow-y: auto;
@@ -540,7 +568,7 @@
             background: #f8fafc;
             border: 1px solid #e2e8f0;
             border-radius: 8px;
-            padding: 13px;
+            padding: 14px;
             min-width: 0;
         }
 
@@ -553,7 +581,7 @@
 
         .detail-item strong {
             display: block;
-            color: #17365d;
+            color: #142d4e;
             font-size: 14px;
             overflow-wrap: anywhere;
         }
@@ -561,38 +589,31 @@
         .details-close {
             display: block;
             margin-left: auto;
-            padding: 10px 24px;
-            background: #17365d;
+            padding: 10px 25px;
+            background: #142d4e;
             color: white;
             border: none;
-            border-radius: 6px;
+            border-radius: 7px;
             cursor: pointer;
             font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .details-close:hover {
+            background: #24476e;
         }
 
         /* Responsive */
-        @media (max-width: 600px) {
-            .navbar-inner {
-                width: 96%;
-                padding: 0 14px;
-            }
-
-            .brand {
-                font-size: 19px;
-            }
-
+        @media (max-width: 768px) {
             .container {
                 width: 96%;
-                margin: 18px auto;
-                padding: 20px 14px;
+                padding: 22px 16px;
+                margin: 20px auto;
             }
 
-            .page-title h1 {
-                font-size: 24px;
-            }
-
-            .page-header p {
-                font-size: 13px;
+            .navbar-inner {
+                width: 96%;
+                padding: 0 10px;
             }
 
             .booking-toolbar {
@@ -606,6 +627,20 @@
 
             .status-filter select {
                 width: 100%;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .brand {
+                font-size: 19px;
+            }
+
+            .page-title h1 {
+                font-size: 24px;
+            }
+
+            .page-header p {
+                font-size: 13px;
             }
 
             table {
@@ -626,7 +661,7 @@
         a:focus-visible,
         input:focus-visible,
         select:focus-visible {
-            outline: 3px solid #60a5fa;
+            outline: 3px solid #38bdf8;
             outline-offset: 3px;
         }
     </style>
@@ -725,6 +760,16 @@
 
                     <tbody>
                         {% for booking in bookings %}
+
+                            {% set booking_location = booking.branch_location %}
+
+                            {% if booking.branch_location and booking.branch_city
+                                  and booking.branch_city != booking.branch_location %}
+                                {% set booking_location = booking.branch_location ~ ', ' ~ booking.branch_city %}
+                            {% else %}
+                                {% set booking_location = booking.branch_city or booking.branch_location or 'N/A' %}
+                            {% endif %}
+
                             <tr>
 
                                 <!-- Booking Reference -->
@@ -739,7 +784,7 @@
 
                                 <!-- Location -->
                                 <td>
-                                    {{ booking.location }}
+                                    {{ booking_location }}
                                 </td>
 
                                 <!-- Seat -->
@@ -752,16 +797,15 @@
                                     {{ booking.reservation_date or "N/A" }}
                                 </td>
 
-                                <!-- Time Slot -->
+                                <!-- Dynamic Time Slot -->
                                 <td class="date-slot">
-                                    {% for slot in slot_options %}
-                                        {% if booking.slot_number == slot.number %}
-                                            {{ slot.label }}
+                                    {% if booking.slot_name %}
+                                        {{ booking.slot_name }}
+                                        {% if booking.slot_start_time and booking.slot_end_time %}
+                                            ({{ booking.slot_start_time }} - {{ booking.slot_end_time }})
                                         {% endif %}
-                                    {% endfor %}
-
-                                    {% if not booking.slot_number %}
-                                        N/A
+                                    {% else %}
+                                        Time slot details unavailable
                                     {% endif %}
                                 </td>
 
@@ -846,10 +890,10 @@
                                             class="view-details-btn"
                                             data-reference="{{ booking.booking_reference or 'N/A' }}"
                                             data-workspace="{{ booking.workspace_name }}"
-                                            data-location="{{ booking.location }}"
+                                            data-location="{{ booking_location }}"
                                             data-seat="{{ booking.seat_number }}"
                                             data-date="{{ booking.reservation_date or 'N/A' }}"
-                                            data-slot="{% for slot in slot_options %}{% if booking.slot_number == slot.number %}{{ slot.label }}{% endif %}{% endfor %}"
+                                            data-slot="{{ booking.slot_name or 'Time slot details unavailable' }}{% if booking.slot_start_time and booking.slot_end_time %} ({{ booking.slot_start_time }} - {{ booking.slot_end_time }}){% endif %}"
                                             data-status="{{ booking.status }}"
                                             data-attendance="{% if booking.status|trim|lower != 'booked' %}Not Applicable{% elif booking.check_out_time %}Checked Out{% elif booking.check_in_time %}Checked In{% else %}Not Checked In{% endif %}"
                                             data-checkin="{{ booking.check_in_time or 'Not Checked In' }}"

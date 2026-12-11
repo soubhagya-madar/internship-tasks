@@ -16,22 +16,21 @@
 
         body {
             font-family: Arial, sans-serif;
-            background: #f4f7fb;
+            background: #f3f6fa;
             color: #172b4d;
             min-height: 100vh;
         }
 
-        /* ---------------- NAVIGATION ---------------- */
+        /* NAVIGATION */
 
         .navbar {
-            background: #142d4e;
+            background: linear-gradient(120deg, #142d4e, #2563a6);
             color: white;
             padding: 14px 20px;
         }
 
         .navbar-inner {
-            max-width: 1000px;
-            width: 100%;
+            max-width: 1100px;
             margin: auto;
             display: flex;
             justify-content: space-between;
@@ -42,7 +41,6 @@
         .brand {
             font-size: 23px;
             font-weight: bold;
-            letter-spacing: 0.3px;
             white-space: nowrap;
         }
 
@@ -72,7 +70,6 @@
             border: none;
             cursor: pointer;
             white-space: nowrap;
-            transition: 0.2s;
         }
 
         .nav-actions a {
@@ -91,63 +88,62 @@
             background: #b91c1c;
         }
 
-        /* ---------------- MAIN CONTAINER ---------------- */
+        /* MAIN CONTAINER */
 
         .main-container {
-            max-width: 1000px;
+            max-width: 1100px;
             width: 100%;
             margin: 30px auto 40px;
             padding: 0 22px;
         }
 
-        /* ---------------- WORKSPACE HEADER ---------------- */
+        /* WORKSPACE HEADER */
 
         .workspace-header {
             background: linear-gradient(120deg, #142d4e, #2563a6);
             color: white;
-            padding: 32px;
-            min-height: 165px;
-            border-radius: 14px;
-            margin-bottom: 24px;
+            padding: 34px;
+            min-height: 175px;
+            border-radius: 15px;
+            margin-bottom: 25px;
             position: relative;
             overflow: hidden;
-            box-shadow: 0 5px 18px rgba(15, 23, 42, 0.08);
+            box-shadow: 0 7px 22px rgba(15, 23, 42, 0.12);
         }
 
+        .workspace-header::before,
         .workspace-header::after {
             content: "";
             position: absolute;
-            width: 210px;
-            height: 210px;
-            border: 2px solid rgba(255,255,255,0.12);
+            border: 2px solid rgba(255,255,255,0.10);
             border-radius: 50%;
-            right: -55px;
-            top: -100px;
         }
 
         .workspace-header::before {
-            content: "";
-            position: absolute;
-            width: 125px;
-            height: 125px;
-            border: 2px solid rgba(255,255,255,0.10);
-            border-radius: 50%;
-            right: 115px;
-            bottom: -85px;
+            width: 230px;
+            height: 230px;
+            right: -65px;
+            top: -115px;
+        }
+
+        .workspace-header::after {
+            width: 140px;
+            height: 140px;
+            right: 110px;
+            bottom: -95px;
         }
 
         .workspace-building-icon {
             position: absolute;
-            right: 35px;
+            right: 42px;
             top: 35px;
-            width: 60px;
-            height: 60px;
+            width: 65px;
+            height: 65px;
             stroke: #bfdbfe;
             stroke-width: 1.5;
             fill: none;
             stroke-linecap: round;
             stroke-linejoin: round;
-            opacity: 0.9;
             z-index: 1;
         }
 
@@ -155,37 +151,37 @@
             color: #bfdbfe;
             font-size: 11px;
             font-weight: bold;
-            letter-spacing: 1.5px;
-            margin-bottom: 10px;
+            letter-spacing: 1.6px;
+            margin-bottom: 12px;
             position: relative;
             z-index: 1;
         }
 
         .workspace-header h1 {
-            font-size: 25px;
+            font-size: 27px;
             margin-bottom: 10px;
             position: relative;
             z-index: 1;
-            padding-right: 90px;
+            padding-right: 100px;
         }
 
         .workspace-header p {
             color: #e2e8f0;
             font-size: 13px;
-            line-height: 1.6;
+            line-height: 1.7;
             margin-top: 5px;
             position: relative;
             z-index: 1;
         }
 
-        /* ---------------- COMMON PANELS ---------------- */
+        /* COMMON PANELS */
 
         .panel {
             background: white;
-            padding: 27px;
-            border-radius: 13px;
+            padding: 28px;
+            border-radius: 14px;
             border: 1px solid #e5eaf2;
-            box-shadow: 0 3px 14px rgba(15, 23, 42, 0.04);
+            box-shadow: 0 4px 15px rgba(15, 23, 42, 0.045);
             margin-bottom: 25px;
         }
 
@@ -198,11 +194,11 @@
         .panel-description {
             color: #64748b;
             font-size: 13px;
-            line-height: 1.6;
+            line-height: 1.7;
             margin-bottom: 23px;
         }
 
-        /* ---------------- RESERVATION FORM ---------------- */
+        /* RESERVATION FORM */
 
         .reservation-form {
             display: grid;
@@ -233,7 +229,7 @@
             width: 100%;
             padding: 12px 13px;
             border: 1px solid #cbd5e1;
-            border-radius: 7px;
+            border-radius: 8px;
             font-size: 14px;
             color: #334155;
             background: white;
@@ -248,12 +244,11 @@
         }
 
         .availability-button {
-            margin-top: 0;
-            padding: 13px 19px;
+            padding: 13px 20px;
             background: #2563eb;
             color: white;
             border: none;
-            border-radius: 7px;
+            border-radius: 8px;
             font-size: 13px;
             font-weight: bold;
             cursor: pointer;
@@ -266,7 +261,90 @@
             transform: translateY(-2px);
         }
 
-        /* ---------------- SEAT SUMMARY ---------------- */
+        /* TIME SLOT CARDS */
+
+        .slot-heading {
+            margin-top: 24px;
+            margin-bottom: 12px;
+            color: #334155;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .slot-cards {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .slot-card {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            padding: 15px 10px;
+            text-align: left;
+            cursor: pointer;
+            transition: 0.2s;
+            min-width: 0;
+            color: #334155;
+        }
+
+        .slot-card:hover:not(:disabled) {
+            border-color: #2563eb;
+            background: #f8fbff;
+            transform: translateY(-2px);
+        }
+
+        .slot-card.selected {
+            background: #eff6ff;
+            border: 2px solid #2563eb;
+            box-shadow: 0 3px 10px rgba(37, 99, 235, 0.10);
+        }
+
+        .slot-card:disabled {
+            background: #f1f5f9;
+            border-color: #e2e8f0;
+            color: #94a3b8;
+            cursor: not-allowed;
+            opacity: 0.8;
+        }
+
+        .slot-name {
+            display: block;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 7px;
+        }
+
+        .slot-time {
+            display: block;
+            font-size: 11px;
+            color: #64748b;
+            line-height: 1.5;
+        }
+
+        .slot-status {
+            display: block;
+            margin-top: 9px;
+            font-size: 10px;
+            font-weight: bold;
+            color: #15803d;
+        }
+
+        .slot-card.selected .slot-status {
+            color: #1d4ed8;
+        }
+
+        .slot-card:disabled .slot-status {
+            color: #b91c1c;
+        }
+
+        .slot-select {
+            display: none;
+        }
+
+        /* SUMMARY CARDS */
 
         .summary-container {
             display: grid;
@@ -275,8 +353,8 @@
         }
 
         .summary-card {
-            padding: 23px 16px;
-            border-radius: 11px;
+            padding: 24px 16px;
+            border-radius: 12px;
             text-align: center;
             border: 1px solid transparent;
             transition: transform 0.2s;
@@ -287,7 +365,7 @@
         }
 
         .summary-card h3 {
-            font-size: 30px;
+            font-size: 31px;
             margin-bottom: 8px;
         }
 
@@ -314,14 +392,14 @@
             border-color: #fecaca;
         }
 
-        /* ---------------- SEAT SELECTION ---------------- */
+        /* SEAT SELECTION */
 
         .seat-section {
             background: white;
-            padding: 29px;
-            border-radius: 13px;
+            padding: 30px;
+            border-radius: 14px;
             border: 1px solid #e5eaf2;
-            box-shadow: 0 3px 14px rgba(15, 23, 42, 0.04);
+            box-shadow: 0 4px 15px rgba(15, 23, 42, 0.045);
         }
 
         .seat-section h2 {
@@ -348,7 +426,7 @@
             color: #64748b;
             font-size: 13px;
             line-height: 1.7;
-            margin-bottom: 21px;
+            margin-bottom: 20px;
         }
 
         .selection-count {
@@ -363,7 +441,7 @@
             margin-bottom: 22px;
         }
 
-        /* ---------------- SEAT LEGEND ---------------- */
+        /* SEAT LEGEND */
 
         .legend {
             display: flex;
@@ -373,7 +451,7 @@
             background: #f8fafc;
             border: 1px solid #e5eaf2;
             border-radius: 9px;
-            margin-bottom: 26px;
+            margin-bottom: 28px;
         }
 
         .legend-item {
@@ -406,34 +484,60 @@
             border: 2px solid #2563eb;
         }
 
-        /* ---------------- WORKSPACE ENTRANCE ---------------- */
+        .grey {
+            background: #e2e8f0;
+            border: 1px solid #94a3b8;
+        }
+
+        /* ENTRANCE */
 
         .workspace-entrance {
             width: 100%;
             display: flex;
             justify-content: center;
-            margin: 10px auto 27px;
+            margin: 8px auto 34px;
+            position: relative;
+        }
+
+        .workspace-entrance::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 4%;
+            right: 4%;
+            height: 1px;
+            background: #cbd5e1;
         }
 
         .entrance-label {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            min-width: 260px;
+            padding: 13px 22px;
+            border: 1px solid #93c5fd;
+            border-radius: 10px;
+            background: #eff6ff;
+            color: #17365d;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.09);
+        }
+
+        .entrance-icon-wrap {
+            width: 42px;
+            height: 42px;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 9px;
-            width: 190px;
-            padding: 11px 18px;
-            border: 1px dashed #94a3b8;
-            border-radius: 8px;
-            background: #f8fafc;
-            color: #475569;
-            font-size: 11px;
-            font-weight: bold;
-            letter-spacing: 1.2px;
+            background: #dbeafe;
+            border-radius: 9px;
+            flex-shrink: 0;
         }
 
         .entrance-icon {
-            width: 19px;
-            height: 19px;
+            width: 25px;
+            height: 25px;
             stroke: #2563eb;
             stroke-width: 1.8;
             fill: none;
@@ -441,7 +545,51 @@
             stroke-linejoin: round;
         }
 
-        /* ---------------- SEAT GRID ---------------- */
+        .entrance-text {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1.1px;
+        }
+
+        .entrance-text small {
+            color: #64748b;
+            font-size: 9px;
+            font-weight: normal;
+            letter-spacing: 1px;
+        }
+
+        /* FLOOR PLAN */
+
+        .seating-area {
+            max-width: 790px;
+            margin: 0 auto;
+            padding: 32px 22px 30px;
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 15px;
+            position: relative;
+            box-shadow: inset 0 0 0 5px #f1f5f9;
+        }
+
+        .seating-area::before {
+            content: "WORKSPACE FLOOR PLAN";
+            position: absolute;
+            top: -11px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 5px 15px;
+            background: white;
+            border: 1px solid #cbd5e1;
+            border-radius: 20px;
+            color: #64748b;
+            font-size: 9px;
+            font-weight: bold;
+            letter-spacing: 1.3px;
+            white-space: nowrap;
+        }
 
         .seat-container {
             display: grid;
@@ -451,13 +599,14 @@
                 repeat(3, minmax(0, 1fr));
             gap: 14px;
             width: 100%;
-            max-width: 680px;
-            margin: 0 auto 28px;
+            max-width: 690px;
+            margin: 0 auto;
             align-items: stretch;
         }
 
         .seat-aisle {
             min-height: 15px;
+            position: relative;
         }
 
         .seat-card {
@@ -471,6 +620,7 @@
             gap: 9px;
             padding: 13px 7px;
             transition: 0.2s;
+            position: relative;
         }
 
         .available-seat {
@@ -487,7 +637,13 @@
         .booked-seat {
             background: #fef2f2;
             border: 1.5px solid #dc2626;
-            opacity: 0.82;
+            opacity: 0.85;
+        }
+
+        .unavailable-seat {
+            background: #f1f5f9;
+            border: 1.5px solid #cbd5e1;
+            opacity: 0.9;
         }
 
         .selected-seat {
@@ -498,8 +654,8 @@
         }
 
         .seat-icon {
-            width: 28px;
-            height: 28px;
+            width: 29px;
+            height: 29px;
             stroke: #17365d;
             stroke-width: 1.8;
             fill: none;
@@ -526,6 +682,7 @@
             font-size: 11px;
             font-weight: bold;
             text-align: center;
+            line-height: 1.4;
         }
 
         .available-seat .seat-status {
@@ -534,6 +691,10 @@
 
         .booked-seat .seat-status {
             color: #b91c1c;
+        }
+
+        .unavailable-seat .seat-status {
+            color: #64748b;
         }
 
         .selected-seat .seat-status {
@@ -575,19 +736,19 @@
             font-weight: bold;
         }
 
-        /* ---------------- BOOKING BUTTON ---------------- */
+        /* BOOKING BUTTON */
 
         .booking-action {
             text-align: center;
-            padding-top: 5px;
+            padding-top: 27px;
         }
 
         .book-button {
-            padding: 14px 25px;
+            padding: 14px 27px;
             background: #2563eb;
             color: white;
             border: none;
-            border-radius: 7px;
+            border-radius: 8px;
             font-weight: bold;
             cursor: pointer;
             font-size: 14px;
@@ -611,7 +772,7 @@
             font-size: 11px;
         }
 
-        /* ---------------- NAVIGATION LINKS ---------------- */
+        /* NAVIGATION LINKS */
 
         .links {
             margin-top: 25px;
@@ -631,7 +792,7 @@
             text-decoration: underline;
         }
 
-        /* ---------------- BOOKING MODAL ---------------- */
+        /* BOOKING MODAL */
 
         .modal {
             display: none;
@@ -735,7 +896,7 @@
             background: #cbd5e1;
         }
 
-        /* ---------------- FOOTER ---------------- */
+        /* FOOTER */
 
         .footer {
             text-align: center;
@@ -746,7 +907,7 @@
             border-top: 1px solid #e5eaf2;
         }
 
-        /* ---------------- ACCESSIBILITY ---------------- */
+        /* ACCESSIBILITY */
 
         button:focus-visible,
         a:focus-visible,
@@ -756,10 +917,9 @@
             outline-offset: 3px;
         }
 
-        /* ---------------- TABLET ---------------- */
+        /* TABLET */
 
-        @media (max-width: 750px) {
-
+        @media (max-width: 850px) {
             .reservation-form {
                 grid-template-columns: 1fr 1fr;
             }
@@ -769,15 +929,14 @@
                 width: 100%;
             }
 
-            .main-container {
-                max-width: 100%;
+            .slot-cards {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
             }
         }
 
-        /* ---------------- MOBILE ---------------- */
+        /* MOBILE */
 
         @media (max-width: 600px) {
-
             .navbar {
                 padding: 12px 15px;
             }
@@ -806,12 +965,12 @@
             }
 
             .workspace-header {
-                padding: 24px 20px;
-                min-height: 150px;
+                padding: 25px 20px;
+                min-height: 155px;
             }
 
             .workspace-header h1 {
-                font-size: 21px;
+                font-size: 22px;
                 padding-right: 55px;
             }
 
@@ -843,6 +1002,15 @@
                 grid-column: auto;
             }
 
+            .slot-cards {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 9px;
+            }
+
+            .slot-card {
+                padding: 13px 10px;
+            }
+
             .summary-container {
                 gap: 10px;
             }
@@ -868,12 +1036,25 @@
             }
 
             .legend {
-                gap: 13px;
+                gap: 12px;
                 padding: 13px 10px;
             }
 
             .legend-item {
                 font-size: 11px;
+            }
+
+            .workspace-entrance {
+                margin-bottom: 27px;
+            }
+
+            .entrance-label {
+                min-width: 225px;
+                padding: 11px 16px;
+            }
+
+            .seating-area {
+                padding: 25px 10px 19px;
             }
 
             .seat-container {
@@ -918,10 +1099,9 @@
             }
         }
 
-        /* ---------------- SMALL MOBILE ---------------- */
+        /* SMALL MOBILE */
 
         @media (max-width: 350px) {
-
             .navbar-inner {
                 flex-direction: column;
                 align-items: flex-start;
@@ -942,16 +1122,23 @@
             .seat-card {
                 min-height: 112px;
             }
+
+            .slot-name {
+                font-size: 12px;
+            }
+
+            .slot-time {
+                font-size: 10px;
+            }
         }
     </style>
 </head>
 
 <body>
 
-    <!-- ---------------- NAVIGATION ---------------- -->
+    <!-- NAVIGATION -->
 
     <nav class="navbar">
-
         <div class="navbar-inner">
 
             <div class="brand">
@@ -965,7 +1152,6 @@
                 </a>
 
                 <form action="{{ url_for('logout') }}" method="POST">
-
                     <input type="hidden"
                            name="csrf_token"
                            value="{{ csrf_token() }}">
@@ -973,19 +1159,16 @@
                     <button type="submit" class="logout">
                         Logout
                     </button>
-
                 </form>
 
             </div>
-
         </div>
-
     </nav>
 
 
     <main class="main-container">
 
-        <!-- ---------------- WORKSPACE HEADER ---------------- -->
+        <!-- WORKSPACE HEADER -->
 
         <div class="workspace-header">
 
@@ -1006,7 +1189,13 @@
 
             <h1>{{ workspace['workspace_name'] }}</h1>
 
-            <p>📍 {{ workspace['location'] }}</p>
+            <p>
+                📍 {{ branch['city'] or branch['location'] }}
+            </p>
+
+            {% if branch['address'] %}
+                <p>{{ branch['address'] }}</p>
+            {% endif %}
 
             <p>
                 Explore the seating arrangement, check availability
@@ -1016,7 +1205,7 @@
         </div>
 
 
-        <!-- ---------------- RESERVATION DATE AND TIME ---------------- -->
+        <!-- RESERVATION DATE AND TIME -->
 
         <section class="panel">
 
@@ -1031,7 +1220,11 @@
 
             <form class="reservation-form"
                   method="GET"
-                  action="{{ url_for('display_seats', workspace_id=workspace['id']) }}">
+                  action="{{ url_for(
+                      'display_seats',
+                      workspace_id=workspace['id'],
+                      branch_id=branch['id']
+                  ) }}">
 
                 <div class="form-group">
 
@@ -1039,23 +1232,36 @@
                         Reservation Date
                     </label>
 
-                    <input type="date"
-                           id="reservation_date"
-                           name="reservation_date"
-                           value="{{ reservation_date }}"
-                           min="{{ today_date }}"
-                           required>
+                    <select id="reservation_date"
+                            name="reservation_date"
+                            required>
+
+                        <option value="">
+                            Choose a reservation date
+                        </option>
+
+                        {% for booking_date in open_dates %}
+                            <option value="{{ booking_date }}"
+                                {% if booking_date == reservation_date %}selected{% endif %}>
+                                {{ booking_date }}
+                            </option>
+                        {% endfor %}
+
+                    </select>
 
                 </div>
 
+
                 <div class="form-group">
 
-                    <label for="slot_number">
-                        Select Time Slot
+                    <label for="time_slot_id">
+                        Selected Time Slot
                     </label>
 
-                    <select id="slot_number"
-                            name="slot_number">
+                    <select id="time_slot_id"
+                            name="time_slot_id"
+                            class="slot-select"
+                            required>
 
                         <option value="">
                             Choose a time slot
@@ -1063,13 +1269,17 @@
 
                         {% for slot in slot_options %}
 
+                            {% set slot_available = reservation_date > today_date or (reservation_date == today_date and slot.enabled) %}
+
                             <option value="{{ slot.number }}"
-                                {% if slot.number == slot_number %}selected{% endif %}
-                                {% if not slot.enabled %}disabled{% endif %}>
+                                    data-start-time="{{ slot.start_time }}"
+                                    data-slot-enabled="{{ 'true' if slot.enabled else 'false' }}"
+                                    {% if slot.number == slot_number %}selected{% endif %}
+                                    {% if not slot_available %}disabled{% endif %}>
 
                                 {{ slot.label }}
 
-                                {% if not slot.enabled %}
+                                {% if not slot_available %}
                                     (Unavailable)
                                 {% endif %}
 
@@ -1079,7 +1289,38 @@
 
                     </select>
 
+                    <div class="slot-heading">
+                        Choose an available time slot
+                    </div>
+
+                    <div class="slot-cards">
+
+                        {% for slot in slot_options %}
+
+                            <button type="button"
+                                    class="slot-card"
+                                    data-slot-number="{{ slot.number }}">
+
+                                <span class="slot-name">
+                                    {{ slot.label.split('(')[0].strip() }}
+                                </span>
+
+                                <span class="slot-time">
+                                    {{ slot.start_time }}
+                                </span>
+
+                                <span class="slot-status">
+                                    Available
+                                </span>
+
+                            </button>
+
+                        {% endfor %}
+
+                    </div>
+
                 </div>
+
 
                 <button type="submit" class="availability-button">
                     Check Availability →
@@ -1090,7 +1331,7 @@
         </section>
 
 
-        <!-- ---------------- SEAT SUMMARY ---------------- -->
+        <!-- SEAT SUMMARY -->
 
         <section class="panel">
 
@@ -1105,27 +1346,18 @@
             <div class="summary-container">
 
                 <div class="summary-card total">
-
                     <h3>{{ total_seats }}</h3>
-
                     <p>Total Seats</p>
-
                 </div>
 
                 <div class="summary-card available">
-
                     <h3>{{ available_seats }}</h3>
-
                     <p>Available Seats</p>
-
                 </div>
 
                 <div class="summary-card booked">
-
                     <h3>{{ booked_seats }}</h3>
-
                     <p>Booked Seats</p>
-
                 </div>
 
             </div>
@@ -1133,7 +1365,7 @@
         </section>
 
 
-        <!-- ---------------- SEAT SELECTION ---------------- -->
+        <!-- SEAT SELECTION -->
 
         <section class="seat-section">
 
@@ -1164,38 +1396,34 @@
             </p>
 
 
-            <!-- ---------------- SEAT LEGEND ---------------- -->
+            <!-- SEAT LEGEND -->
 
             <div class="legend">
 
                 <div class="legend-item">
-
                     <span class="legend-box green"></span>
-
                     Available
-
                 </div>
 
                 <div class="legend-item">
-
                     <span class="legend-box blue"></span>
-
                     Selected
-
                 </div>
 
                 <div class="legend-item">
-
                     <span class="legend-box red"></span>
-
                     Booked
+                </div>
 
+                <div class="legend-item">
+                    <span class="legend-box grey"></span>
+                    Not Available
                 </div>
 
             </div>
 
 
-            <!-- ---------------- BOOKING FORM ---------------- -->
+            <!-- BOOKING FORM -->
 
             <form id="bookingForm"
                   action="{{ url_for('book_seats') }}"
@@ -1210,142 +1438,151 @@
                        value="{{ reservation_date }}">
 
                 <input type="hidden"
-                       name="slot_number"
+                       name="time_slot_id"
                        value="{{ slot_number }}">
 
 
-                <!-- Workspace Entrance -->
+                <!-- WORKSPACE ENTRANCE -->
 
                 <div class="workspace-entrance">
 
                     <div class="entrance-label">
 
-                        <svg class="entrance-icon"
-                             viewBox="0 0 24 24"
-                             xmlns="http://www.w3.org/2000/svg"
-                             aria-hidden="true">
+                        <div class="entrance-icon-wrap">
 
-                            <path d="M4 21V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v16"/>
-                            <path d="M4 21h16"/>
-                            <path d="M14 12h.01"/>
-                            <path d="M8 21v-5h8v5"/>
+                            <svg class="entrance-icon"
+                                 viewBox="0 0 24 24"
+                                 xmlns="http://www.w3.org/2000/svg"
+                                 aria-hidden="true">
 
-                        </svg>
+                                <path d="M4 21V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v16"/>
+                                <path d="M4 21h16"/>
+                                <path d="M14 12h.01"/>
+                                <path d="M8 21v-5h8v5"/>
 
-                        WORKSPACE ENTRANCE
+                            </svg>
+
+                        </div>
+
+                        <div class="entrance-text">
+                            MAIN ENTRANCE
+                            <small>ENTRY POINT</small>
+                        </div>
 
                     </div>
 
                 </div>
 
 
-                <!-- ---------------- SEAT GRID ---------------- -->
+                <!-- SEATING AREA -->
 
-                <div class="seat-container">
+                <div class="seating-area">
 
-                    {% for seat in seats %}
+                    <div class="seat-container">
 
-                        {% if slot_number and seat['slot_status'] == 'Available' %}
+                        {% for seat in seats %}
 
-                            <div class="seat-card available-seat"
-                                 id="card-{{ seat['id'] }}">
+                            {% if slot_number and seat['slot_status'] == 'Available' %}
 
-                                <svg class="seat-icon"
-                                     viewBox="0 0 24 24"
-                                     xmlns="http://www.w3.org/2000/svg"
-                                     aria-hidden="true">
+                                <div class="seat-card available-seat"
+                                     id="card-{{ seat['id'] }}">
 
-                                    <path d="M3 9h18v3H3z"/>
-                                    <path d="M5 12v8 M19 12v8"/>
-                                    <path d="M8 9V5h8v4"/>
+                                    <svg class="seat-icon"
+                                         viewBox="0 0 24 24"
+                                         xmlns="http://www.w3.org/2000/svg"
+                                         aria-hidden="true">
 
-                                </svg>
+                                        <path d="M3 9h18v3H3z"/>
+                                        <path d="M5 12v8 M19 12v8"/>
+                                        <path d="M8 9V5h8v4"/>
 
-                                <div class="seat-number">
-                                    {{ seat['seat_number'] }}
+                                    </svg>
+
+                                    <div class="seat-number">
+                                        {{ seat['seat_number'] }}
+                                    </div>
+
+                                    <p class="seat-status">
+                                        Available
+                                    </p>
+
+                                    {% if session.get('user_id') and session.get('role') == 'user' %}
+
+                                        <button type="button"
+                                                class="select-button"
+                                                data-seat-id="{{ seat['id'] }}"
+                                                data-seat-number="{{ seat['seat_number'] }}">
+
+                                            Select Seat
+
+                                        </button>
+
+                                    {% else %}
+
+                                        <p>Please login to book.</p>
+
+                                        <a href="{{ url_for('user_login') }}">
+                                            Login
+                                        </a>
+
+                                    {% endif %}
+
                                 </div>
 
-                                <p class="seat-status">
-                                    Available
-                                </p>
+                            {% else %}
 
-                                {% if session.get('user_id') and session.get('role') == 'user' %}
+                                <div class="seat-card {% if slot_number %}booked-seat{% else %}unavailable-seat{% endif %}">
+
+                                    <svg class="seat-icon"
+                                         viewBox="0 0 24 24"
+                                         xmlns="http://www.w3.org/2000/svg"
+                                         aria-hidden="true">
+
+                                        <path d="M3 9h18v3H3z"/>
+                                        <path d="M5 12v8 M19 12v8"/>
+                                        <path d="M8 9V5h8v4"/>
+
+                                    </svg>
+
+                                    <div class="seat-number">
+                                        {{ seat['seat_number'] }}
+                                    </div>
+
+                                    <p class="seat-status">
+
+                                        {% if slot_number %}
+                                            Booked
+                                        {% else %}
+                                            Select a time slot first
+                                        {% endif %}
+
+                                    </p>
 
                                     <button type="button"
-                                            class="select-button"
-                                            data-seat-id="{{ seat['id'] }}"
-                                            data-seat-number="{{ seat['seat_number'] }}">
+                                            class="disabled-button"
+                                            disabled>
 
-                                        Select Seat
+                                        Not Available
 
                                     </button>
 
-                                {% else %}
-
-                                    <p>Please login to book.</p>
-
-                                    <a href="{{ url_for('login') }}">
-                                        Login
-                                    </a>
-
-                                {% endif %}
-
-                            </div>
-
-                        {% else %}
-
-                            <div class="seat-card booked-seat">
-
-                                <svg class="seat-icon"
-                                     viewBox="0 0 24 24"
-                                     xmlns="http://www.w3.org/2000/svg"
-                                     aria-hidden="true">
-
-                                    <path d="M3 9h18v3H3z"/>
-                                    <path d="M5 12v8 M19 12v8"/>
-                                    <path d="M8 9V5h8v4"/>
-
-                                </svg>
-
-                                <div class="seat-number">
-                                    {{ seat['seat_number'] }}
                                 </div>
 
-                                <p class="seat-status">
-
-                                    {% if slot_number %}
-                                        Booked
-                                    {% else %}
-                                        Select a time slot first
-                                    {% endif %}
-
-                                </p>
-
-                                <button type="button"
-                                        class="disabled-button"
-                                        disabled>
-
-                                    Not Available
-
-                                </button>
-
-                            </div>
-
-                        {% endif %}
+                            {% endif %}
 
 
-                        {% if loop.index0 % 5 == 1 %}
+                            {% if loop.index0 % 5 == 1 %}
+                                <div class="seat-aisle"></div>
+                            {% endif %}
 
-                            <div class="seat-aisle"></div>
+                        {% endfor %}
 
-                        {% endif %}
-
-                    {% endfor %}
+                    </div>
 
                 </div>
 
 
-                <!-- ---------------- CONTINUE BOOKING ---------------- -->
+                <!-- CONTINUE BOOKING -->
 
                 {% if session.get('user_id') and session.get('role') == 'user' %}
 
@@ -1373,7 +1610,7 @@
         </section>
 
 
-        <!-- ---------------- NAVIGATION LINKS ---------------- -->
+        <!-- NAVIGATION LINKS -->
 
         <div class="links">
 
@@ -1386,7 +1623,7 @@
     </main>
 
 
-    <!-- ---------------- BOOKING DETAILS MODAL ---------------- -->
+    <!-- BOOKING DETAILS MODAL -->
 
     <div class="modal"
          id="bookingModal"
@@ -1410,8 +1647,6 @@
             </p>
 
 
-            <!-- Booking Information -->
-
             <div class="booking-details">
 
                 <p>
@@ -1421,8 +1656,15 @@
 
                 <p>
                     <strong>Location:</strong>
-                    {{ workspace['location'] }}
+                    {{ branch['city'] or branch['location'] }}
                 </p>
+
+                {% if branch['address'] %}
+                    <p>
+                        <strong>Address:</strong>
+                        {{ branch['address'] }}
+                    </p>
+                {% endif %}
 
                 <p>
                     <strong>Reservation Date:</strong>
@@ -1433,11 +1675,9 @@
                     <strong>Time Slot:</strong>
 
                     {% for slot in slot_options %}
-
                         {% if slot.number == slot_number %}
                             {{ slot.label }}
                         {% endif %}
-
                     {% endfor %}
 
                 </p>
@@ -1455,7 +1695,7 @@
             </div>
 
 
-            <!-- Contact Details -->
+            <!-- CONTACT DETAILS -->
 
             <div class="form-group">
 
@@ -1526,14 +1766,175 @@
     </div>
 
 
-    <!-- ---------------- JAVASCRIPT ---------------- -->
+    <!-- JAVASCRIPT -->
 
     <script>
 
+        // DATE AND TIME SLOT ELEMENTS
+
+        const reservationDateSelect =
+            document.getElementById("reservation_date");
+
+        const timeSlotSelect =
+            document.getElementById("time_slot_id");
+
+        const todayDate = "{{ today_date }}";
+
+        const slotCards =
+            document.querySelectorAll(".slot-card");
+
+
+        // UPDATE TIME SLOT AVAILABILITY
+
+        function updateTimeSlotAvailability() {
+
+            const selectedDate = reservationDateSelect.value;
+
+            const currentTime = new Date();
+
+            const currentTimeString =
+                String(currentTime.getHours()).padStart(2, "0") + ":" +
+                String(currentTime.getMinutes()).padStart(2, "0");
+
+
+            Array.from(timeSlotSelect.options).forEach(function(option) {
+
+                if (!option.value) {
+                    return;
+                }
+
+                const startTime = option.dataset.startTime;
+
+                const backendEnabled =
+                    option.dataset.slotEnabled === "true";
+
+                let unavailable = true;
+
+
+                if (selectedDate > todayDate) {
+
+                    unavailable = false;
+
+                } else if (selectedDate === todayDate) {
+
+                    unavailable =
+                        !backendEnabled ||
+                        startTime <= currentTimeString;
+
+                }
+
+
+                option.disabled = unavailable;
+
+                const originalLabel = option.textContent
+                    .replace(/\s*\(Unavailable\)/g, "")
+                    .trim();
+
+                option.textContent = originalLabel +
+                    (unavailable ? " (Unavailable)" : "");
+
+            });
+
+
+            if (timeSlotSelect.selectedOptions.length &&
+                timeSlotSelect.selectedOptions[0].disabled) {
+
+                timeSlotSelect.value = "";
+
+            }
+
+
+            updateSlotCards();
+
+        }
+
+
+        // UPDATE SLOT CARD DISPLAY
+
+        function updateSlotCards() {
+
+            slotCards.forEach(function(card) {
+
+                const slotNumber = card.dataset.slotNumber;
+
+                const option = Array.from(timeSlotSelect.options)
+                    .find(option => option.value === slotNumber);
+
+                if (!option) {
+                    return;
+                }
+
+                const unavailable = option.disabled;
+
+                const selected =
+                    timeSlotSelect.value === slotNumber;
+
+                card.disabled = unavailable;
+
+                card.classList.toggle("selected", selected);
+
+                const status = card.querySelector(".slot-status");
+
+                if (unavailable) {
+
+                    status.textContent = "Unavailable";
+
+                } else if (selected) {
+
+                    status.textContent = "Selected";
+
+                } else {
+
+                    status.textContent = "Available";
+
+                }
+
+            });
+
+        }
+
+
+        // SELECT A TIME SLOT CARD
+
+        slotCards.forEach(function(card) {
+
+            card.addEventListener("click", function() {
+
+                if (this.disabled) {
+                    return;
+                }
+
+                timeSlotSelect.value = this.dataset.slotNumber;
+
+                updateSlotCards();
+
+            });
+
+        });
+
+
+        // DATE CHANGE
+
+        reservationDateSelect.addEventListener("change", function() {
+
+            updateTimeSlotAvailability();
+
+            timeSlotSelect.value = "";
+
+            updateSlotCards();
+
+        });
+
+
+        // SET INITIAL SLOT DISPLAY
+
+        updateTimeSlotAvailability();
+
+
+        // SELECT OR DESELECT A SEAT
+
         let selectedSeats = [];
 
-
-        // Select or deselect a seat.
 
         function selectSeat(seatId, seatNumber) {
 
@@ -1543,6 +1944,7 @@
 
             const card = document.getElementById("card-" + seatId);
 
+
             if (existingIndex !== -1) {
 
                 selectedSeats.splice(existingIndex, 1);
@@ -1550,9 +1952,11 @@
                 card.classList.remove("selected-seat");
                 card.classList.add("available-seat");
 
-                card.querySelector(".seat-status").textContent = "Available";
+                card.querySelector(".seat-status").textContent =
+                    "Available";
 
-                card.querySelector(".select-button").textContent = "Select Seat";
+                card.querySelector(".select-button").textContent =
+                    "Select Seat";
 
             } else {
 
@@ -1571,9 +1975,11 @@
                 card.classList.remove("available-seat");
                 card.classList.add("selected-seat");
 
-                card.querySelector(".seat-status").textContent = "Selected";
+                card.querySelector(".seat-status").textContent =
+                    "Selected";
 
-                card.querySelector(".select-button").textContent = "Selected";
+                card.querySelector(".select-button").textContent =
+                    "Selected";
 
             }
 
@@ -1582,31 +1988,33 @@
         }
 
 
-        // Update selected seat count.
+        // UPDATE SELECTED SEAT COUNT
 
         function updateSelection() {
 
             document.getElementById("selectionCount").textContent =
                 "Selected Seats: " + selectedSeats.length + " / 5";
 
-            const bookButton = document.getElementById("bookButton");
+            const bookButton =
+                document.getElementById("bookButton");
 
             if (bookButton) {
 
-                bookButton.disabled = selectedSeats.length === 0;
+                bookButton.disabled =
+                    selectedSeats.length === 0;
 
             }
 
         }
 
 
-        // Open booking popup.
+        // OPEN BOOKING POPUP
 
         function openModal() {
 
             if (selectedSeats.length === 0) {
 
-                alert("Please select at least one seat.");
+                alert("Please select at least one available seat.");
 
                 return;
             }
@@ -1621,31 +2029,36 @@
             document.getElementById("totalSelected").textContent =
                 selectedSeats.length;
 
-            document.getElementById("bookingModal").style.display = "flex";
+            document.getElementById("bookingModal").style.display =
+                "flex";
 
             document.getElementById("fullName").focus();
 
         }
 
 
-        // Close popup.
+        // CLOSE POPUP
 
         function closeModal() {
 
-            document.getElementById("bookingModal").style.display = "none";
+            document.getElementById("bookingModal").style.display =
+                "none";
 
         }
 
 
-        // Confirm booking.
+        // CONFIRM BOOKING
 
         function confirmBooking() {
 
-            const fullName = document.getElementById("fullName").value.trim();
+            const fullName =
+                document.getElementById("fullName").value.trim();
 
-            const phone = document.getElementById("phone").value.trim();
+            const phone =
+                document.getElementById("phone").value.trim();
 
-            const email = document.getElementById("email").value.trim();
+            const email =
+                document.getElementById("email").value.trim();
 
 
             if (selectedSeats.length === 0) {
@@ -1708,7 +2121,8 @@
             }
 
 
-            const form = document.getElementById("bookingForm");
+            const form =
+                document.getElementById("bookingForm");
 
 
             const details = {
@@ -1752,7 +2166,8 @@
             });
 
 
-            const confirmButton = document.getElementById("confirmButton");
+            const confirmButton =
+                document.getElementById("confirmButton");
 
             confirmButton.disabled = true;
 
@@ -1763,7 +2178,7 @@
         }
 
 
-        // Attach click event to available seats.
+        // AVAILABLE SEAT CLICK EVENTS
 
         document.querySelectorAll(".select-button").forEach(button => {
 
@@ -1780,7 +2195,7 @@
         });
 
 
-        // Booking buttons.
+        // BOOKING BUTTONS
 
         document.getElementById("bookButton")?.addEventListener(
             "click",
@@ -1800,7 +2215,7 @@
         );
 
 
-        // Close popup when clicking outside.
+        // CLOSE POPUP WHEN CLICKING OUTSIDE
 
         document.getElementById("bookingModal").addEventListener(
             "click",
@@ -1816,7 +2231,7 @@
         );
 
 
-        // Close popup using Escape key.
+        // CLOSE POPUP USING ESCAPE KEY
 
         document.addEventListener("keydown", function(event) {
 
@@ -1831,12 +2246,10 @@
     </script>
 
 
-    <!-- ---------------- FOOTER ---------------- -->
+    <!-- FOOTER -->
 
     <footer class="footer">
-
         © 2026 Book My Seat. All rights reserved.
-
     </footer>
 
 </body>

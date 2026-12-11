@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Booking Reports | Book My Seat</title>
 
     <style>
@@ -15,97 +16,311 @@
 
         body {
             font-family: Arial, sans-serif;
-            background: #f4f6f9;
-            color: #333;
+            background: #f1f5f9;
+            color: #334155;
         }
 
-        nav {
-            background: #142d4e;
-            color: white;
-            padding: 18px 5%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        nav h2 {
-            font-size: 21px;
-        }
-
-        nav a {
-            color: white;
-            text-decoration: none;
-            margin-left: 20px;
-        }
-
+        /* Main Container */
         .container {
-            width: 90%;
-            max-width: 1250px;
+            width: 92%;
+            max-width: 1350px;
             margin: 35px auto;
         }
 
-        .heading {
-            margin-bottom: 25px;
+        /* Combined Admin Header and Welcome Card */
+        .welcome {
+            background: linear-gradient(120deg, #142d4e, #1d426d);
+            border-radius: 14px;
+            padding: 22px 30px 28px;
+            margin-bottom: 32px;
+            box-shadow: 0 6px 18px rgba(20, 45, 78, 0.16);
+            width: 100%;
         }
 
-        .heading h1 {
-            color: #142d4e;
+        /* Top Header Row */
+        .welcome-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            margin-bottom: 22px;
+        }
+
+        .brand {
+            color: white;
+            font-size: 21px;
+            font-weight: bold;
+        }
+
+        .brand span {
+            color: #42c5b5;
+        }
+
+        .logout-form {
+            margin: 0;
+        }
+
+        .logout-btn {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 9px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .logout-btn:hover {
+            background: #b02a37;
+        }
+
+        /* Welcome Heading */
+        .welcome-main {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            min-width: 0;
+        }
+
+        .welcome-logo {
+            width: 58px;
+            height: 58px;
+            min-width: 58px;
+            background: #2563a6;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            color: white;
+        }
+
+        .welcome-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-width: 0;
+        }
+
+        .welcome-label {
+            color: #93c5fd;
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 1.3px;
             margin-bottom: 8px;
         }
 
-        .heading p {
-            color: #666;
+        .welcome h1 {
+            color: white;
+            font-size: 25px;
+            margin-bottom: 7px;
         }
 
+        .welcome p {
+            color: #dbeafe;
+            font-size: 13px;
+        }
+
+        /* Back to Admin Dashboard */
+        .back-dashboard {
+            margin-top: -12px;
+            margin-bottom: 22px;
+        }
+
+        .back-btn {
+            display: inline-block;
+            background: #e2e8f0;
+            color: #142d4e;
+            padding: 10px 17px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .back-btn:hover {
+            background: #cbd5e1;
+        }
+
+        /* Report Card */
         .report-card {
             background: white;
             padding: 25px;
-            border-radius: 10px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .report-title {
+            color: #142d4e;
+            font-size: 19px;
+            margin-bottom: 5px;
+        }
+
+        /* Filters */
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-top: 22px;
+            margin-bottom: 22px;
+            align-items: end;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .filter-group label {
+            font-size: 13px;
+            font-weight: bold;
+            color: #334155;
+        }
+
+        .filter-group input,
+        .filter-group select {
+            min-width: 155px;
+            padding: 10px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            background: white;
+            color: #334155;
+            outline: none;
+        }
+
+        .filter-group input:focus,
+        .filter-group select:focus {
+            border-color: #0d9488;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 11px 17px;
+            border: none;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: #142d4e;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #23466f;
+        }
+
+        .btn-reset {
+            background: #e2e8f0;
+            color: #334155;
+        }
+
+        .btn-reset:hover {
+            background: #cbd5e1;
+        }
+
+        .btn-csv {
+            background: #0d9488;
+            color: white;
+        }
+
+        .btn-csv:hover {
+            background: #0f766e;
+        }
+
+        .btn-excel {
+            background: #217346;
+            color: white;
+        }
+
+        .btn-excel:hover {
+            background: #185c37;
+        }
+
+        /* Records */
+        .records {
+            margin: 20px 0 12px;
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .records strong {
+            color: #142d4e;
+        }
+
+        /* Table */
+        .table-wrapper {
+            width: 100%;
             overflow-x: auto;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
         }
 
         table {
             width: 100%;
             border-collapse: collapse;
-            margin-top: 15px;
-            min-width: 950px;
+            min-width: 1050px;
         }
 
         th, td {
-            padding: 13px;
-            border-bottom: 1px solid #ddd;
+            padding: 14px 12px;
+            border-bottom: 1px solid #e2e8f0;
             text-align: left;
-            font-size: 14px;
+            font-size: 13px;
+            white-space: nowrap;
         }
 
         th {
             background: #142d4e;
             color: white;
+            font-weight: bold;
         }
 
-        tr:hover {
-            background: #f5f7fa;
+        tbody tr:hover {
+            background: #f8fafc;
         }
 
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Booking Status */
         .status {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
             font-weight: bold;
         }
 
         .booked {
-            color: green;
+            background: #dcfce7;
+            color: #166534;
         }
 
         .cancelled {
-            color: red;
+            background: #fee2e2;
+            color: #b91c1c;
         }
 
         .empty {
             text-align: center;
-            padding: 25px;
-            color: #777;
+            padding: 30px;
+            color: #64748b;
         }
 
+        /* Pagination */
         .pagination {
             display: flex;
             justify-content: center;
@@ -120,7 +335,8 @@
             background: #142d4e;
             color: white;
             text-decoration: none;
-            border-radius: 5px;
+            border-radius: 6px;
+            font-size: 13px;
         }
 
         .pagination a:hover {
@@ -129,21 +345,65 @@
 
         .pagination span {
             font-size: 14px;
-            color: #333;
+            color: #475569;
         }
 
-        @media(max-width: 600px) {
+        /* Responsive */
+        @media(max-width: 700px) {
             .container {
                 width: 95%;
+                margin: 22px auto;
             }
 
-            nav h2 {
-                font-size: 17px;
+            .welcome {
+                padding: 18px 20px 22px;
             }
 
-            nav a {
-                margin-left: 8px;
-                font-size: 13px;
+            .welcome-top {
+                align-items: center;
+                flex-wrap: wrap;
+                gap: 12px;
+            }
+
+            .brand {
+                font-size: 18px;
+            }
+
+            .welcome-main {
+                align-items: flex-start;
+                gap: 13px;
+            }
+
+            .welcome-logo {
+                width: 48px;
+                height: 48px;
+                min-width: 48px;
+                font-size: 25px;
+            }
+
+            .welcome h1 {
+                font-size: 22px;
+            }
+
+            .report-card {
+                padding: 16px;
+            }
+
+            .filters {
+                align-items: stretch;
+            }
+
+            .filter-group {
+                width: 100%;
+            }
+
+            .filter-group input,
+            .filter-group select {
+                width: 100%;
+            }
+
+            .filters .btn {
+                width: 100%;
             }
         }
     </style>
@@ -151,45 +411,89 @@
 
 <body>
 
-    <nav>
-        <h2>Book My Seat - Admin</h2>
-
-        <div>
-            <a href="{{ url_for('admin_dashboard') }}">Dashboard</a>
-            <a href="{{ url_for('admin_users') }}">Users</a>
-            <a href="{{ url_for('admin_workspaces') }}">Workspaces</a>
-        </div>
-    </nav>
-
     <div class="container">
 
-        <div class="heading">
-            <h1>Booking Reports</h1>
-            <p>View all customer booking records.</p>
+        <!-- Combined Admin Header and Booking Reports Heading -->
+        <section class="welcome">
+
+            <!-- Top Row: Brand and Logout -->
+            <div class="welcome-top">
+
+                <h2 class="brand">
+                    Book <span>My</span> Seat - Admin
+                </h2>
+
+                <form method="POST"
+                      action="{{ url_for('logout') }}"
+                      class="logout-form">
+
+                    <input type="hidden"
+                           name="csrf_token"
+                           value="{{ csrf_token() }}">
+
+                    <button type="submit" class="logout-btn">
+                        ↪ Logout
+                    </button>
+
+                </form>
+
+            </div>
+
+            <!-- Booking Reports Heading -->
+            <div class="welcome-main">
+
+                <div class="welcome-logo">📊</div>
+
+                <div class="welcome-content">
+
+                    <div class="welcome-label">
+                        ADMINISTRATION
+                    </div>
+
+                    <h1>Booking Reports</h1>
+
+                    <p>
+                        View, filter and export customer booking records.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Back to Admin Dashboard Button -->
+        <div class="back-dashboard">
+
+            <a href="{{ url_for('admin_dashboard') }}"
+               class="back-btn">
+                ← Back to Admin Dashboard
+            </a>
+
         </div>
 
+        <!-- White Report Card -->
         <div class="report-card">
 
-            <h3>All Bookings</h3>
+            <h3 class="report-title">All Bookings</h3>
 
             <!-- Booking Filters -->
             <form method="GET"
                   action="{{ url_for('admin_booking_reports') }}"
-                  style="display:flex; flex-wrap:wrap; gap:15px; margin-top:20px; margin-bottom:20px; align-items:end;">
+                  class="filters">
 
-                <div>
-                    <label>Reservation Date</label><br>
+                <div class="filter-group">
+                    <label>Reservation Date</label>
+
                     <input type="date"
                            name="date"
-                           value="{{ selected_date }}"
-                           style="padding:10px; margin-top:6px;">
+                           value="{{ selected_date }}">
                 </div>
 
-                <div>
-                    <label>Workspace</label><br>
-                    <select name="workspace"
-                            style="padding:10px; margin-top:6px;">
+                <div class="filter-group">
+                    <label>Workspace</label>
 
+                    <select name="workspace">
                         <option value="">All Workspaces</option>
 
                         {% for workspace in workspaces %}
@@ -198,40 +502,28 @@
                             {{ workspace.workspace_name }}
                         </option>
                         {% endfor %}
-
                     </select>
                 </div>
 
-                <div>
-                    <label>Time Slot</label><br>
-                    <select name="slot"
-                            style="padding:10px; margin-top:6px;">
+                <div class="filter-group">
+                    <label>Time Slot</label>
 
+                    <select name="slot">
                         <option value="">All Slots</option>
 
-                        <option value="1"
-                            {% if selected_slot == '1' %}selected{% endif %}>
-                            9 AM - 12 PM
+                        {% for slot in slot_options %}
+                        <option value="{{ slot.value }}"
+                            {% if selected_slot == slot.value %}selected{% endif %}>
+                            {{ slot.label }}
                         </option>
-
-                        <option value="2"
-                            {% if selected_slot == '2' %}selected{% endif %}>
-                            12 PM - 3 PM
-                        </option>
-
-                        <option value="3"
-                            {% if selected_slot == '3' %}selected{% endif %}>
-                            3 PM - 6 PM
-                        </option>
-
+                        {% endfor %}
                     </select>
                 </div>
 
-                <div>
-                    <label>Status</label><br>
-                    <select name="status"
-                            style="padding:10px; margin-top:6px;">
+                <div class="filter-group">
+                    <label>Status</label>
 
+                    <select name="status">
                         <option value="">All Statuses</option>
 
                         <option value="Booked"
@@ -243,94 +535,106 @@
                             {% if selected_status == 'Cancelled' %}selected{% endif %}>
                             Cancelled
                         </option>
-
                     </select>
                 </div>
 
-                <button type="submit"
-                        style="padding:11px 22px; background:#142d4e; color:white; border:none; border-radius:5px; cursor:pointer;">
+                <button type="submit" class="btn btn-primary">
                     Apply Filters
                 </button>
 
                 <a href="{{ url_for('admin_booking_reports') }}"
-                   style="padding:11px 18px; background:#eee; color:#333; text-decoration:none; border-radius:5px;">
+                   class="btn btn-reset">
                     Reset
                 </a>
+
                 <a href="{{ url_for('export_booking_reports',
-    date=selected_date,
-    workspace=selected_workspace,
-    slot=selected_slot,
-    status=selected_status) }}"
-   style="padding:11px 18px; background:#198754; color:white; text-decoration:none; border-radius:5px;">
-    Export CSV
-</a>
-<a href="{{ url_for('export_booking_reports_excel',
-    date=selected_date,
-    workspace=selected_workspace,
-    slot=selected_slot,
-    status=selected_status) }}"
-   style="padding:11px 18px; background:#217346; color:white; text-decoration:none; border-radius:5px;">
-    Export Excel
-</a>
+                    date=selected_date,
+                    workspace=selected_workspace,
+                    slot=selected_slot,
+                    status=selected_status) }}"
+                   class="btn btn-csv">
+                    Export CSV
+                </a>
+
+                <a href="{{ url_for('export_booking_reports_excel',
+                    date=selected_date,
+                    workspace=selected_workspace,
+                    slot=selected_slot,
+                    status=selected_status) }}"
+                   class="btn btn-excel">
+                    Export Excel
+                </a>
 
             </form>
 
             <!-- Total Records -->
-            <p style="margin-bottom:12px; color:#555;">
+            <p class="records">
                 Total records: <strong>{{ total_records }}</strong>
             </p>
 
             <!-- Booking Table -->
-            <table>
+            <div class="table-wrapper">
 
-                <thead>
-                    <tr>
-                        <th>Reference ID</th>
-                        <th>User Name</th>
-                        <th>Email</th>
-                        <th>Workspace</th>
-                        <th>Location</th>
-                        <th>Seat</th>
-                        <th>Reservation Date</th>
-                        <th>Time Slot</th>
-                        <th>Status</th>
-                    </tr>
-                </thead>
+                <table>
 
-                <tbody>
+                    <thead>
+                        <tr>
+                            <th>Reference ID</th>
+                            <th>User Name</th>
+                            <th>Email</th>
+                            <th>Workspace</th>
+                            <th>Location</th>
+                            <th>Seat</th>
+                            <th>Reservation Date</th>
+                            <th>Time Slot</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
 
-                    {% for booking in bookings %}
+                    <tbody>
 
-                    <tr>
-                        <td>{{ booking.booking_reference or 'N/A' }}</td>
-                        <td>{{ booking.user_name }}</td>
-                        <td>{{ booking.user_email }}</td>
-                        <td>{{ booking.workspace_name }}</td>
-                        <td>{{ booking.location }}</td>
-                        <td>{{ booking.seat_number }}</td>
-                        <td>{{ booking.reservation_date or 'N/A' }}</td>
-                        <td>{{ slot_options.get(booking.slot_number, 'N/A') }}</td>
+                        {% for booking in bookings %}
 
-                        <td>
-                            <span class="status {{ 'booked' if booking.status == 'Booked' else 'cancelled' }}">
-                                {{ booking.status }}
-                            </span>
-                        </td>
-                    </tr>
+                        <tr>
+                            <td>{{ booking.booking_reference or 'N/A' }}</td>
+                            <td>{{ booking.user_name or 'N/A' }}</td>
+                            <td>{{ booking.user_email or 'N/A' }}</td>
+                            <td>{{ booking.workspace_name or 'N/A' }}</td>
 
-                    {% else %}
+                            <td>
+                                {% if booking.branch_city and booking.branch_city != booking.branch_location %}
+                                    {{ booking.branch_location }}, {{ booking.branch_city }}
+                                {% else %}
+                                    {{ booking.branch_city or booking.branch_location or 'N/A' }}
+                                {% endif %}
+                            </td>
 
-                    <tr>
-                        <td colspan="9" class="empty">
-                            No booking records found.
-                        </td>
-                    </tr>
+                            <td>{{ booking.seat_number or 'N/A' }}</td>
+                            <td>{{ booking.reservation_date or 'N/A' }}</td>
+                            <td>{{ booking.slot_display or 'N/A' }}</td>
 
-                    {% endfor %}
+                            <td>
+                                <span class="status {{ 'booked' if booking.status == 'Booked' else 'cancelled' }}">
+                                    {{ booking.status }}
+                                </span>
+                            </td>
+                        </tr>
 
-                </tbody>
+                        {% else %}
 
-            </table>
+                        <tr>
+                            <td colspan="9" class="empty">
+                                No booking records found.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
 
             <!-- Pagination -->
             <div class="pagination">

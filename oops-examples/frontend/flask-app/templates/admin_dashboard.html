@@ -1031,85 +1031,147 @@
         </section>
 
 
-        
-<!-- QUICK MANAGEMENT -->
+        <!-- ================= QUICK MANAGEMENT ================= -->
 
-<section class="management-section">
+        <section class="management-section">
 
-    <div class="section-heading">
-        <h2>Management Options</h2>
-        <p>Quick access to manage your booking system.</p>
-    </div>
-
-    <div class="management-grid">
-
-        <a href="{{ url_for('admin_workspaces') }}" class="management-card">
-            <div class="management-icon blue">🏢</div>
-            <div class="management-info">
-                <h3>Workspaces & Seats</h3>
-                <p>Manage workspaces and seat availability.</p>
+            <div class="section-heading">
+                <h2>Management Options</h2>
+                <p>Quick access to manage your booking system.</p>
             </div>
-            <span class="management-arrow">→</span>
-        </a>
 
-        <a href="{{ url_for('admin_users') }}" class="management-card">
-            <div class="management-icon purple">👥</div>
-            <div class="management-info">
-                <h3>Manage Users</h3>
-                <p>View and manage registered users.</p>
+            <div class="management-grid">
+
+                <!-- Workspaces & Seats -->
+
+                <a href="{{ url_for('admin_workspaces') }}"
+                   class="management-card">
+
+                    <div class="management-icon blue">🏢</div>
+
+                    <div class="management-info">
+                        <h3>Workspaces & Seats</h3>
+                        <p>Manage workspaces and seat availability.</p>
+                    </div>
+
+                    <span class="management-arrow">→</span>
+                </a>
+
+
+                <!-- Manage Users -->
+
+                <a href="{{ url_for('admin_users') }}"
+                   class="management-card">
+
+                    <div class="management-icon purple">👥</div>
+
+                    <div class="management-info">
+                        <h3>Manage Users</h3>
+                        <p>View and manage registered users.</p>
+                    </div>
+
+                    <span class="management-arrow">→</span>
+                </a>
+
+
+                <!-- Operator Applications -->
+
+                <a href="{{ url_for('admin_operator_applications') }}"
+                   class="management-card">
+
+                    <div class="management-icon orange">📋</div>
+
+                    <div class="management-info">
+                        <h3>Operator Applications</h3>
+                        <p>Verify operator registrations, approve or reject applications, and assign workspaces.</p>
+                    </div>
+
+                    <span class="management-arrow">→</span>
+                </a>
+
+
+                <!-- Manage Workspace Locations - NEW FEATURE -->
+
+                <a href="{{ url_for('admin_manage_workspace_locations') }}"
+                   class="management-card">
+
+                    <div class="management-icon purple">📍</div>
+
+                    <div class="management-info">
+                        <h3>Manage Workspace Locations</h3>
+                        <p>Review location requests submitted by owners and approve or reject them.</p>
+                    </div>
+
+                    <span class="management-arrow">→</span>
+                </a>
+
+
+                <!-- Manage Workspace Owners -->
+
+                <a href="{{ url_for('admin_owners') }}"
+                   class="management-card">
+
+                    <div class="management-icon teal">🏢</div>
+
+                    <div class="management-info">
+                        <h3>Manage Workspace Owners</h3>
+                        <p>View existing owners and manage workspace assignments.</p>
+                    </div>
+
+                    <span class="management-arrow">→</span>
+                </a>
+
+
+                <!-- Booking Reports -->
+
+                <a href="{{ url_for('admin_booking_reports') }}"
+                   class="management-card">
+
+                    <div class="management-icon green">📊</div>
+
+                    <div class="management-info">
+                        <h3>Booking Reports</h3>
+                        <p>Review reservation records and reports.</p>
+                    </div>
+
+                    <span class="management-arrow">→</span>
+                </a>
+
+
+                <!-- QR Verification -->
+
+                <a href="{{ url_for('admin_qr_verification') }}"
+                   class="management-card">
+
+                    <div class="management-icon orange">▦</div>
+
+                    <div class="management-info">
+                        <h3>QR Verification</h3>
+                        <p>Verify bookings using QR codes.</p>
+                    </div>
+
+                    <span class="management-arrow">→</span>
+                </a>
+
+
+                <!-- Attendance History -->
+
+                <a href="{{ url_for('admin_check_in_history') }}"
+                   class="management-card">
+
+                    <div class="management-icon teal">🕒</div>
+
+                    <div class="management-info">
+                        <h3>Attendance History</h3>
+                        <p>View check-in and check-out records.</p>
+                    </div>
+
+                    <span class="management-arrow">→</span>
+                </a>
+
             </div>
-            <span class="management-arrow">→</span>
-        </a>
 
-        <a href="{{ url_for('admin_operator_applications') }}" class="management-card">
-            <div class="management-icon orange">📋</div>
-            <div class="management-info">
-                <h3>Operator Applications</h3>
-                <p>Verify operator registrations, approve or reject applications, and assign workspaces.</p>
-            </div>
-            <span class="management-arrow">→</span>
-        </a>
-
-        <a href="{{ url_for('admin_owners') }}" class="management-card">
-            <div class="management-icon teal">🏢</div>
-            <div class="management-info">
-                <h3>Manage Workspace Owners</h3>
-                <p>View existing owners and manage workspace assignments.</p>
-            </div>
-            <span class="management-arrow">→</span>
-        </a>
-
-        <a href="{{ url_for('admin_booking_reports') }}" class="management-card">
-            <div class="management-icon green">📊</div>
-            <div class="management-info">
-                <h3>Booking Reports</h3>
-                <p>Review reservation records and reports.</p>
-            </div>
-            <span class="management-arrow">→</span>
-        </a>
-
-        <a href="{{ url_for('admin_qr_verification') }}" class="management-card">
-            <div class="management-icon orange">▦</div>
-            <div class="management-info">
-                <h3>QR Verification</h3>
-                <p>Verify bookings using QR codes.</p>
-            </div>
-            <span class="management-arrow">→</span>
-        </a>
-
-        <a href="{{ url_for('admin_check_in_history') }}" class="management-card">
-            <div class="management-icon teal">🕒</div>
-            <div class="management-info">
-                <h3>Attendance History</h3>
-                <p>View check-in and check-out records.</p>
-            </div>
-            <span class="management-arrow">→</span>
-        </a>
-
-    </div>
-
-</section>
-
+        </section>
 
 
         <!-- BOOKING ANALYTICS -->
@@ -1232,7 +1294,8 @@
                     <span>Latest 6 unique reservations</span>
                 </div>
 
-                <a href="{{ url_for('admin_booking_reports') }}" class="view-all">
+                <a href="{{ url_for('admin_booking_reports') }}"
+                   class="view-all">
                     View All →
                 </a>
 

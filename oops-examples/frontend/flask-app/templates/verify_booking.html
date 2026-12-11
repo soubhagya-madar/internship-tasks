@@ -175,9 +175,18 @@
         </div>
 
         <div class="detail">
-            <span class="label">Location:</span>
-            {{ bookings[0].location }}
+            <span class="label">Branch Location:</span>
+            {{ bookings[0].branch_city or bookings[0].branch_location }}
         </div>
+
+        {% if bookings[0].branch_address %}
+
+            <div class="detail">
+                <span class="label">Full Address:</span>
+                {{ bookings[0].branch_address }}
+            </div>
+
+        {% endif %}
 
         <div class="detail">
             <span class="label">Reservation Date:</span>
@@ -186,7 +195,13 @@
 
         <div class="detail">
             <span class="label">Time Slot:</span>
-            {{ slot_options.get(bookings[0].slot_number, "Unknown") }}
+
+            {% if bookings[0].slot_name %}
+                {{ bookings[0].slot_name }}
+                ({{ bookings[0].slot_start_time }} - {{ bookings[0].slot_end_time }})
+            {% else %}
+                Time slot details unavailable
+            {% endif %}
         </div>
 
         <div class="detail">

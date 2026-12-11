@@ -190,9 +190,18 @@
         </form>
 
         <div class="links">
-            Already registered?
-            <a href="{{ url_for('owner_login') }}">Owner Login</a>
-        </div>
+
+    Already registered?
+    <a href="{{ url_for('owner_login') }}">Owner Login</a>
+
+    <br><br>
+
+    Already applied?
+    <a href="{{ url_for('operator_application_status') }}">
+        Check Application Status
+    </a>
+
+</div>
 
     </div>
 

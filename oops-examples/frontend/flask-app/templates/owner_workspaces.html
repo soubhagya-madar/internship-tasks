@@ -193,7 +193,9 @@
         }
 
         .manage-seats-btn,
-        .manage-slots-btn {
+        .manage-slots-btn,
+        .manage-dates-btn,
+        .manage-locations-btn {
             display: inline-block;
             padding: 10px 17px;
             color: white;
@@ -220,6 +222,24 @@
         .manage-slots-btn:hover {
             background: #d9f3ef;
             color: #126b63;
+        }
+
+        .manage-dates-btn {
+            background: #2874a6;
+        }
+
+        .manage-dates-btn:hover {
+            background: #dceefa;
+            color: #1b5278;
+        }
+
+        .manage-locations-btn {
+            background: #8055a5;
+        }
+
+        .manage-locations-btn:hover {
+            background: #eee3f7;
+            color: #603b83;
         }
 
         .empty-state {
@@ -274,7 +294,9 @@
             }
 
             .manage-seats-btn,
-            .manage-slots-btn {
+            .manage-slots-btn,
+            .manage-dates-btn,
+            .manage-locations-btn {
                 padding: 10px 13px;
                 font-size: 12px;
             }
@@ -394,6 +416,16 @@
                     <a href="{{ url_for('owner_time_slots', workspace_id=workspace.id) }}"
                        class="manage-slots-btn">
                         Manage Time Slots →
+                    </a>
+
+                    <a href="{{ url_for('owner_booking_dates', workspace_id=workspace.id) }}"
+                       class="manage-dates-btn">
+                        Manage Booking Dates →
+                    </a>
+
+                    <a href="{{ url_for('owner_manage_locations', workspace_id=workspace.id) }}"
+                       class="manage-locations-btn">
+                        Manage Locations →
                     </a>
 
                 </div>

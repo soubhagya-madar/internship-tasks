@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Manage Users | Book My Seat</title>
 
     <style>
@@ -16,83 +17,162 @@
         body {
             font-family: Arial, sans-serif;
             background: #f1f5f9;
-            color: #1e293b;
+            color: #334155;
         }
 
-        .navbar {
-            background: #1e3a8a;
-            color: white;
-            padding: 17px 5%;
+        /* Main Container */
+        .container {
+            width: 92%;
+            max-width: 1150px;
+            margin: 35px auto;
+        }
+
+        /* Combined Admin Header and Welcome Card */
+        .welcome {
+            background: linear-gradient(120deg, #142d4e, #1d426d);
+            border-radius: 14px;
+            padding: 22px 30px 28px;
+            margin-bottom: 32px;
+            box-shadow: 0 6px 18px rgba(20, 45, 78, 0.16);
+            width: 100%;
+        }
+
+        /* Top Header Row */
+        .welcome-top {
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 15px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            margin-bottom: 22px;
         }
 
         .brand {
-            font-size: 23px;
-            font-weight: bold;
-        }
-
-        .nav-actions {
-            display: flex;
-            align-items: center;
-            gap: 20px;
-        }
-
-        .nav-actions a {
             color: white;
-            text-decoration: none;
+            font-size: 21px;
             font-weight: bold;
+        }
+
+        .brand span {
+            color: #42c5b5;
+        }
+
+        .logout-form {
+            margin: 0;
         }
 
         .logout-btn {
-            background: white;
-            color: #1e3a8a;
+            background: #dc3545;
+            color: white;
             border: none;
             padding: 9px 16px;
-            border-radius: 5px;
+            border-radius: 6px;
             cursor: pointer;
+            font-size: 13px;
             font-weight: bold;
         }
 
-        .container {
-            max-width: 1150px;
-            margin: 35px auto;
-            padding: 0 20px;
+        .logout-btn:hover {
+            background: #b02a37;
         }
 
-        .back-link {
-            display: inline-block;
-            margin-bottom: 20px;
-            color: #2563eb;
-            text-decoration: none;
+        /* Welcome Heading */
+        .welcome-main {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            min-width: 0;
+        }
+
+        .welcome-logo {
+            width: 58px;
+            height: 58px;
+            min-width: 58px;
+            background: #2563a6;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            color: white;
+        }
+
+        .welcome-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-width: 0;
+        }
+
+        .welcome-label {
+            color: #93c5fd;
+            font-size: 11px;
             font-weight: bold;
-        }
-
-        .page-header {
-            margin-bottom: 25px;
-        }
-
-        .page-header h1 {
-            font-size: 28px;
+            letter-spacing: 1.3px;
             margin-bottom: 8px;
         }
 
-        .page-header p {
-            color: #64748b;
+        .welcome h1 {
+            color: white;
+            font-size: 25px;
+            margin-bottom: 7px;
         }
 
+        .welcome p {
+            color: #dbeafe;
+            font-size: 13px;
+        }
+
+        /* Back to Dashboard */
+        .back-dashboard {
+            margin-top: -12px;
+            margin-bottom: 22px;
+        }
+
+        .back-btn {
+            display: inline-block;
+            background: #e2e8f0;
+            color: #142d4e;
+            padding: 10px 17px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .back-btn:hover {
+            background: #cbd5e1;
+        }
+
+        /* Users Card */
         .users-card {
             background: white;
             padding: 25px;
-            border-radius: 10px;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
         }
 
+        .card-title {
+            color: #142d4e;
+            font-size: 19px;
+            margin-bottom: 5px;
+        }
+
+        .card-description {
+            color: #64748b;
+            font-size: 13px;
+            margin-bottom: 22px;
+        }
+
+        /* Search */
         .search-form {
             display: flex;
             gap: 10px;
             margin-bottom: 22px;
+            align-items: center;
         }
 
         .search-form input {
@@ -100,30 +180,50 @@
             padding: 11px 13px;
             border: 1px solid #cbd5e1;
             border-radius: 6px;
-            font-size: 15px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .search-form input:focus {
+            border-color: #0d9488;
         }
 
         .search-btn {
-            background: #2563eb;
+            background: #142d4e;
             color: white;
             border: none;
             padding: 11px 20px;
             border-radius: 6px;
             cursor: pointer;
             font-weight: bold;
+            font-size: 13px;
+        }
+
+        .search-btn:hover {
+            background: #23466f;
         }
 
         .clear-link {
-            display: flex;
+            display: inline-flex;
             align-items: center;
+            justify-content: center;
             color: #64748b;
             text-decoration: none;
-            padding: 0 8px;
+            padding: 10px 12px;
+            font-size: 13px;
+            font-weight: bold;
         }
 
+        .clear-link:hover {
+            color: #142d4e;
+        }
+
+        /* Table */
         .table-wrapper {
             width: 100%;
             overflow-x: auto;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
         }
 
         table {
@@ -136,18 +236,25 @@
             padding: 15px 12px;
             text-align: left;
             border-bottom: 1px solid #e2e8f0;
-        }
-
-        th {
-            background: #f8fafc;
-            color: #475569;
-            font-size: 13px;
-        }
-
-        td {
             font-size: 14px;
         }
 
+        th {
+            background: #142d4e;
+            color: white;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        tbody tr:hover {
+            background: #f8fafc;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* User Status */
         .status {
             display: inline-block;
             padding: 6px 11px;
@@ -166,25 +273,29 @@
             color: #991b1b;
         }
 
+        /* View Button */
+        .view-btn {
+            display: inline-block;
+            background: #0d9488;
+            color: white;
+            padding: 7px 14px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .view-btn:hover {
+            background: #0f766e;
+        }
+
         .empty-message {
             text-align: center;
-            padding: 25px;
+            padding: 30px;
             color: #64748b;
         }
-.view-btn {
-    display: inline-block;
-    background: #2563eb;
-    color: white;
-    padding: 7px 14px;
-    border-radius: 5px;
-    text-decoration: none;
-    font-size: 12px;
-    font-weight: bold;
-}
 
-.view-btn:hover {
-    background: #1d4ed8;
-}
+        /* Footer */
         footer {
             text-align: center;
             padding: 25px;
@@ -192,29 +303,56 @@
             font-size: 13px;
         }
 
-        @media (max-width: 600px) {
-            .navbar {
-                padding: 15px 4%;
+        /* Keyboard Focus */
+        .logout-btn:focus-visible,
+        .back-btn:focus-visible,
+        .search-form input:focus-visible,
+        .search-btn:focus-visible,
+        .clear-link:focus-visible,
+        .view-btn:focus-visible {
+            outline: 3px solid #60a5fa;
+            outline-offset: 3px;
+        }
+
+        /* Responsive */
+        @media (max-width: 700px) {
+            .container {
+                width: 95%;
+                margin: 22px auto;
+            }
+
+            .welcome {
+                padding: 18px 20px 22px;
+            }
+
+            .welcome-top {
+                align-items: center;
+                flex-wrap: wrap;
+                gap: 12px;
             }
 
             .brand {
                 font-size: 18px;
             }
 
-            .nav-actions {
-                gap: 10px;
+            .welcome-main {
+                align-items: flex-start;
+                gap: 13px;
             }
 
-            .nav-actions a {
-                font-size: 13px;
+            .welcome-logo {
+                width: 48px;
+                height: 48px;
+                min-width: 48px;
+                font-size: 25px;
             }
 
-            .container {
-                margin-top: 25px;
+            .welcome h1 {
+                font-size: 22px;
             }
 
             .users-card {
-                padding: 15px;
+                padding: 16px;
             }
 
             .search-form {
@@ -224,50 +362,87 @@
             .search-form input {
                 flex-basis: 100%;
             }
+
+            .search-btn {
+                flex: 1;
+            }
         }
-        /* Keyboard Focus */
-.nav-actions a:focus-visible,
-.logout-btn:focus-visible,
-.back-link:focus-visible,
-.search-form input:focus-visible,
-.search-btn:focus-visible,
-.clear-link:focus-visible,
-.view-btn:focus-visible {
-    outline: 3px solid #60a5fa;
-    outline-offset: 3px;
-}
     </style>
 </head>
 
 <body>
 
-    <nav class="navbar">
-        <div class="brand">Book My Seat</div>
-
-        <div class="nav-actions">
-            <a href="{{ url_for('admin_dashboard') }}">Admin Dashboard</a>
-
-            <form method="POST" action="{{ url_for('logout') }}">
-                <input type="hidden" name="csrf_token"
-                       value="{{ csrf_token() }}">
-                <button type="submit" class="logout-btn">Logout</button>
-            </form>
-        </div>
-    </nav>
-
     <div class="container">
 
-        <a href="{{ url_for('admin_dashboard') }}" class="back-link">
-            ← Back to Dashboard
-        </a>
+        <!-- Combined Admin Header and Manage Users Heading -->
+        <section class="welcome">
 
-        <div class="page-header">
-            <h1>Manage Users</h1>
-            <p>View and manage all registered users.</p>
+            <!-- Top Row: Brand and Logout -->
+            <div class="welcome-top">
+
+                <h2 class="brand">
+                    Book <span>My</span> Seat - Admin
+                </h2>
+
+                <form method="POST"
+                      action="{{ url_for('logout') }}"
+                      class="logout-form">
+
+                    <input type="hidden"
+                           name="csrf_token"
+                           value="{{ csrf_token() }}">
+
+                    <button type="submit" class="logout-btn">
+                        ↪ Logout
+                    </button>
+
+                </form>
+
+            </div>
+
+            <!-- Manage Users Heading -->
+            <div class="welcome-main">
+
+                <div class="welcome-logo">👥</div>
+
+                <div class="welcome-content">
+
+                    <div class="welcome-label">
+                        ADMINISTRATION
+                    </div>
+
+                    <h1>Manage Users</h1>
+
+                    <p>
+                        View and manage all registered users.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Back to Admin Dashboard -->
+        <div class="back-dashboard">
+
+            <a href="{{ url_for('admin_dashboard') }}"
+               class="back-btn">
+                ← Back to Admin Dashboard
+            </a>
+
         </div>
 
+        <!-- White Users Card -->
         <div class="users-card">
 
+            <h3 class="card-title">All Registered Users</h3>
+
+            <p class="card-description">
+                Search and view registered user details.
+            </p>
+
+            <!-- Search Form -->
             <form method="GET"
                   action="{{ url_for('admin_users') }}"
                   class="search-form">
@@ -292,57 +467,70 @@
 
             </form>
 
+            <!-- Users Table -->
             <div class="table-wrapper">
+
                 <table>
+
                     <thead>
-    <tr>
-        <th>ID</th>
-        <th>Name</th>
-        <th>Email</th>
-        <th>Status</th>
-        <th>Actions</th>
-    </tr>
-</thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
 
-                   
-<tbody>
-    {% for user in users %}
-    <tr>
-        <td>{{ user.id }}</td>
+                    <tbody>
 
-        <td>{{ user.name }}</td>
+                        {% for user in users %}
 
-        <td>{{ user.email }}</td>
+                        <tr>
+                            <td>{{ user.id }}</td>
 
-        <td>
-            {% if user.is_active == 1 %}
-                <span class="status active">Active</span>
-            {% else %}
-                <span class="status inactive">Inactive</span>
-            {% endif %}
-        </td>
+                            <td>{{ user.name }}</td>
 
-        <td>
-            <a href="{{ url_for('view_user', user_id=user.id) }}"
-               class="view-btn">
-                View
-            </a>
-        </td>
-    </tr>
+                            <td>{{ user.email }}</td>
 
-    {% else %}
-    <tr>
-        <td colspan="5" class="empty-message">
-            No users found.
-        </td>
-    </tr>
-    {% endfor %}
-</tbody>
+                            <td>
+                                {% if user.is_active == 1 %}
+                                    <span class="status active">
+                                        Active
+                                    </span>
+                                {% else %}
+                                    <span class="status inactive">
+                                        Inactive
+                                    </span>
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                <a href="{{ url_for('view_user', user_id=user.id) }}"
+                                   class="view-btn">
+                                    View
+                                </a>
+                            </td>
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+                            <td colspan="5" class="empty-message">
+                                No users found.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
 
                 </table>
+
             </div>
 
         </div>
+
     </div>
 
     <footer>

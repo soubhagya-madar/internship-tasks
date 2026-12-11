@@ -126,6 +126,35 @@
         .workspace-info p {
             color: #718096;
             font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        .location-form {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .location-form label {
+            color: #35465e;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .location-select {
+            min-width: 220px;
+            padding: 10px 12px;
+            border: 1px solid #dce4ed;
+            border-radius: 6px;
+            font-size: 13px;
+            background: white;
+            color: #263449;
+            outline: none;
+        }
+
+        .location-select:focus {
+            border-color: #42b9aa;
         }
 
         .flash-message {
@@ -454,6 +483,10 @@
             .panel {
                 padding: 17px;
             }
+
+            .location-select {
+                width: 100%;
+            }
         }
     </style>
 </head>
@@ -507,7 +540,7 @@
                 <h1>Manage Time Slots</h1>
 
                 <p>
-                    Create and manage booking time slots for your workspace.
+                    Create and manage booking time slots for each workspace location.
                 </p>
             </div>
 
@@ -519,15 +552,42 @@
         </section>
 
 
-        <!-- WORKSPACE DETAILS -->
+        <!-- WORKSPACE DETAILS AND LOCATION SELECTION -->
 
         <section class="workspace-info">
 
             <h2>{{ workspace.workspace_name }}</h2>
 
             <p>
-                <strong>Location:</strong> {{ workspace.location }}
+                Managing time slots for the selected location.
             </p>
+
+            <form method="GET"
+                  action="{{ url_for('owner_time_slots', workspace_id=workspace.id) }}"
+                  class="location-form">
+
+                <label for="branch_id">
+                    Select Location:
+                </label>
+
+                <select id="branch_id"
+                        name="branch_id"
+                        class="location-select"
+                        onchange="this.form.submit()">
+
+                    {% for item in branches %}
+
+                        <option value="{{ item.id }}"
+                            {% if item.id == branch.id %}selected{% endif %}>
+                            {{ item.location }}
+                            {% if item.is_primary == 1 %}(Primary){% endif %}
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </form>
 
         </section>
 
@@ -560,7 +620,7 @@
                 <h2>Add New Time Slot</h2>
 
                 <p class="panel-subtitle">
-                    Define a new booking period for this workspace.
+                    Define a new booking period for {{ branch.location }}.
                 </p>
 
                 <form method="POST"
@@ -569,6 +629,10 @@
                     <input type="hidden"
                            name="csrf_token"
                            value="{{ csrf_token() }}">
+
+                    <input type="hidden"
+                           name="branch_id"
+                           value="{{ branch.id }}">
 
                     <input type="hidden"
                            name="action"
@@ -627,7 +691,8 @@
 
                 <div class="info-note">
                     <strong>Note:</strong>
-                    Time slots belonging to the same workspace cannot overlap.
+                    Time slots cannot overlap within the same location.
+                    Other locations can have their own timings.
                     Existing booking history is protected.
                 </div>
 
@@ -641,7 +706,7 @@
                 <h2>Existing Time Slots</h2>
 
                 <p class="panel-subtitle">
-                    View, edit and control the availability of your time slots.
+                    Time slots for {{ branch.location }}. View, edit and control their availability.
                 </p>
 
 
@@ -711,12 +776,12 @@
 
                                                     <button type="button"
                                                             class="action-btn edit-btn"
-                                                            onclick="openEditModal(
-                                                                '{{ slot.id }}',
-                                                                '{{ slot.slot_name|e }}',
-                                                                '{{ slot.start_time }}',
-                                                                '{{ slot.end_time }}'
-                                                            )">
+                                                            onclick='openEditModal(
+                                                                {{ slot.id|tojson }},
+                                                                {{ slot.slot_name|tojson }},
+                                                                {{ slot.start_time|tojson }},
+                                                                {{ slot.end_time|tojson }}
+                                                            )'>
                                                         Edit
                                                     </button>
 
@@ -730,6 +795,10 @@
                                                     <input type="hidden"
                                                            name="csrf_token"
                                                            value="{{ csrf_token() }}">
+
+                                                    <input type="hidden"
+                                                           name="branch_id"
+                                                           value="{{ branch.id }}">
 
                                                     <input type="hidden"
                                                            name="action"
@@ -777,7 +846,7 @@
 
                         <strong>No Time Slots Available</strong>
 
-                        Create your first time slot using the form.
+                        Create your first time slot for {{ branch.location }}.
 
                     </div>
 
@@ -808,6 +877,10 @@
                 <input type="hidden"
                        name="csrf_token"
                        value="{{ csrf_token() }}">
+
+                <input type="hidden"
+                       name="branch_id"
+                       value="{{ branch.id }}">
 
                 <input type="hidden"
                        name="action"
